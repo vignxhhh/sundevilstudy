@@ -31,45 +31,31 @@ export const courses: Course[] = [
     code: 'MAT 265',
     subject: 'math',
     description: 'Introduction to differential and integral calculus',
-    notes: `# Calculus I - MAT 265
+    notes: `Welcome to Calculus 1, MAT 265. This is one of the most fundamental courses you'll take in your engineering journey.
 
-## Course Overview
-This course covers the fundamental concepts of calculus including limits, derivatives, and integrals.
+Let me explain what calculus is all about. Calculus is the mathematics of change. It helps us understand how things vary and accumulate over time. Think of it as a powerful tool that lets you analyze everything from the trajectory of a rocket to the growth rate of a population.
 
-## Key Topics
+We'll cover three main areas in this course.
 
-### 1. Limits and Continuity
-- Understanding limits
-- Continuity of functions
-- Limit laws and theorems
+First, limits and continuity. A limit is basically asking: what value does a function approach as we get closer and closer to a specific point? This might sound abstract, but it's crucial. For example, imagine you're driving a car and gradually slowing down. The limit would tell us what speed you're approaching, even if you never quite reach it. Continuity means a function has no sudden jumps or breaks - like a smooth road versus one with potholes.
 
-### 2. Derivatives
-- Definition of derivative
-- Power rule, product rule, quotient rule
-- Chain rule
-- Implicit differentiation
-- Applications: optimization, related rates
+Second, derivatives. This is where things get really interesting. The derivative measures the rate of change. If you have a position versus time graph, the derivative tells you the velocity - how fast your position is changing. We have several rules to find derivatives: the power rule for terms like x squared or x cubed, the product rule for when you're multiplying functions together, the quotient rule for division, and the chain rule for composite functions. These are your toolkit for analyzing change.
 
-### 3. Integrals
-- Antiderivatives
-- Definite and indefinite integrals
-- Fundamental Theorem of Calculus
-- Integration techniques
+The power rule is probably the simplest. To find the derivative of x to the n, you bring down the exponent as a coefficient and reduce the exponent by one. So the derivative of x squared becomes 2x, and x cubed becomes 3x squared.
 
-## Important Formulas
-- Power Rule: d/dx(x^n) = nx^(n-1)
-- Chain Rule: d/dx[f(g(x))] = f'(g(x)) · g'(x)
-- Fundamental Theorem: ∫[a,b] f(x)dx = F(b) - F(a)`,
+Third, integrals. If derivatives measure rates of change, integrals measure accumulation. Think of it this way: if velocity is the derivative of position, then position is the integral of velocity. Integrals let us calculate areas under curves, total distances traveled, and volumes of complex shapes. The Fundamental Theorem of Calculus beautifully connects derivatives and integrals - it tells us that integration and differentiation are inverse operations.
+
+Remember, calculus isn't just about memorizing formulas. It's about understanding how to model real-world problems mathematically. Whether you're designing bridges, analyzing circuits, or optimizing manufacturing processes, calculus will be your foundation.`,
     examples: [
       {
         id: 'calc1-ex1',
-        title: 'Finding Derivatives',
-        content: 'Example: Find the derivative of f(x) = 3x² + 2x - 5\n\nSolution:\nf\'(x) = 6x + 2\n\nStep-by-step:\n1. Apply power rule to 3x²: 3·2·x^(2-1) = 6x\n2. Apply power rule to 2x: 2·1·x^(1-1) = 2\n3. Derivative of constant -5 is 0\n4. Combine: 6x + 2'
+        title: 'Finding Derivatives - Worked Example',
+        content: 'Let\'s work through a practical example of finding a derivative. We have the function f of x equals 3x squared plus 2x minus 5. Our goal is to find f prime of x, which represents the rate of change of this function.\n\nHere\'s how we solve it step by step. First, look at the term 3x squared. Using the power rule, we bring down the exponent 2 and multiply it by the coefficient 3, giving us 6. Then we reduce the exponent by 1, so x squared becomes x to the first power, which is just x. This gives us 6x.\n\nNext, consider 2x. The exponent here is 1, though it\'s not written. Applying the power rule: 2 times 1 gives us 2, and x to the power of 1 minus 1 is x to the zero, which equals 1. So this term becomes simply 2.\n\nFinally, the constant term negative 5. Here\'s an important rule: the derivative of any constant is always zero. Why? Because constants don\'t change, and derivatives measure change.\n\nPutting it all together, the derivative f prime of x equals 6x plus 2. This tells us that at any point x, the function is changing at a rate of 6x plus 2. For example, at x equals 1, the rate of change is 8, and at x equals 2, it\'s 14.'
       },
       {
         id: 'calc1-ex2',
-        title: 'Evaluating Integrals',
-        content: 'Example: Evaluate ∫(2x + 3)dx\n\nSolution:\n∫(2x + 3)dx = x² + 3x + C\n\nStep-by-step:\n1. ∫2x dx = 2·(x²/2) = x²\n2. ∫3 dx = 3x\n3. Add constant of integration C\n4. Result: x² + 3x + C'
+        title: 'Evaluating Integrals - Worked Example',
+        content: 'Now let\'s look at integration, which is the reverse process of differentiation. We want to evaluate the integral of 2x plus 3 with respect to x.\n\nIntegration is about finding the antiderivative - what function, when differentiated, gives us 2x plus 3? Let\'s work through each term.\n\nFor the integral of 2x: we know that the derivative of x squared is 2x. So the integral of 2x is x squared. You can think of it as reversing the power rule - we increase the exponent by 1 to get x squared, then divide by the new exponent, but since 2 divided by 2 equals 1, we just get x squared.\n\nFor the integral of 3: the derivative of 3x is 3, so the integral of 3 is 3x.\n\nHere\'s something crucial: when we integrate, we must add a constant C at the end. Why? Because when we differentiate, constants disappear. So when we integrate, there could have been any constant originally. This C represents all possible constants.\n\nOur final answer is x squared plus 3x plus C. If we were to differentiate this answer, we\'d get back 2x plus 3, confirming our integration is correct. This process of checking by differentiating is a great way to verify your integration work.'
       }
     ]
   },
