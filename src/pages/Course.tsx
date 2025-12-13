@@ -1,294 +1,133 @@
-import { useState, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { courses } from '@/data/courses';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Slider } from '@/components/ui/slider';
-import { ArrowLeft, Volume2, VolumeX, BookOpen, Lightbulb, Pause, Play } from 'lucide-react';
-import ReactMarkdown from 'react-markdown';
-import { useToast } from '@/hooks/use-toast';
+import { ArrowLeft, BookOpen } from 'lucide-react';
+import CourseSidebar from '@/components/CourseSidebar';
+import LessonContent from '@/components/LessonContent';
+import { Lesson, Topic, Chapter } from '@/types/course';
 
 const Course = () => {
   const { courseId } = useParams<{ courseId: string }>();
   const course = courses.find(c => c.id === courseId);
-  const [isSpeaking, setIsSpeaking] = useState(false);
-  const [isPaused, setIsPaused] = useState(false);
-  const [volume, setVolume] = useState([0.8]);
-  const [currentUtterance, setCurrentUtterance] = useState<SpeechSynthesisUtterance | null>(null);
-  const { toast } = useToast();
+  
+  const [completedLessons, setCompletedLessons] = useState<Set<string>>(new Set());
+  
+  // Flatten all lessons for navigation
+  const allLessons = useMemo(() => {
+    if (!course) return [];
+    const lessons: { lesson: Lesson; topic: Topic; chapter: Chapter }[] = [];
+    course.chapters.forEach(chapter => {
+      chapter.topics.forEach(topic => {
+        topic.lessons.forEach(lesson => {
+          lessons.push({ lesson, topic, chapter });
+        });
+      });
+    });
+    return lessons;
+  }, [course]);
 
-  useEffect(() => {
-    return () => {
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-      }
-    };
-  }, []);
+  const [currentIndex, setCurrentIndex] = useState(0);
 
   if (!course) {
-    return <div className="min-h-screen flex items-center justify-center">Course not found</div>;
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <div className="text-center">
+          <h2 className="text-2xl font-bold mb-4">Course not found</h2>
+          <Link to="/">
+            <Button>Return Home</Button>
+          </Link>
+        </div>
+      </div>
+    );
   }
 
-  const stripMarkdown = (text: string): string => {
-    return text
-      .replace(/#{1,6}\s/g, '') // Remove headers
-      .replace(/\*\*/g, '') // Remove bold
-      .replace(/\*/g, '') // Remove italic
-      .replace(/`/g, '') // Remove code backticks
-      .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') // Remove links but keep text
-      .replace(/^[-*]\s/gm, '') // Remove list markers
-      .replace(/^\d+\.\s/gm, '') // Remove numbered lists
-      .replace(/\n{3,}/g, '\n\n'); // Normalize line breaks
-  };
+  const currentLessonData = allLessons[currentIndex];
+  const activeLesson = currentLessonData?.lesson || null;
+  const activeTopic = currentLessonData?.topic;
+  const activeChapter = currentLessonData?.chapter;
 
-  const getMaleVoice = (): SpeechSynthesisVoice | null => {
-    const voices = window.speechSynthesis.getVoices();
-    const maleVoices = voices.filter(voice => 
-      voice.name.includes('Male') || 
-      voice.name.includes('David') || 
-      voice.name.includes('Mark') ||
-      voice.name.includes('Google US English') ||
-      voice.lang.startsWith('en')
-    );
-    return maleVoices[0] || voices[0] || null;
-  };
-
-  const speakText = (text: string) => {
-    if ('speechSynthesis' in window) {
-      if (isSpeaking && !isPaused) {
-        window.speechSynthesis.pause();
-        setIsPaused(true);
-        return;
-      }
-
-      if (isPaused) {
-        window.speechSynthesis.resume();
-        setIsPaused(false);
-        return;
-      }
-
-      const cleanedText = stripMarkdown(text);
-      const utterance = new SpeechSynthesisUtterance(cleanedText);
-      
-      const voice = getMaleVoice();
-      if (voice) {
-        utterance.voice = voice;
-      }
-      
-      utterance.rate = 0.85;
-      utterance.pitch = 0.9;
-      utterance.volume = volume[0];
-
-      utterance.onstart = () => {
-        setIsSpeaking(true);
-        setIsPaused(false);
-      };
-      utterance.onend = () => {
-        setIsSpeaking(false);
-        setIsPaused(false);
-        setCurrentUtterance(null);
-      };
-      utterance.onerror = () => {
-        setIsSpeaking(false);
-        setIsPaused(false);
-        setCurrentUtterance(null);
-        toast({
-          title: "Error",
-          description: "Failed to play voice lecture",
-          variant: "destructive"
-        });
-      };
-
-      setCurrentUtterance(utterance);
-      window.speechSynthesis.speak(utterance);
-    } else {
-      toast({
-        title: "Not supported",
-        description: "Voice lectures are not supported in your browser",
-        variant: "destructive"
-      });
+  const handleLessonSelect = (lesson: Lesson, topic: Topic, chapter: Chapter) => {
+    const index = allLessons.findIndex(l => l.lesson.id === lesson.id);
+    if (index !== -1) {
+      setCurrentIndex(index);
     }
   };
 
-  const stopSpeaking = () => {
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-      setIsSpeaking(false);
-      setIsPaused(false);
-      setCurrentUtterance(null);
+  const handlePrevious = () => {
+    if (currentIndex > 0) {
+      setCurrentIndex(currentIndex - 1);
     }
   };
 
-  const handleVolumeChange = (newVolume: number[]) => {
-    setVolume(newVolume);
-    if (currentUtterance) {
-      currentUtterance.volume = newVolume[0];
+  const handleNext = () => {
+    if (currentIndex < allLessons.length - 1) {
+      // Mark current as completed when moving to next
+      if (activeLesson) {
+        setCompletedLessons(prev => new Set([...prev, activeLesson.id]));
+      }
+      setCurrentIndex(currentIndex + 1);
     }
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      <div className="container mx-auto px-4 py-8">
-        <Link to={`/subject/${course.subject}`}>
-          <Button variant="ghost" className="mb-6">
-            <ArrowLeft className="mr-2 h-4 w-4" />
-            Back to {course.subject}
-          </Button>
-        </Link>
-
-        <div className="mb-8">
-          <h1 className="text-4xl font-bold mb-2">{course.title}</h1>
-          <p className="text-muted-foreground text-lg font-mono">{course.code}</p>
-          <p className="text-muted-foreground mt-2">{course.description}</p>
+    <div className="min-h-screen bg-background flex flex-col">
+      {/* Top Header */}
+      <header className="h-14 border-b bg-card flex items-center justify-between px-4">
+        <div className="flex items-center gap-4">
+          <Link to={`/subject/${course.subject}`}>
+            <Button variant="ghost" size="sm" className="gap-2">
+              <ArrowLeft className="h-4 w-4" />
+              <span className="hidden sm:inline">Back</span>
+            </Button>
+          </Link>
+          <div className="flex items-center gap-2">
+            <BookOpen className="h-5 w-5 text-primary" />
+            <span className="font-semibold">{course.code}</span>
+          </div>
+        </div>
+        
+        <div className="text-sm text-muted-foreground">
+          ASU Engineering Notes
         </div>
 
-        <Tabs defaultValue="notes" className="w-full">
-          <TabsList className="grid w-full grid-cols-2 lg:w-[400px]">
-            <TabsTrigger value="notes" className="flex items-center gap-2">
-              <BookOpen className="h-4 w-4" />
-              Notes
-            </TabsTrigger>
-            <TabsTrigger value="examples" className="flex items-center gap-2">
-              <Lightbulb className="h-4 w-4" />
-              Examples
-            </TabsTrigger>
-          </TabsList>
+        <div className="flex items-center gap-2">
+          <Button variant="outline" size="sm">
+            Course Overview
+          </Button>
+        </div>
+      </header>
 
-          <TabsContent value="notes" className="mt-6">
-            <Card>
-              <CardHeader className="space-y-4">
-                <div className="flex flex-row items-center justify-between">
-                  <CardTitle>Course Notes</CardTitle>
-                  <div className="flex gap-2">
-                    <Button
-                      onClick={() => speakText(course.notes)}
-                      variant={isSpeaking && !isPaused ? "secondary" : "default"}
-                      size="sm"
-                      disabled={isSpeaking && !isPaused}
-                    >
-                      {isSpeaking && !isPaused ? (
-                        <>
-                          <Pause className="mr-2 h-4 w-4" />
-                          Pause
-                        </>
-                      ) : isPaused ? (
-                        <>
-                          <Play className="mr-2 h-4 w-4" />
-                          Resume
-                        </>
-                      ) : (
-                        <>
-                          <Volume2 className="mr-2 h-4 w-4" />
-                          Voice Lecture
-                        </>
-                      )}
-                    </Button>
-                    {isSpeaking && (
-                      <Button
-                        onClick={stopSpeaking}
-                        variant="destructive"
-                        size="sm"
-                      >
-                        <VolumeX className="mr-2 h-4 w-4" />
-                        Stop
-                      </Button>
-                    )}
-                  </div>
-                </div>
-                {isSpeaking && (
-                  <div className="flex items-center gap-3 pt-2">
-                    <Volume2 className="h-4 w-4 text-muted-foreground" />
-                    <Slider
-                      value={volume}
-                      onValueChange={handleVolumeChange}
-                      max={1}
-                      step={0.1}
-                      className="w-32"
-                    />
-                    <span className="text-sm text-muted-foreground min-w-[3rem]">
-                      {Math.round(volume[0] * 100)}%
-                    </span>
-                  </div>
-                )}
-              </CardHeader>
-              <CardContent>
-                <div className="prose prose-slate dark:prose-invert max-w-none">
-                  <ReactMarkdown>{course.notes}</ReactMarkdown>
-                </div>
-              </CardContent>
-            </Card>
-          </TabsContent>
+      {/* Main Layout */}
+      <div className="flex-1 flex min-h-0">
+        {/* Sidebar */}
+        <CourseSidebar
+          course={course}
+          activeLesson={activeLesson}
+          onLessonSelect={handleLessonSelect}
+          completedLessons={completedLessons}
+        />
 
-          <TabsContent value="examples" className="mt-6">
-            <div className="grid gap-6">
-              {course.examples.map((example) => (
-                <Card key={example.id}>
-                  <CardHeader className="space-y-4">
-                    <div className="flex flex-row items-center justify-between">
-                      <CardTitle className="text-xl">{example.title}</CardTitle>
-                      <div className="flex gap-2">
-                        <Button
-                          onClick={() => speakText(example.content)}
-                          variant={isSpeaking && !isPaused ? "secondary" : "default"}
-                          size="sm"
-                          disabled={isSpeaking && !isPaused}
-                        >
-                          {isSpeaking && !isPaused ? (
-                            <>
-                              <Pause className="mr-2 h-4 w-4" />
-                              Pause
-                            </>
-                          ) : isPaused ? (
-                            <>
-                              <Play className="mr-2 h-4 w-4" />
-                              Resume
-                            </>
-                          ) : (
-                            <>
-                              <Volume2 className="mr-2 h-4 w-4" />
-                              Listen
-                            </>
-                          )}
-                        </Button>
-                        {isSpeaking && (
-                          <Button
-                            onClick={stopSpeaking}
-                            variant="destructive"
-                            size="sm"
-                          >
-                            <VolumeX className="mr-2 h-4 w-4" />
-                            Stop
-                          </Button>
-                        )}
-                      </div>
-                    </div>
-                    {isSpeaking && (
-                      <div className="flex items-center gap-3">
-                        <Volume2 className="h-4 w-4 text-muted-foreground" />
-                        <Slider
-                          value={volume}
-                          onValueChange={handleVolumeChange}
-                          max={1}
-                          step={0.1}
-                          className="w-32"
-                        />
-                        <span className="text-sm text-muted-foreground min-w-[3rem]">
-                          {Math.round(volume[0] * 100)}%
-                        </span>
-                      </div>
-                    )}
-                  </CardHeader>
-                  <CardContent>
-                    <pre className="whitespace-pre-wrap font-mono text-sm bg-muted p-4 rounded-lg">
-                      {example.content}
-                    </pre>
-                  </CardContent>
-                </Card>
-              ))}
+        {/* Content */}
+        {activeLesson && activeTopic && activeChapter ? (
+          <LessonContent
+            lesson={activeLesson}
+            topic={activeTopic}
+            chapter={activeChapter}
+            courseTitle={course.title}
+            onPrevious={handlePrevious}
+            onNext={handleNext}
+            hasPrevious={currentIndex > 0}
+            hasNext={currentIndex < allLessons.length - 1}
+          />
+        ) : (
+          <div className="flex-1 flex items-center justify-center">
+            <div className="text-center">
+              <h2 className="text-xl font-semibold mb-2">Select a lesson to begin</h2>
+              <p className="text-muted-foreground">Choose a lesson from the sidebar to start learning</p>
             </div>
-          </TabsContent>
-        </Tabs>
+          </div>
+        )}
       </div>
     </div>
   );
