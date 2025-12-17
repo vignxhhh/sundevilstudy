@@ -27,7 +27,7 @@ export interface Course {
   id: string;
   title: string;
   code: string;
-  subject: 'math' | 'physics' | 'chemistry';
+  subject: 'math' | 'physics' | 'chemistry' | 'biology' | 'cse';
   description: string;
   chapters: Chapter[];
 }
