@@ -14,7 +14,10 @@ import {
   Info,
   BookOpen,
   Lightbulb,
-  FileQuestion
+  FileQuestion,
+  CheckCircle,
+  XCircle,
+  HelpCircle
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import VisualExample from './VisualExample';
@@ -30,6 +33,48 @@ interface LessonContentProps {
   hasPrevious: boolean;
   hasNext: boolean;
 }
+
+// Practice questions for each lesson type
+const generatePracticeQuestions = (lesson: Lesson) => {
+  const baseQuestions = [
+    {
+      id: '1',
+      question: `Based on the lesson "${lesson.title}", what is the main concept being discussed?`,
+      options: [
+        'Understanding the fundamental principles',
+        'Memorizing formulas without context',
+        'Skipping to advanced topics',
+        'Ignoring prerequisite knowledge'
+      ],
+      correctAnswer: 0
+    },
+    {
+      id: '2',
+      question: lesson.keyPoints?.[0] 
+        ? `Which statement best describes: "${lesson.keyPoints[0]}"?`
+        : 'What is the key takeaway from this lesson?',
+      options: [
+        'This is a fundamental concept that builds understanding',
+        'This is optional information',
+        'This only applies in rare cases',
+        'This can be ignored for exams'
+      ],
+      correctAnswer: 0
+    },
+    {
+      id: '3',
+      question: 'When applying the concepts from this lesson, what should you do first?',
+      options: [
+        'Understand the underlying principles',
+        'Memorize everything without understanding',
+        'Skip to the practice problems',
+        'Ignore the theory completely'
+      ],
+      correctAnswer: 0
+    }
+  ];
+  return baseQuestions;
+};
 
 const LessonContent = ({ 
   lesson, 
@@ -47,6 +92,14 @@ const LessonContent = ({
   const [currentUtterance, setCurrentUtterance] = useState<SpeechSynthesisUtterance | null>(null);
   const [mode, setMode] = useState<'learn' | 'practice'>('learn');
   const [progress, setProgress] = useState(0);
+  
+  // Practice mode state
+  const [practiceQuestions] = useState(() => generatePracticeQuestions(lesson));
+  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+  const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
+  const [showResult, setShowResult] = useState(false);
+  const [score, setScore] = useState(0);
+  const [questionsAnswered, setQuestionsAnswered] = useState(0);
 
   useEffect(() => {
     return () => {
@@ -64,11 +117,16 @@ const LessonContent = ({
       setIsPaused(false);
       setProgress(0);
     }
+    // Reset practice mode state
+    setCurrentQuestionIndex(0);
+    setSelectedAnswer(null);
+    setShowResult(false);
+    setScore(0);
+    setQuestionsAnswered(0);
   }, [lesson.id]);
 
   const getMaleVoice = (): SpeechSynthesisVoice | null => {
     const voices = window.speechSynthesis.getVoices();
-    // Prefer natural-sounding male voices
     const preferredVoices = [
       'Google US English',
       'Microsoft David',
@@ -116,7 +174,6 @@ const LessonContent = ({
       utterance.pitch = 0.95;
       utterance.volume = volume[0];
 
-      // Track progress
       const words = lesson.content.split(' ').length;
       let wordIndex = 0;
       
@@ -166,6 +223,36 @@ const LessonContent = ({
     }
   };
 
+  const handleAnswerSelect = (answerIndex: number) => {
+    if (showResult) return;
+    setSelectedAnswer(answerIndex);
+  };
+
+  const handleSubmitAnswer = () => {
+    if (selectedAnswer === null) return;
+    setShowResult(true);
+    setQuestionsAnswered(prev => prev + 1);
+    if (selectedAnswer === practiceQuestions[currentQuestionIndex].correctAnswer) {
+      setScore(prev => prev + 1);
+    }
+  };
+
+  const handleNextQuestion = () => {
+    if (currentQuestionIndex < practiceQuestions.length - 1) {
+      setCurrentQuestionIndex(prev => prev + 1);
+      setSelectedAnswer(null);
+      setShowResult(false);
+    }
+  };
+
+  const handleRestartPractice = () => {
+    setCurrentQuestionIndex(0);
+    setSelectedAnswer(null);
+    setShowResult(false);
+    setScore(0);
+    setQuestionsAnswered(0);
+  };
+
   const getLessonTypeLabel = () => {
     switch (lesson.type) {
       case 'lesson': return { label: 'Lesson', icon: BookOpen, color: 'text-primary' };
@@ -176,6 +263,7 @@ const LessonContent = ({
 
   const typeInfo = getLessonTypeLabel();
   const TypeIcon = typeInfo.icon;
+  const currentQuestion = practiceQuestions[currentQuestionIndex];
 
   return (
     <div className="flex-1 flex flex-col min-h-0">
@@ -188,12 +276,14 @@ const LessonContent = ({
               className={cn("mode-toggle", mode === 'learn' && "active")}
               onClick={() => setMode('learn')}
             >
+              <BookOpen className="h-4 w-4 mr-1" />
               Learn Mode
             </button>
             <button
               className={cn("mode-toggle", mode === 'practice' && "active")}
               onClick={() => setMode('practice')}
             >
+              <FileQuestion className="h-4 w-4 mr-1" />
               Practice Mode
             </button>
           </div>
@@ -269,14 +359,12 @@ const LessonContent = ({
                 </div>
 
                 {/* Progress Bar */}
-                {isSpeaking && (
-                  <div className="w-full bg-white/20 rounded-full h-1.5 mb-4">
-                    <div 
-                      className="bg-white h-1.5 rounded-full transition-all duration-300"
-                      style={{ width: `${progress}%` }}
-                    />
-                  </div>
-                )}
+                <div className="w-full bg-white/20 rounded-full h-1.5 mb-4">
+                  <div 
+                    className="bg-white h-1.5 rounded-full transition-all duration-300"
+                    style={{ width: `${progress}%` }}
+                  />
+                </div>
                 
                 {/* Audio Controls */}
                 <div className="flex items-center gap-4">
@@ -304,20 +392,18 @@ const LessonContent = ({
                     )}
                   </Button>
                   
-                  {isSpeaking && (
-                    <Button
-                      onClick={stopSpeaking}
-                      variant="secondary"
-                      size="lg"
-                      className="bg-white/10 hover:bg-white/20 text-white border-0"
-                    >
-                      <Square className="mr-2 h-5 w-5" />
-                      Stop
-                    </Button>
-                  )}
+                  <Button
+                    onClick={stopSpeaking}
+                    variant="secondary"
+                    size="lg"
+                    className="bg-white/10 hover:bg-white/20 text-white border-0"
+                  >
+                    <Square className="mr-2 h-5 w-5" />
+                    Stop
+                  </Button>
                 </div>
 
-                {/* Volume Controls - Always visible */}
+                {/* Volume Controls */}
                 <div className="flex items-center gap-3 mt-4 bg-white/10 rounded-full px-4 py-2 w-fit">
                   {volume[0] === 0 ? (
                     <VolumeX className="h-4 w-4" />
@@ -338,33 +424,169 @@ const LessonContent = ({
               </div>
             </div>
 
-            {/* Visual Examples */}
-            {lesson.visualExamples && lesson.visualExamples.length > 0 && (
-              <div className="space-y-6 mb-6">
-                {lesson.visualExamples.map((example, index) => (
-                  <VisualExample
-                    key={index}
-                    title={example.title}
-                    mainFormula={example.mainFormula}
-                    formulaBoxes={example.formulaBoxes}
-                    annotations={example.annotations}
-                    explanation={example.explanation}
-                  />
-                ))}
+            {/* Mode-specific Content */}
+            {mode === 'learn' ? (
+              <>
+                {/* Visual Examples */}
+                {lesson.visualExamples && lesson.visualExamples.length > 0 && (
+                  <div className="space-y-6 mb-6">
+                    {lesson.visualExamples.map((example, index) => (
+                      <VisualExample
+                        key={index}
+                        title={example.title}
+                        mainFormula={example.mainFormula}
+                        formulaBoxes={example.formulaBoxes}
+                        annotations={example.annotations}
+                        explanation={example.explanation}
+                      />
+                    ))}
+                  </div>
+                )}
+
+                {/* Ask a Question Section */}
+                <div className="content-card text-center">
+                  <h3 className="text-xl font-semibold mb-2">Ask a Question</h3>
+                  <p className="text-muted-foreground mb-4">
+                    Have a question about this topic? Get help from our study community.
+                  </p>
+                  <div className="flex justify-center gap-3">
+                    <Button variant="outline">Learn More</Button>
+                    <Button>Ask Question</Button>
+                  </div>
+                </div>
+              </>
+            ) : (
+              /* Practice Mode Content */
+              <div className="space-y-6">
+                {/* Score Header */}
+                <div className="content-card flex items-center justify-between">
+                  <div className="flex items-center gap-4">
+                    <div className="p-3 rounded-full bg-primary/10">
+                      <FileQuestion className="h-6 w-6 text-primary" />
+                    </div>
+                    <div>
+                      <h3 className="font-semibold">Practice Mode</h3>
+                      <p className="text-sm text-muted-foreground">Test your understanding of {lesson.title}</p>
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <div className="text-2xl font-bold text-primary">{score}/{questionsAnswered}</div>
+                    <div className="text-sm text-muted-foreground">Score</div>
+                  </div>
+                </div>
+
+                {/* Question Card */}
+                {questionsAnswered < practiceQuestions.length ? (
+                  <div className="content-card">
+                    <div className="flex items-center gap-2 mb-4">
+                      <span className="bg-primary/10 text-primary text-sm font-medium px-3 py-1 rounded-full">
+                        Question {currentQuestionIndex + 1} of {practiceQuestions.length}
+                      </span>
+                    </div>
+
+                    <h4 className="text-lg font-medium mb-6">{currentQuestion.question}</h4>
+
+                    <div className="space-y-3">
+                      {currentQuestion.options.map((option, index) => {
+                        const isSelected = selectedAnswer === index;
+                        const isCorrect = index === currentQuestion.correctAnswer;
+                        const showCorrectness = showResult;
+
+                        return (
+                          <button
+                            key={index}
+                            onClick={() => handleAnswerSelect(index)}
+                            disabled={showResult}
+                            className={cn(
+                              "w-full text-left p-4 rounded-lg border-2 transition-all",
+                              !showResult && isSelected && "border-primary bg-primary/5",
+                              !showResult && !isSelected && "border-border hover:border-primary/50",
+                              showResult && isCorrect && "border-success bg-success/10",
+                              showResult && isSelected && !isCorrect && "border-destructive bg-destructive/10"
+                            )}
+                          >
+                            <div className="flex items-center gap-3">
+                              <div className={cn(
+                                "w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium border-2",
+                                !showResult && isSelected && "border-primary bg-primary text-primary-foreground",
+                                !showResult && !isSelected && "border-muted-foreground/30",
+                                showResult && isCorrect && "border-success bg-success text-success-foreground",
+                                showResult && isSelected && !isCorrect && "border-destructive bg-destructive text-destructive-foreground"
+                              )}>
+                                {showCorrectness ? (
+                                  isCorrect ? <CheckCircle className="h-4 w-4" /> : 
+                                  isSelected ? <XCircle className="h-4 w-4" /> : 
+                                  String.fromCharCode(65 + index)
+                                ) : (
+                                  String.fromCharCode(65 + index)
+                                )}
+                              </div>
+                              <span className={cn(
+                                showResult && isCorrect && "text-success font-medium",
+                                showResult && isSelected && !isCorrect && "text-destructive"
+                              )}>
+                                {option}
+                              </span>
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <div className="flex justify-end gap-3 mt-6">
+                      {!showResult ? (
+                        <Button 
+                          onClick={handleSubmitAnswer}
+                          disabled={selectedAnswer === null}
+                        >
+                          Submit Answer
+                        </Button>
+                      ) : currentQuestionIndex < practiceQuestions.length - 1 ? (
+                        <Button onClick={handleNextQuestion}>
+                          Next Question
+                          <ChevronRight className="ml-2 h-4 w-4" />
+                        </Button>
+                      ) : (
+                        <Button onClick={handleRestartPractice} variant="outline">
+                          Restart Practice
+                        </Button>
+                      )}
+                    </div>
+                  </div>
+                ) : (
+                  /* Results Card */
+                  <div className="content-card text-center">
+                    <div className="p-4 rounded-full bg-primary/10 w-fit mx-auto mb-4">
+                      <CheckCircle className="h-12 w-12 text-primary" />
+                    </div>
+                    <h3 className="text-2xl font-bold mb-2">Practice Complete!</h3>
+                    <p className="text-muted-foreground mb-4">
+                      You scored {score} out of {practiceQuestions.length} questions correctly.
+                    </p>
+                    <div className="flex justify-center gap-3">
+                      <Button variant="outline" onClick={handleRestartPractice}>
+                        Try Again
+                      </Button>
+                      <Button onClick={() => setMode('learn')}>
+                        Back to Learn Mode
+                      </Button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Tip Box */}
+                <div className="tip-box flex items-start gap-3">
+                  <HelpCircle className="h-5 w-5 shrink-0 mt-0.5" style={{ color: 'hsl(var(--tip-text))' }} />
+                  <div>
+                    <div className="font-medium mb-1" style={{ color: 'hsl(var(--tip-text))' }}>Practice Tip</div>
+                    <p className="text-sm" style={{ color: 'hsl(var(--tip-text))' }}>
+                      Review the lesson content in Learn Mode before attempting practice questions. 
+                      Understanding the concepts will help you answer more accurately.
+                    </p>
+                  </div>
+                </div>
               </div>
             )}
-
-            {/* Ask a Question Section */}
-            <div className="content-card text-center">
-              <h3 className="text-xl font-semibold mb-2">Ask a Question</h3>
-              <p className="text-muted-foreground mb-4">
-                Have a question about this topic? Get help from our study community.
-              </p>
-              <div className="flex justify-center gap-3">
-                <Button variant="outline">Learn More</Button>
-                <Button>Ask Question</Button>
-              </div>
-            </div>
           </div>
 
           {/* Notes Panel */}
