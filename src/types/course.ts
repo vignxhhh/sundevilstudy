@@ -1,3 +1,19 @@
+export interface VisualExample {
+  title: string;
+  mainFormula?: string;
+  formulaBoxes?: {
+    formula: string;
+    description?: string;
+    highlight?: boolean;
+  }[];
+  annotations?: {
+    text: string;
+    position?: 'left' | 'right' | 'top' | 'bottom';
+    arrow?: boolean;
+  }[];
+  explanation?: string;
+}
+
 export interface Lesson {
   id: string;
   title: string;
@@ -6,6 +22,7 @@ export interface Lesson {
   content: string;
   keyPoints?: string[];
   tips?: string[];
+  visualExamples?: VisualExample[];
 }
 
 export interface Topic {
@@ -30,12 +47,6 @@ export interface Course {
   subject: 'math' | 'physics' | 'chemistry' | 'biology' | 'cse';
   description: string;
   chapters: Chapter[];
-}
-
-export interface Example {
-  id: string;
-  title: string;
-  content: string;
 }
 
 export interface Subject {
