@@ -69,7 +69,22 @@ export const courses: Course[] = [
                   'The function does not need to be defined at the point where we take the limit',
                   'Limits form the foundation for derivatives and integrals'
                 ],
-                tips: ['Think of limits as describing behavior near a point. The question is always: what is the function getting close to?']
+                tips: ['Think of limits as describing behavior near a point. The question is always: what is the function getting close to?'],
+                visualExamples: [
+                  {
+                    title: 'Limit Definition',
+                    mainFormula: 'lim(x→a) f(x) = L',
+                    formulaBoxes: [
+                      { formula: 'x → a', description: 'x approaches the value a (gets arbitrarily close)', highlight: true },
+                      { formula: 'f(x) → L', description: 'The function output approaches L', highlight: false }
+                    ],
+                    annotations: [
+                      { text: 'We care about values NEAR a, not AT a', position: 'left', arrow: true },
+                      { text: 'L is the limit value - what the function is approaching', position: 'right', arrow: true }
+                    ],
+                    explanation: 'The limit tells us the behavior of f(x) as x gets closer and closer to a, without necessarily reaching a. This is crucial for analyzing functions at points where they might be undefined.'
+                  }
+                ]
               },
               {
                 id: 'calc1-ch1-t1-l2',
@@ -81,6 +96,21 @@ export const courses: Course[] = [
                   'Always try direct substitution first',
                   'Polynomials and most elementary functions are continuous',
                   'If substitution gives a real number, that is your answer'
+                ],
+                visualExamples: [
+                  {
+                    title: 'Direct Substitution Method',
+                    mainFormula: 'lim(x→4) (x² + 3x - 2)',
+                    formulaBoxes: [
+                      { formula: 'Step 1: Substitute x = 4', description: 'Plug the value directly into the expression', highlight: false },
+                      { formula: '= (4)² + 3(4) - 2', description: 'Replace every x with 4', highlight: false },
+                      { formula: '= 16 + 12 - 2 = 26', description: 'Calculate the result', highlight: true }
+                    ],
+                    annotations: [
+                      { text: 'Direct substitution works because polynomials are continuous everywhere', position: 'left', arrow: true }
+                    ],
+                    explanation: 'For continuous functions, the limit equals the function value. This makes direct substitution the simplest and fastest method when it works.'
+                  }
                 ]
               },
               {
@@ -94,7 +124,23 @@ export const courses: Course[] = [
                   'Factor and simplify to remove the problematic terms',
                   'After simplification, try direct substitution again'
                 ],
-                tips: ['When you see a difference of squares like x squared minus 9, always factor it as the sum times the difference: x plus 3 times x minus 3.']
+                tips: ['When you see a difference of squares like x squared minus 9, always factor it as the sum times the difference: x plus 3 times x minus 3.'],
+                visualExamples: [
+                  {
+                    title: 'Indeterminate Form: 0/0',
+                    mainFormula: 'lim(x→3) (x² - 9)/(x - 3)',
+                    formulaBoxes: [
+                      { formula: 'Direct substitution: (9-9)/(3-3) = 0/0', description: 'This is INDETERMINATE - not the answer!', highlight: true },
+                      { formula: 'Factor: (x+3)(x-3)/(x-3)', description: 'Use difference of squares: a²-b² = (a+b)(a-b)', highlight: false },
+                      { formula: 'Cancel: (x+3)', description: 'The (x-3) terms cancel out', highlight: false },
+                      { formula: 'Substitute: 3+3 = 6', description: 'Now direct substitution works!', highlight: true }
+                    ],
+                    annotations: [
+                      { text: '0/0 means "keep working" - the limit usually exists!', position: 'left', arrow: true }
+                    ],
+                    explanation: 'Indeterminate forms like 0/0 tell us we need to simplify first. The common factor causing both numerator and denominator to be zero can usually be cancelled.'
+                  }
+                ]
               }
             ]
           },
@@ -251,7 +297,127 @@ export const courses: Course[] = [
                   'Identify the outer and inner functions first',
                   'Evaluate the outer derivative at the inner function'
                 ],
-                tips: ['When in doubt, use substitution: let u equal the inner function, find dy du and du dx, then multiply.']
+                tips: ['When in doubt, use substitution: let u equal the inner function, find dy du and du dx, then multiply.'],
+                visualExamples: [
+                  {
+                    title: 'The Chain Rule',
+                    mainFormula: 'd/dx[f(g(x))] = f\'(g(x)) · g\'(x)',
+                    formulaBoxes: [
+                      { formula: 'Outer function: f(u) = u⁵', description: 'The "outside" function applied last', highlight: false },
+                      { formula: 'Inner function: g(x) = 3x + 2', description: 'The "inside" function evaluated first', highlight: false },
+                      { formula: 'Outer derivative: f\'(u) = 5u⁴', description: 'Differentiate the outer function', highlight: false },
+                      { formula: 'Inner derivative: g\'(x) = 3', description: 'Differentiate the inner function', highlight: false },
+                      { formula: 'Result: 5(3x+2)⁴ · 3 = 15(3x+2)⁴', description: 'Multiply and substitute back', highlight: true }
+                    ],
+                    annotations: [
+                      { text: 'Think: "Derivative of outside × derivative of inside"', position: 'left', arrow: true }
+                    ],
+                    explanation: 'The chain rule allows you to differentiate composite functions by working from the outside in. Always identify your inner and outer functions first.'
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'calc1-ch2-t4',
+            number: '2.4',
+            title: 'Implicit Differentiation',
+            lessons: [
+              {
+                id: 'calc1-ch2-t4-l1',
+                title: 'Differentiating Implicit Functions',
+                duration: '14 min',
+                type: 'lesson',
+                content: "Sometimes y is not explicitly written as a function of x. For example, the equation x squared plus y squared equals 25 defines a circle, but y is not isolated. We need implicit differentiation.\n\nThe key insight is that we differentiate both sides with respect to x, treating y as a function of x. Whenever we differentiate a term involving y, we multiply by dy dx using the chain rule.\n\nLet's find dy dx for x squared plus y squared equals 25. Differentiating the left side: d dx of x squared is 2x. For y squared, we use the chain rule: d dx of y squared equals 2y times dy dx. The right side is constant, so its derivative is zero.\n\nWe get 2x plus 2y times dy dx equals 0. Now solve for dy dx: 2y times dy dx equals negative 2x, so dy dx equals negative x over y.\n\nThis tells us the slope at any point on the circle. At the point 3 comma 4, the slope is negative 3 over 4. At 4 comma 3, the slope is negative 4 over 3. Notice how the slope depends on both x and y, which makes sense since the same x value can have different y values on a circle.\n\nImplicit differentiation is essential when you cannot or do not want to solve for y explicitly. It's also necessary for equations where solving for y would be extremely complicated.",
+                keyPoints: [
+                  'Differentiate both sides with respect to x',
+                  'Apply chain rule to terms with y: multiply by dy/dx',
+                  'Solve the resulting equation for dy/dx'
+                ],
+                tips: ['When you see y in an equation, think of it as y(x) - a function of x that needs the chain rule.'],
+                visualExamples: [
+                  {
+                    title: 'Implicit Differentiation',
+                    mainFormula: 'x² + y² = 25',
+                    formulaBoxes: [
+                      { formula: 'd/dx(x²) + d/dx(y²) = d/dx(25)', description: 'Differentiate both sides with respect to x', highlight: false },
+                      { formula: '2x + 2y(dy/dx) = 0', description: 'Use chain rule for y² term', highlight: true },
+                      { formula: 'dy/dx = -x/y', description: 'Solve for dy/dx', highlight: true }
+                    ],
+                    annotations: [
+                      { text: 'y is treated as a function of x, so chain rule applies', position: 'left', arrow: true }
+                    ],
+                    explanation: 'The derivative depends on BOTH x and y because the same x-value can correspond to multiple y-values (like the top and bottom of a circle).'
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'calc1-ch2-t5',
+            number: '2.5',
+            title: 'Derivatives of Trigonometric Functions',
+            lessons: [
+              {
+                id: 'calc1-ch2-t5-l1',
+                title: 'Trig Derivatives',
+                duration: '12 min',
+                type: 'lesson',
+                content: "Trigonometric functions appear constantly in engineering applications, so knowing their derivatives is essential.\n\nThe two fundamental derivatives are: the derivative of sin x equals cos x, and the derivative of cos x equals negative sin x. These can be proven using the limit definition and some trig identities.\n\nNotice the pattern: sine goes to cosine, and cosine goes to negative sine. If you keep differentiating, you get a cycle: sin, cos, negative sin, negative cos, and back to sin.\n\nFor the other trig functions, use the quotient rule or express them in terms of sine and cosine. The derivative of tan x equals sec squared x. The derivative of cot x equals negative csc squared x. The derivative of sec x equals sec x tan x. The derivative of csc x equals negative csc x cot x.\n\nWhen trig functions are composed with other functions, remember to use the chain rule. For example, the derivative of sin of 3x equals cos of 3x times 3, which is 3 cos 3x. The derivative of cos of x squared equals negative sin of x squared times 2x, which is negative 2x sin of x squared.\n\nThese derivatives come up in oscillation problems, wave equations, signal processing, and many other engineering applications.",
+                keyPoints: [
+                  'd/dx(sin x) = cos x, d/dx(cos x) = -sin x',
+                  'd/dx(tan x) = sec²x, d/dx(sec x) = sec x tan x',
+                  'Always apply chain rule for composite trig functions'
+                ],
+                tips: ['Remember the sine-cosine cycle: sin → cos → -sin → -cos → sin. This pattern repeats every four derivatives.'],
+                visualExamples: [
+                  {
+                    title: 'Trigonometric Derivatives',
+                    mainFormula: 'd/dx(sin x) = cos x    d/dx(cos x) = -sin x',
+                    formulaBoxes: [
+                      { formula: 'd/dx(tan x) = sec²x', description: 'From quotient rule on sin x / cos x', highlight: false },
+                      { formula: 'd/dx(sec x) = sec x · tan x', description: 'From d/dx(1/cos x)', highlight: false },
+                      { formula: 'd/dx(sin(3x)) = 3cos(3x)', description: 'Chain rule: derivative of outer × derivative of inner', highlight: true }
+                    ],
+                    annotations: [
+                      { text: 'The derivatives cycle: sin → cos → -sin → -cos → sin', position: 'left', arrow: true }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'calc1-ch2-t6',
+            number: '2.6',
+            title: 'Derivatives of Exponential and Logarithmic Functions',
+            lessons: [
+              {
+                id: 'calc1-ch2-t6-l1',
+                title: 'Exponential and Log Derivatives',
+                duration: '14 min',
+                type: 'lesson',
+                content: "Exponential and logarithmic functions are fundamental in engineering, modeling everything from population growth to radioactive decay to circuit behavior.\n\nThe natural exponential function e to the x has a remarkable property: it equals its own derivative! The derivative of e to the x is e to the x. This is why e is so special in calculus.\n\nFor a general exponential a to the x where a is positive, the derivative is a to the x times the natural log of a. When a equals e, we get e to the x times ln e, which is e to the x times 1, confirming our first rule.\n\nWith the chain rule: the derivative of e to the u where u is a function of x is e to the u times du dx. For example, the derivative of e to the 3x is e to the 3x times 3.\n\nFor logarithms, the derivative of the natural log ln x is 1 over x. This is fundamental and connects logarithms to integration of 1 over x.\n\nFor a general logarithm log base a of x, the derivative is 1 over x times the natural log of a. This comes from the change of base formula.\n\nWith the chain rule: the derivative of ln u is 1 over u times du dx. The derivative of ln of x squared is 1 over x squared times 2x, which simplifies to 2 over x.",
+                keyPoints: [
+                  'd/dx(eˣ) = eˣ - the exponential equals its own derivative',
+                  'd/dx(aˣ) = aˣ · ln(a) for any base a > 0',
+                  'd/dx(ln x) = 1/x, the inverse relationship'
+                ],
+                tips: ['The base e appears throughout calculus because it makes derivatives simplest. When in doubt, convert to base e.'],
+                visualExamples: [
+                  {
+                    title: 'Exponential & Log Derivatives',
+                    mainFormula: 'd/dx(eˣ) = eˣ',
+                    formulaBoxes: [
+                      { formula: 'd/dx(aˣ) = aˣ · ln(a)', description: 'For any positive base a', highlight: false },
+                      { formula: 'd/dx(ln x) = 1/x', description: 'The natural log derivative', highlight: true },
+                      { formula: 'd/dx(e^(3x)) = 3e^(3x)', description: 'Chain rule: multiply by derivative of exponent', highlight: false }
+                    ],
+                    annotations: [
+                      { text: 'eˣ is unique: the only function that equals its own derivative!', position: 'left', arrow: true }
+                    ]
+                  }
+                ]
               }
             ]
           }

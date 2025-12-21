@@ -5,6 +5,7 @@ import { Slider } from '@/components/ui/slider';
 import { 
   Play, 
   Pause, 
+  Square,
   Volume2, 
   VolumeX, 
   ChevronLeft, 
@@ -16,6 +17,8 @@ import {
   FileQuestion
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import VisualExample from './VisualExample';
+import AudioVisualizer from './AudioVisualizer';
 
 interface LessonContentProps {
   lesson: Lesson;
@@ -43,6 +46,7 @@ const LessonContent = ({
   const [volume, setVolume] = useState([0.8]);
   const [currentUtterance, setCurrentUtterance] = useState<SpeechSynthesisUtterance | null>(null);
   const [mode, setMode] = useState<'learn' | 'practice'>('learn');
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     return () => {
@@ -58,16 +62,30 @@ const LessonContent = ({
       window.speechSynthesis.cancel();
       setIsSpeaking(false);
       setIsPaused(false);
+      setProgress(0);
     }
   }, [lesson.id]);
 
   const getMaleVoice = (): SpeechSynthesisVoice | null => {
     const voices = window.speechSynthesis.getVoices();
+    // Prefer natural-sounding male voices
+    const preferredVoices = [
+      'Google US English',
+      'Microsoft David',
+      'Alex',
+      'Daniel',
+      'Samantha'
+    ];
+    
+    for (const name of preferredVoices) {
+      const voice = voices.find(v => v.name.includes(name));
+      if (voice) return voice;
+    }
+    
     const maleVoices = voices.filter(voice => 
       voice.name.includes('Male') || 
       voice.name.includes('David') || 
       voice.name.includes('Mark') ||
-      voice.name.includes('Google US English') ||
       voice.lang.startsWith('en')
     );
     return maleVoices[0] || voices[0] || null;
@@ -98,14 +116,27 @@ const LessonContent = ({
       utterance.pitch = 0.95;
       utterance.volume = volume[0];
 
+      // Track progress
+      const words = lesson.content.split(' ').length;
+      let wordIndex = 0;
+      
+      utterance.onboundary = (event) => {
+        if (event.name === 'word') {
+          wordIndex++;
+          setProgress((wordIndex / words) * 100);
+        }
+      };
+
       utterance.onstart = () => {
         setIsSpeaking(true);
         setIsPaused(false);
+        setProgress(0);
       };
       utterance.onend = () => {
         setIsSpeaking(false);
         setIsPaused(false);
         setCurrentUtterance(null);
+        setProgress(100);
       };
       utterance.onerror = () => {
         setIsSpeaking(false);
@@ -124,6 +155,7 @@ const LessonContent = ({
       setIsSpeaking(false);
       setIsPaused(false);
       setCurrentUtterance(null);
+      setProgress(0);
     }
   };
 
@@ -137,8 +169,8 @@ const LessonContent = ({
   const getLessonTypeLabel = () => {
     switch (lesson.type) {
       case 'lesson': return { label: 'Lesson', icon: BookOpen, color: 'text-primary' };
-      case 'example': return { label: 'Example', icon: Lightbulb, color: 'text-warning' };
-      case 'practice': return { label: 'Practice', icon: FileQuestion, color: 'text-success' };
+      case 'example': return { label: 'Example', icon: Lightbulb, color: 'text-amber-500' };
+      case 'practice': return { label: 'Practice', icon: FileQuestion, color: 'text-emerald-500' };
     }
   };
 
@@ -200,55 +232,98 @@ const LessonContent = ({
           {/* Video/Audio Section */}
           <div className="flex-1 p-6">
             {/* Video Placeholder with Audio Controls */}
-            <div className="video-placeholder mb-6">
-              <div className="text-6xl mb-4">
-                <TypeIcon className="h-16 w-16" />
-              </div>
-              <div className="text-2xl font-semibold mb-2">{lesson.title}</div>
-              <div className="text-white/80 mb-6">{lesson.duration}</div>
+            <div className="video-placeholder mb-6 relative overflow-hidden">
+              {/* Animated background when playing */}
+              {isSpeaking && (
+                <div className="absolute inset-0 opacity-20">
+                  <div className="absolute inset-0 bg-gradient-to-r from-primary/30 via-transparent to-primary/30 animate-pulse" />
+                </div>
+              )}
               
-              {/* Audio Controls */}
-              <div className="flex items-center gap-4">
-                <Button
-                  onClick={speakText}
-                  variant="secondary"
-                  size="lg"
-                  className="bg-white/20 hover:bg-white/30 text-white border-0"
-                >
-                  {isSpeaking && !isPaused ? (
-                    <>
-                      <Pause className="mr-2 h-5 w-5" />
-                      Pause
-                    </>
-                  ) : isPaused ? (
-                    <>
-                      <Play className="mr-2 h-5 w-5" />
-                      Resume
-                    </>
-                  ) : (
-                    <>
-                      <Play className="mr-2 h-5 w-5" />
-                      Play Lecture
-                    </>
-                  )}
-                </Button>
+              <div className="relative z-10">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className={cn(
+                    "p-3 rounded-full",
+                    lesson.type === 'lesson' && "bg-primary/20",
+                    lesson.type === 'example' && "bg-amber-500/20",
+                    lesson.type === 'practice' && "bg-emerald-500/20"
+                  )}>
+                    <TypeIcon className={cn("h-8 w-8", typeInfo.color)} />
+                  </div>
+                  <span className={cn(
+                    "text-sm font-medium px-3 py-1 rounded-full",
+                    lesson.type === 'lesson' && "bg-primary/20 text-primary",
+                    lesson.type === 'example' && "bg-amber-500/20 text-amber-300",
+                    lesson.type === 'practice' && "bg-emerald-500/20 text-emerald-300"
+                  )}>
+                    {typeInfo.label}
+                  </span>
+                </div>
                 
+                <div className="text-2xl font-semibold mb-2">{lesson.title}</div>
+                <div className="text-white/80 mb-4">{lesson.duration}</div>
+                
+                {/* Audio Visualizer */}
+                <div className="mb-6">
+                  <AudioVisualizer isPlaying={isSpeaking} isPaused={isPaused} />
+                </div>
+
+                {/* Progress Bar */}
                 {isSpeaking && (
+                  <div className="w-full bg-white/20 rounded-full h-1.5 mb-4">
+                    <div 
+                      className="bg-white h-1.5 rounded-full transition-all duration-300"
+                      style={{ width: `${progress}%` }}
+                    />
+                  </div>
+                )}
+                
+                {/* Audio Controls */}
+                <div className="flex items-center gap-4">
                   <Button
-                    onClick={stopSpeaking}
+                    onClick={speakText}
                     variant="secondary"
                     size="lg"
-                    className="bg-white/10 hover:bg-white/20 text-white border-0"
+                    className="bg-white/20 hover:bg-white/30 text-white border-0"
                   >
-                    <VolumeX className="mr-2 h-5 w-5" />
-                    Stop
+                    {isSpeaking && !isPaused ? (
+                      <>
+                        <Pause className="mr-2 h-5 w-5" />
+                        Pause
+                      </>
+                    ) : isPaused ? (
+                      <>
+                        <Play className="mr-2 h-5 w-5" />
+                        Resume
+                      </>
+                    ) : (
+                      <>
+                        <Play className="mr-2 h-5 w-5" />
+                        Play Lecture
+                      </>
+                    )}
                   </Button>
-                )}
-              </div>
+                  
+                  {isSpeaking && (
+                    <Button
+                      onClick={stopSpeaking}
+                      variant="secondary"
+                      size="lg"
+                      className="bg-white/10 hover:bg-white/20 text-white border-0"
+                    >
+                      <Square className="mr-2 h-5 w-5" />
+                      Stop
+                    </Button>
+                  )}
+                </div>
 
-              {isSpeaking && (
-                <div className="flex items-center gap-3 mt-4 bg-white/10 rounded-full px-4 py-2">
-                  <Volume2 className="h-4 w-4" />
+                {/* Volume Controls - Always visible */}
+                <div className="flex items-center gap-3 mt-4 bg-white/10 rounded-full px-4 py-2 w-fit">
+                  {volume[0] === 0 ? (
+                    <VolumeX className="h-4 w-4" />
+                  ) : (
+                    <Volume2 className="h-4 w-4" />
+                  )}
                   <Slider
                     value={volume}
                     onValueChange={handleVolumeChange}
@@ -260,8 +335,24 @@ const LessonContent = ({
                     {Math.round(volume[0] * 100)}%
                   </span>
                 </div>
-              )}
+              </div>
             </div>
+
+            {/* Visual Examples */}
+            {lesson.visualExamples && lesson.visualExamples.length > 0 && (
+              <div className="space-y-6 mb-6">
+                {lesson.visualExamples.map((example, index) => (
+                  <VisualExample
+                    key={index}
+                    title={example.title}
+                    mainFormula={example.mainFormula}
+                    formulaBoxes={example.formulaBoxes}
+                    annotations={example.annotations}
+                    explanation={example.explanation}
+                  />
+                ))}
+              </div>
+            )}
 
             {/* Ask a Question Section */}
             <div className="content-card text-center">
