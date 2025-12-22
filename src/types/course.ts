@@ -14,6 +14,20 @@ export interface VisualExample {
   explanation?: string;
 }
 
+export interface Flashcard {
+  id: string;
+  front: string;
+  back: string;
+  hint?: string;
+}
+
+export interface VideoContent {
+  url?: string;
+  embedType?: 'youtube' | 'vimeo' | 'local';
+  thumbnail?: string;
+  description?: string;
+}
+
 export interface Lesson {
   id: string;
   title: string;
@@ -23,6 +37,8 @@ export interface Lesson {
   keyPoints?: string[];
   tips?: string[];
   visualExamples?: VisualExample[];
+  flashcards?: Flashcard[];
+  video?: VideoContent;
 }
 
 export interface Topic {
