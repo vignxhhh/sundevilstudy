@@ -1757,5 +1757,1495 @@ export const courses: Course[] = [
         ]
       }
     ]
+  },
+  // ==================== MAT 243 - DISCRETE MATHEMATICS ====================
+  {
+    id: 'mat243',
+    title: 'Discrete Mathematical Structures',
+    code: 'MAT 243',
+    subject: 'math',
+    description: 'Logic, sets, relations, functions, combinatorics, graph theory, and mathematical reasoning',
+    chapters: [
+      {
+        id: 'mat243-ch1',
+        number: 1,
+        title: 'Logic and Proofs',
+        duration: '4hr',
+        topics: [
+          {
+            id: 'mat243-ch1-t1',
+            number: '1.1',
+            title: 'Propositional Logic',
+            lessons: [
+              {
+                id: 'mat243-ch1-t1-l1',
+                title: 'Propositions and Logical Connectives',
+                duration: '15 min',
+                type: 'lesson',
+                content: "Welcome to discrete mathematics! We begin with propositional logic, the foundation of mathematical reasoning and computer science.\n\nA proposition is a declarative statement that is either true or false, but not both. For example, 'The sky is blue' is a proposition. But 'What time is it?' is not a proposition because questions cannot be true or false.\n\nWe build complex propositions using logical connectives. Negation, written as NOT p or ¬p, flips the truth value. Conjunction, written p AND q or p ∧ q, is true only when both p and q are true. Disjunction, written p OR q or p ∨ q, is true when at least one is true.\n\nThe conditional p → q reads 'if p then q'. It's false only when p is true and q is false. This is crucial for understanding mathematical theorems! The biconditional p ↔ q means 'p if and only if q' and is true when p and q have the same truth value.\n\nWe use truth tables to systematically determine when compound propositions are true. For n propositional variables, the table has 2^n rows covering all possible combinations.\n\nTwo propositions are logically equivalent if they have identical truth tables. For instance, ¬(p ∧ q) is equivalent to ¬p ∨ ¬q - this is De Morgan's law, essential in programming and circuit design.",
+                keyPoints: [
+                  'Propositions are statements that are true or false',
+                  'Connectives: NOT (¬), AND (∧), OR (∨), IF-THEN (→), IFF (↔)',
+                  'Truth tables systematically evaluate all possibilities'
+                ],
+                tips: ['The conditional p → q is only false when p is true and q is false. Think of it as a promise: you only break it if you promised something and didn\'t deliver.'],
+                visualExamples: [
+                  {
+                    title: 'Logical Connectives Truth Table',
+                    mainFormula: 'p ∧ q, p ∨ q, p → q',
+                    formulaBoxes: [
+                      { formula: '¬p', description: 'Negation: flips true↔false', highlight: false },
+                      { formula: 'p ∧ q', description: 'AND: true only when both are true', highlight: true },
+                      { formula: 'p ∨ q', description: 'OR: true when at least one is true', highlight: false },
+                      { formula: 'p → q', description: 'IF-THEN: false only when p true, q false', highlight: true }
+                    ],
+                    annotations: [
+                      { text: 'AND is like multiplication: anything × 0 = 0', position: 'left', arrow: true }
+                    ],
+                    explanation: 'Master these connectives - they appear everywhere in programming (if-statements, while loops) and mathematical proofs.'
+                  }
+                ]
+              },
+              {
+                id: 'mat243-ch1-t1-l2',
+                title: 'Logical Equivalences and Laws',
+                duration: '12 min',
+                type: 'lesson',
+                content: "Logical equivalences let us simplify complex expressions, just like algebraic identities in regular math.\n\nDe Morgan's Laws are fundamental: ¬(p ∧ q) ≡ ¬p ∨ ¬q, and ¬(p ∨ q) ≡ ¬p ∧ ¬q. To negate an AND, flip to OR and negate each part. To negate an OR, flip to AND and negate each part.\n\nDistributive Laws: p ∧ (q ∨ r) ≡ (p ∧ q) ∨ (p ∧ r), and p ∨ (q ∧ r) ≡ (p ∨ q) ∧ (p ∨ r). Unlike regular algebra, OR distributes over AND too!\n\nIdentity Laws: p ∧ T ≡ p and p ∨ F ≡ p. Domination Laws: p ∨ T ≡ T and p ∧ F ≡ F.\n\nIdempotent Laws: p ∧ p ≡ p and p ∨ p ≡ p. Negation Laws: p ∨ ¬p ≡ T and p ∧ ¬p ≡ F.\n\nThe conditional has important equivalences: p → q ≡ ¬p ∨ q. The contrapositive ¬q → ¬p is logically equivalent to p → q. But the converse q → p and inverse ¬p → ¬q are NOT equivalent to the original!\n\nThese laws are your toolkit for simplifying Boolean expressions in programming, designing digital circuits, and constructing mathematical proofs.",
+                keyPoints: [
+                  'De Morgan: ¬(p ∧ q) ≡ ¬p ∨ ¬q and ¬(p ∨ q) ≡ ¬p ∧ ¬q',
+                  'Conditional: p → q ≡ ¬p ∨ q',
+                  'Contrapositive ¬q → ¬p is equivalent to p → q'
+                ],
+                visualExamples: [
+                  {
+                    title: "De Morgan's Laws",
+                    mainFormula: '¬(p ∧ q) ≡ ¬p ∨ ¬q',
+                    formulaBoxes: [
+                      { formula: '¬(p ∧ q)', description: 'NOT (p AND q)', highlight: false },
+                      { formula: '≡', description: 'is logically equivalent to', highlight: false },
+                      { formula: '¬p ∨ ¬q', description: '(NOT p) OR (NOT q)', highlight: true }
+                    ],
+                    annotations: [
+                      { text: 'To negate AND: flip to OR, negate each part', position: 'left', arrow: true }
+                    ],
+                    explanation: 'De Morgan\'s Laws are essential for negating complex conditions in if-statements and loops.'
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'mat243-ch1-t2',
+            number: '1.2',
+            title: 'Predicates and Quantifiers',
+            lessons: [
+              {
+                id: 'mat243-ch1-t2-l1',
+                title: 'Universal and Existential Quantifiers',
+                duration: '14 min',
+                type: 'lesson',
+                content: "Predicates extend propositional logic by introducing variables. P(x) means 'x has property P'. For example, if P(x) means 'x is prime', then P(7) is true but P(6) is false.\n\nQuantifiers turn predicates into propositions. The universal quantifier ∀ (for all) claims something is true for every value. ∀x P(x) means 'for all x, P(x) is true'. The existential quantifier ∃ (there exists) claims something is true for at least one value. ∃x P(x) means 'there exists an x such that P(x) is true'.\n\nNegating quantifiers is crucial: ¬(∀x P(x)) ≡ ∃x ¬P(x). 'Not everything is P' means 'something is not P'. Similarly, ¬(∃x P(x)) ≡ ∀x ¬P(x). 'Nothing is P' means 'everything is not P'.\n\nNested quantifiers describe relationships. ∀x ∃y P(x,y) means 'for every x, there exists some y making P(x,y) true' - the y can depend on x. But ∃y ∀x P(x,y) means 'there exists a single y that works for all x' - much stronger!\n\nIn programming, for-loops and if-statements implement these quantifiers. 'for all elements, check condition' is universal quantification. 'if any element satisfies condition' is existential.",
+                keyPoints: [
+                  '∀x P(x): for all x, P(x) is true',
+                  '∃x P(x): there exists x such that P(x) is true',
+                  'Negation flips the quantifier and negates the predicate'
+                ],
+                visualExamples: [
+                  {
+                    title: 'Quantifier Negation',
+                    mainFormula: '¬(∀x P(x)) ≡ ∃x ¬P(x)',
+                    formulaBoxes: [
+                      { formula: '¬∀x P(x)', description: 'Not all x satisfy P', highlight: false },
+                      { formula: '∃x ¬P(x)', description: 'Some x does not satisfy P', highlight: true }
+                    ],
+                    annotations: [
+                      { text: 'To negate: flip ∀↔∃ and negate the predicate', position: 'left', arrow: true }
+                    ],
+                    explanation: 'This mirrors De Morgan: to negate "all", say "some don\'t". To negate "some", say "none do".'
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'mat243-ch1-t3',
+            number: '1.3',
+            title: 'Methods of Proof',
+            lessons: [
+              {
+                id: 'mat243-ch1-t3-l1',
+                title: 'Direct Proof and Proof by Contrapositive',
+                duration: '16 min',
+                type: 'lesson',
+                content: "Mathematical proofs establish truth with certainty. The most common proof techniques are direct proof, contrapositive, and contradiction.\n\nA direct proof of p → q assumes p is true and logically derives that q must be true. For example, to prove 'if n is even, then n² is even': assume n is even, so n = 2k for some integer k. Then n² = (2k)² = 4k² = 2(2k²), which is even.\n\nProof by contrapositive proves ¬q → ¬p instead of p → q. Since they're logically equivalent, this proves the original. To prove 'if n² is even, then n is even', prove the contrapositive: 'if n is odd, then n² is odd'. If n = 2k+1, then n² = (2k+1)² = 4k² + 4k + 1 = 2(2k² + 2k) + 1, which is odd.\n\nProof by contradiction assumes the negation of what you want to prove and derives a logical impossibility. To prove √2 is irrational, assume √2 = a/b in lowest terms. Then 2b² = a², so a² is even, so a is even, say a = 2c. Then 2b² = 4c², so b² = 2c², so b² is even, so b is even. But then both a and b are even, contradicting 'lowest terms'. Therefore √2 is irrational.\n\nEach technique has its place. Direct proof is cleanest when you can find the logical path. Contrapositive helps when the conclusion is hard to work with. Contradiction is powerful when the negation leads to clear impossibility.",
+                keyPoints: [
+                  'Direct proof: assume p, derive q',
+                  'Contrapositive: prove ¬q → ¬p instead',
+                  'Contradiction: assume negation, derive impossibility'
+                ],
+                tips: ['If you\'re stuck with a direct proof, try contrapositive. Often one direction is much easier than the other.']
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'mat243-ch2',
+        number: 2,
+        title: 'Sets and Functions',
+        duration: '3hr',
+        topics: [
+          {
+            id: 'mat243-ch2-t1',
+            number: '2.1',
+            title: 'Set Theory',
+            lessons: [
+              {
+                id: 'mat243-ch2-t1-l1',
+                title: 'Sets, Subsets, and Set Operations',
+                duration: '14 min',
+                type: 'lesson',
+                content: "A set is an unordered collection of distinct objects called elements. We write a ∈ A to say 'a is an element of A'. Sets can be described by listing elements {1, 2, 3} or by set-builder notation {x | x > 0 and x is an integer}.\n\nImportant sets: ℕ = {0, 1, 2, ...} natural numbers, ℤ = {..., -1, 0, 1, ...} integers, ℚ rationals, ℝ reals, ∅ the empty set.\n\nA ⊆ B means A is a subset of B: every element of A is also in B. A ⊂ B means proper subset: A ⊆ B and A ≠ B. The empty set is a subset of every set.\n\nSet operations: A ∪ B (union) contains elements in A or B or both. A ∩ B (intersection) contains elements in both A and B. A - B (difference) contains elements in A but not in B. Ā or Aᶜ (complement) contains elements not in A.\n\nThe power set P(A) is the set of all subsets of A. If A has n elements, P(A) has 2ⁿ elements. For A = {1, 2}, P(A) = {∅, {1}, {2}, {1,2}}.\n\nThe Cartesian product A × B is the set of all ordered pairs (a, b) where a ∈ A and b ∈ B. If |A| = m and |B| = n, then |A × B| = mn.",
+                keyPoints: [
+                  '∈ means element of; ⊆ means subset',
+                  'Union (∪): in A or B. Intersection (∩): in both',
+                  'Power set has 2ⁿ elements for a set of size n'
+                ],
+                visualExamples: [
+                  {
+                    title: 'Set Operations',
+                    mainFormula: 'A ∪ B, A ∩ B, A - B',
+                    formulaBoxes: [
+                      { formula: 'A ∪ B', description: 'Elements in A OR B (or both)', highlight: false },
+                      { formula: 'A ∩ B', description: 'Elements in A AND B', highlight: true },
+                      { formula: 'A - B', description: 'Elements in A but NOT in B', highlight: false }
+                    ],
+                    annotations: [
+                      { text: 'Union uses OR logic, Intersection uses AND logic', position: 'left', arrow: true }
+                    ],
+                    explanation: 'Set operations mirror logical connectives: ∪ corresponds to ∨, ∩ corresponds to ∧.'
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'mat243-ch2-t2',
+            number: '2.2',
+            title: 'Functions',
+            lessons: [
+              {
+                id: 'mat243-ch2-t2-l1',
+                title: 'Functions, Injections, and Surjections',
+                duration: '15 min',
+                type: 'lesson',
+                content: "A function f: A → B assigns to each element of A exactly one element of B. A is the domain, B is the codomain, and the range is the set of actual outputs {f(a) | a ∈ A} ⊆ B.\n\nA function is injective (one-to-one) if different inputs give different outputs: f(a₁) = f(a₂) implies a₁ = a₂. Graphically, every horizontal line hits the graph at most once.\n\nA function is surjective (onto) if every element of the codomain is hit: for every b ∈ B, there exists a ∈ A with f(a) = b. The range equals the codomain.\n\nA function is bijective if it's both injective and surjective. Bijections have inverses: if f: A → B is bijective, then f⁻¹: B → A exists with f⁻¹(f(a)) = a and f(f⁻¹(b)) = b.\n\nComposition f ∘ g means 'first apply g, then f'. So (f ∘ g)(x) = f(g(x)). Composition is associative but not generally commutative.\n\nFor finite sets, injection means |A| ≤ |B|, surjection means |A| ≥ |B|, and bijection means |A| = |B|. This is the foundation for counting arguments!",
+                keyPoints: [
+                  'Injective: different inputs → different outputs',
+                  'Surjective: every codomain element is hit',
+                  'Bijective: both, enabling inverses'
+                ],
+                tips: ['To prove injectivity, assume f(a₁) = f(a₂) and show a₁ = a₂. To prove surjectivity, start with arbitrary b and find a with f(a) = b.']
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'mat243-ch3',
+        number: 3,
+        title: 'Counting and Combinatorics',
+        duration: '4hr',
+        topics: [
+          {
+            id: 'mat243-ch3-t1',
+            number: '3.1',
+            title: 'Counting Principles',
+            lessons: [
+              {
+                id: 'mat243-ch3-t1-l1',
+                title: 'Product and Sum Rules',
+                duration: '12 min',
+                type: 'lesson',
+                content: "Counting is fundamental to computer science - analyzing algorithms, calculating probabilities, and solving optimization problems all require systematic counting.\n\nThe product rule: if a task can be done in n₁ ways, and for each way another task can be done in n₂ ways, then both tasks together can be done in n₁ × n₂ ways. Creating a password with 26 letter choices followed by 10 digit choices gives 26 × 10 = 260 possibilities.\n\nThe sum rule: if tasks A and B can be done in n₁ and n₂ ways respectively, and they're mutually exclusive, then doing A or B can be done in n₁ + n₂ ways. Choosing from 5 shirts or 3 jackets gives 5 + 3 = 8 options.\n\nPermutations count arrangements where order matters. The number of ways to arrange n distinct objects is n! (n factorial). The number of ways to arrange r objects from n distinct objects is P(n,r) = n!/(n-r)!.\n\nCombinations count selections where order doesn't matter. The number of ways to choose r objects from n is C(n,r) = n!/(r!(n-r)!), also written as 'n choose r'. This counts subsets.\n\nKey distinction: arranging 3 people in 3 chairs uses permutations (3! = 6). Choosing a 3-person committee from 5 people uses combinations (C(5,3) = 10).",
+                keyPoints: [
+                  'Product rule: sequential choices multiply',
+                  'Sum rule: alternative choices add',
+                  'Permutations (order matters): P(n,r) = n!/(n-r)!'
+                ],
+                visualExamples: [
+                  {
+                    title: 'Permutations vs Combinations',
+                    mainFormula: 'P(n,r) vs C(n,r)',
+                    formulaBoxes: [
+                      { formula: 'P(n,r) = n!/(n-r)!', description: 'Arrangements where ORDER MATTERS', highlight: true },
+                      { formula: 'C(n,r) = n!/(r!(n-r)!)', description: 'Selections where ORDER DOESN\'T MATTER', highlight: true }
+                    ],
+                    annotations: [
+                      { text: 'C(n,r) = P(n,r)/r! because r! arrangements give the same combination', position: 'left', arrow: true }
+                    ],
+                    explanation: 'Ask: "Does rearranging the selected items create a different outcome?" If yes, use permutations. If no, use combinations.'
+                  }
+                ]
+              },
+              {
+                id: 'mat243-ch3-t1-l2',
+                title: 'The Binomial Theorem',
+                duration: '10 min',
+                type: 'lesson',
+                content: "The binomial theorem expands (x + y)ⁿ as a sum: (x + y)ⁿ = Σₖ₌₀ⁿ C(n,k) xⁿ⁻ᵏ yᵏ.\n\nFor example, (x + y)³ = C(3,0)x³ + C(3,1)x²y + C(3,2)xy² + C(3,3)y³ = x³ + 3x²y + 3xy² + y³.\n\nThe coefficients C(n,k) form Pascal's triangle, where each entry is the sum of the two entries above it. This pattern emerges because C(n,k) = C(n-1,k-1) + C(n-1,k).\n\nUseful identities: The sum of all C(n,k) for k = 0 to n equals 2ⁿ. This makes sense: C(n,k) counts k-element subsets, so the sum counts all subsets, and there are 2ⁿ subsets of an n-element set.\n\nAlternating sum: Σₖ₌₀ⁿ (-1)ᵏ C(n,k) = 0 for n > 0. This follows from (1-1)ⁿ = 0ⁿ = 0.\n\nThe binomial theorem appears in probability (binomial distribution), algorithm analysis, and anywhere polynomials are expanded.",
+                keyPoints: [
+                  '(x + y)ⁿ = Σ C(n,k) xⁿ⁻ᵏ yᵏ',
+                  'Coefficients form Pascal\'s triangle',
+                  'Sum of C(n,k) = 2ⁿ'
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'mat243-ch4',
+        number: 4,
+        title: 'Relations',
+        duration: '3hr',
+        topics: [
+          {
+            id: 'mat243-ch4-t1',
+            number: '4.1',
+            title: 'Relations and Their Properties',
+            lessons: [
+              {
+                id: 'mat243-ch4-t1-l1',
+                title: 'Equivalence Relations and Partial Orders',
+                duration: '16 min',
+                type: 'lesson',
+                content: "A relation R on a set A is a subset of A × A. We write aRb or (a,b) ∈ R to say a is related to b.\n\nRelations can have special properties. Reflexive: aRa for all a. Symmetric: aRb implies bRa. Antisymmetric: aRb and bRa implies a = b. Transitive: aRb and bRc implies aRc.\n\nAn equivalence relation is reflexive, symmetric, and transitive. The classic example is 'congruence modulo n': a ≡ b (mod n) means n divides (a-b). This is reflexive (a ≡ a), symmetric (a ≡ b implies b ≡ a), and transitive.\n\nEquivalence relations partition the set into equivalence classes. For mod 3, the integers partition into three classes: {...,-3,0,3,6,...}, {...,-2,1,4,7,...}, {...,-1,2,5,8,...}. Every element belongs to exactly one class.\n\nA partial order is reflexive, antisymmetric, and transitive. The classic example is ≤ on numbers, or ⊆ on sets. In a partial order, some elements may be incomparable.\n\nA total order is a partial order where any two elements are comparable. The integers with ≤ form a total order. Subsets of {1,2,3} with ⊆ form a partial order that's not total ({1} and {2} are incomparable).\n\nThese concepts underlie database design, sorting algorithms, and abstract algebra.",
+                keyPoints: [
+                  'Equivalence: reflexive, symmetric, transitive → partitions into classes',
+                  'Partial order: reflexive, antisymmetric, transitive',
+                  'Total order: any two elements comparable'
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'mat243-ch5',
+        number: 5,
+        title: 'Graph Theory',
+        duration: '4hr',
+        topics: [
+          {
+            id: 'mat243-ch5-t1',
+            number: '5.1',
+            title: 'Introduction to Graphs',
+            lessons: [
+              {
+                id: 'mat243-ch5-t1-l1',
+                title: 'Graphs, Paths, and Connectivity',
+                duration: '15 min',
+                type: 'lesson',
+                content: "A graph G = (V, E) consists of vertices V and edges E connecting pairs of vertices. Graphs model networks, relationships, and countless computer science problems.\n\nIn an undirected graph, edges have no direction: {u, v} connects u and v symmetrically. In a directed graph (digraph), edges are ordered pairs (u, v) going from u to v.\n\nThe degree of a vertex is the number of edges incident to it. In a digraph, we distinguish in-degree (incoming edges) and out-degree (outgoing edges). The sum of all degrees equals 2|E| because each edge contributes 2 to the total degree.\n\nA path is a sequence of vertices where each consecutive pair is connected by an edge. A cycle is a path that returns to its starting vertex. A graph is connected if there's a path between every pair of vertices.\n\nA tree is a connected graph with no cycles. Trees have exactly |V| - 1 edges. Adding any edge creates exactly one cycle; removing any edge disconnects the graph.\n\nGraphs can be represented as adjacency matrices (|V| × |V| matrix with 1s for edges) or adjacency lists (each vertex stores its neighbors). Matrices use O(V²) space; lists use O(V + E) space.",
+                keyPoints: [
+                  'Graph = vertices + edges; directed or undirected',
+                  'Degree sum = 2|E|; trees have V-1 edges',
+                  'Adjacency matrix vs adjacency list representations'
+                ],
+                visualExamples: [
+                  {
+                    title: 'Graph Terminology',
+                    mainFormula: 'G = (V, E)',
+                    formulaBoxes: [
+                      { formula: 'V = {vertices}', description: 'The nodes/points in the graph', highlight: false },
+                      { formula: 'E = {edges}', description: 'Connections between vertices', highlight: false },
+                      { formula: 'deg(v)', description: 'Number of edges incident to vertex v', highlight: true }
+                    ],
+                    annotations: [
+                      { text: 'Handshaking Lemma: Σ deg(v) = 2|E|', position: 'left', arrow: true }
+                    ],
+                    explanation: 'Graphs are everywhere: social networks (people are vertices, friendships are edges), road maps, dependency graphs in software.'
+                  }
+                ]
+              },
+              {
+                id: 'mat243-ch5-t1-l2',
+                title: 'Graph Algorithms: BFS and DFS',
+                duration: '14 min',
+                type: 'lesson',
+                content: "Breadth-First Search (BFS) explores a graph level by level. Starting from a source vertex, it first visits all neighbors, then neighbors of neighbors, and so on. BFS uses a queue and finds shortest paths in unweighted graphs.\n\nBFS algorithm: Initialize all vertices as unvisited. Enqueue the source. While the queue isn't empty, dequeue a vertex, process it, and enqueue all unvisited neighbors (marking them visited).\n\nBFS time complexity is O(V + E) - we visit each vertex once and examine each edge once.\n\nDepth-First Search (DFS) explores as far as possible along each branch before backtracking. It uses a stack (or recursion). DFS is useful for detecting cycles, topological sorting, and finding connected components.\n\nDFS algorithm: Mark the current vertex as visited. For each unvisited neighbor, recursively DFS from that neighbor.\n\nDFS also runs in O(V + E) time. It naturally produces a spanning tree of the graph.\n\nBFS finds shortest paths; DFS is simpler to implement recursively and detects back edges for cycle detection. Choose based on what you need to find.",
+                keyPoints: [
+                  'BFS: queue-based, finds shortest paths, level-order',
+                  'DFS: stack/recursion-based, explores deeply first',
+                  'Both run in O(V + E) time'
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  // ==================== MAT 275 - DIFFERENTIAL EQUATIONS ====================
+  {
+    id: 'mat275',
+    title: 'Modern Differential Equations',
+    code: 'MAT 275',
+    subject: 'math',
+    description: 'First and second order differential equations, systems of equations, Laplace transforms, and applications',
+    chapters: [
+      {
+        id: 'mat275-ch1',
+        number: 1,
+        title: 'First-Order Differential Equations',
+        duration: '5hr',
+        topics: [
+          {
+            id: 'mat275-ch1-t1',
+            number: '1.1',
+            title: 'Introduction to Differential Equations',
+            lessons: [
+              {
+                id: 'mat275-ch1-t1-l1',
+                title: 'What are Differential Equations?',
+                duration: '12 min',
+                type: 'lesson',
+                content: "A differential equation is an equation involving derivatives of an unknown function. Unlike algebra where we solve for numbers, here we solve for functions.\n\nThe order of a differential equation is the highest derivative that appears. dy/dx = 2x is first order. d²y/dx² + y = 0 is second order.\n\nA solution is a function that satisfies the equation when substituted. For dy/dx = 2x, the solution is y = x² + C. The constant C represents a family of solutions - infinitely many curves, all shifted vertically.\n\nInitial conditions pin down a specific solution. If we add y(0) = 3, then C = 3, giving y = x² + 3.\n\nDifferential equations model real phenomena: population growth (dP/dt = kP), radioactive decay, cooling objects, spring-mass systems, electrical circuits. The equation captures the relationship between a quantity and its rate of change.\n\nWe classify DEs as ordinary (one independent variable) or partial (multiple independent variables). This course focuses on ODEs. We also distinguish linear equations (y and its derivatives appear linearly) from nonlinear ones.",
+                keyPoints: [
+                  'Differential equations: equations with derivatives',
+                  'Order = highest derivative; solutions are functions',
+                  'Initial conditions determine specific solutions from families'
+                ],
+                tips: ['Always verify your solution by substituting back into the original equation. This catches errors and builds intuition.'],
+                visualExamples: [
+                  {
+                    title: 'General vs Particular Solution',
+                    mainFormula: 'dy/dx = 2x → y = x² + C',
+                    formulaBoxes: [
+                      { formula: 'y = x² + C', description: 'General solution (family of parabolas)', highlight: false },
+                      { formula: 'y(0) = 3', description: 'Initial condition', highlight: false },
+                      { formula: 'y = x² + 3', description: 'Particular solution', highlight: true }
+                    ],
+                    annotations: [
+                      { text: 'Each value of C gives a different parabola in the family', position: 'left', arrow: true }
+                    ],
+                    explanation: 'The general solution contains arbitrary constants. Initial conditions determine specific values for these constants.'
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'mat275-ch1-t2',
+            number: '1.2',
+            title: 'Separable Equations',
+            lessons: [
+              {
+                id: 'mat275-ch1-t2-l1',
+                title: 'Solving Separable Differential Equations',
+                duration: '14 min',
+                type: 'lesson',
+                content: "A separable equation can be written as dy/dx = f(x)g(y), where the right side is a product of a function of x only and a function of y only.\n\nTo solve, separate the variables: (1/g(y)) dy = f(x) dx. Then integrate both sides: ∫(1/g(y)) dy = ∫f(x) dx + C.\n\nExample: Solve dy/dx = xy. Separate: (1/y) dy = x dx. Integrate: ln|y| = x²/2 + C. Solve for y: |y| = e^(x²/2 + C) = e^C · e^(x²/2). Let A = ±e^C: y = Ae^(x²/2).\n\nPopulation growth is modeled by dP/dt = kP. Separating: dP/P = k dt. Integrating: ln|P| = kt + C, so P = P₀e^(kt) where P₀ is the initial population. With k > 0, population grows exponentially.\n\nNewton's law of cooling: dT/dt = -k(T - Tₐ) where Tₐ is ambient temperature. Let u = T - Tₐ, so du/dt = -ku. Solution: u = u₀e^(-kt), so T = Tₐ + (T₀ - Tₐ)e^(-kt). Temperature approaches ambient exponentially.\n\nSeparable equations are the simplest to solve. Always check if separation is possible before trying other methods.",
+                keyPoints: [
+                  'Separable: dy/dx = f(x)g(y) → separate and integrate',
+                  'Exponential growth: dP/dt = kP → P = P₀e^(kt)',
+                  'Cooling: dT/dt = -k(T - Tₐ) → exponential approach to ambient'
+                ],
+                visualExamples: [
+                  {
+                    title: 'Separation of Variables',
+                    mainFormula: 'dy/dx = xy',
+                    formulaBoxes: [
+                      { formula: '(1/y) dy = x dx', description: 'Separate variables', highlight: false },
+                      { formula: '∫(1/y) dy = ∫x dx', description: 'Integrate both sides', highlight: false },
+                      { formula: 'ln|y| = x²/2 + C', description: 'Result of integration', highlight: true },
+                      { formula: 'y = Ae^(x²/2)', description: 'Solve for y', highlight: true }
+                    ],
+                    annotations: [
+                      { text: 'Treat dy/dx as a fraction for separation', position: 'left', arrow: true }
+                    ],
+                    explanation: 'The key is recognizing when the equation can be rewritten with y\'s on one side and x\'s on the other.'
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'mat275-ch1-t3',
+            number: '1.3',
+            title: 'Linear First-Order Equations',
+            lessons: [
+              {
+                id: 'mat275-ch1-t3-l1',
+                title: 'The Integrating Factor Method',
+                duration: '16 min',
+                type: 'lesson',
+                content: "A first-order linear equation has the form dy/dx + P(x)y = Q(x). This is linear in y and dy/dx.\n\nThe integrating factor method solves these systematically. The integrating factor is μ(x) = e^(∫P(x)dx).\n\nMultiply both sides by μ: μ(dy/dx) + μP(x)y = μQ(x). The left side is exactly d/dx[μy] by the product rule! So d/dx[μy] = μQ(x).\n\nIntegrate: μy = ∫μQ(x)dx + C. Solve for y: y = (1/μ)[∫μQ(x)dx + C].\n\nExample: Solve dy/dx + 2y = e^x. Here P(x) = 2, Q(x) = e^x. The integrating factor is μ = e^(∫2dx) = e^(2x).\n\nMultiply: e^(2x)(dy/dx) + 2e^(2x)y = e^(3x). The left side is d/dx[e^(2x)y].\n\nIntegrate: e^(2x)y = ∫e^(3x)dx = (1/3)e^(3x) + C.\n\nSolve: y = (1/3)e^x + Ce^(-2x).\n\nVerify: dy/dx = (1/3)e^x - 2Ce^(-2x). Then dy/dx + 2y = (1/3)e^x - 2Ce^(-2x) + (2/3)e^x + 2Ce^(-2x) = e^x. ✓",
+                keyPoints: [
+                  'Standard form: dy/dx + P(x)y = Q(x)',
+                  'Integrating factor: μ = e^(∫P dx)',
+                  'd/dx[μy] = μQ, then integrate'
+                ],
+                visualExamples: [
+                  {
+                    title: 'Integrating Factor Method',
+                    mainFormula: 'μ(x) = e^(∫P(x)dx)',
+                    formulaBoxes: [
+                      { formula: 'dy/dx + P(x)y = Q(x)', description: 'Standard linear form', highlight: false },
+                      { formula: 'μ = e^(∫P dx)', description: 'Calculate integrating factor', highlight: true },
+                      { formula: 'd/dx[μy] = μQ', description: 'Multiply by μ; left side simplifies', highlight: false },
+                      { formula: 'y = (1/μ)∫μQ dx + C/μ', description: 'Final solution form', highlight: true }
+                    ],
+                    annotations: [
+                      { text: 'The integrating factor makes the left side an exact derivative', position: 'left', arrow: true }
+                    ],
+                    explanation: 'This method works for ALL first-order linear equations. Memorize the pattern!'
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'mat275-ch2',
+        number: 2,
+        title: 'Second-Order Linear Equations',
+        duration: '6hr',
+        topics: [
+          {
+            id: 'mat275-ch2-t1',
+            number: '2.1',
+            title: 'Homogeneous Equations with Constant Coefficients',
+            lessons: [
+              {
+                id: 'mat275-ch2-t1-l1',
+                title: 'The Characteristic Equation',
+                duration: '18 min',
+                type: 'lesson',
+                content: "Consider ay'' + by' + cy = 0 with constant coefficients a, b, c. We guess solutions of the form y = e^(rx).\n\nSubstituting: ar²e^(rx) + bre^(rx) + ce^(rx) = 0. Factor out e^(rx): (ar² + br + c)e^(rx) = 0. Since e^(rx) ≠ 0, we need ar² + br + c = 0.\n\nThis is the characteristic equation. Its roots determine the solution form.\n\nCase 1: Two distinct real roots r₁, r₂. General solution: y = c₁e^(r₁x) + c₂e^(r₂x).\n\nCase 2: One repeated real root r. General solution: y = c₁e^(rx) + c₂xe^(rx). The factor x appears because we need two independent solutions.\n\nCase 3: Complex conjugate roots α ± βi. General solution: y = e^(αx)(c₁cos(βx) + c₂sin(βx)). This produces oscillatory behavior.\n\nExample: y'' - 5y' + 6y = 0. Characteristic: r² - 5r + 6 = 0, so (r-2)(r-3) = 0, giving r = 2, 3. Solution: y = c₁e^(2x) + c₂e^(3x).\n\nExample: y'' + 4y = 0. Characteristic: r² + 4 = 0, so r = ±2i. This is α = 0, β = 2. Solution: y = c₁cos(2x) + c₂sin(2x). Pure oscillation!",
+                keyPoints: [
+                  'Guess y = e^(rx), get characteristic equation ar² + br + c = 0',
+                  'Distinct roots: c₁e^(r₁x) + c₂e^(r₂x)',
+                  'Complex roots α±βi: e^(αx)(c₁cos(βx) + c₂sin(βx))'
+                ],
+                visualExamples: [
+                  {
+                    title: 'Characteristic Equation Cases',
+                    mainFormula: 'ar² + br + c = 0',
+                    formulaBoxes: [
+                      { formula: 'r₁, r₂ real distinct', description: 'y = c₁e^(r₁x) + c₂e^(r₂x)', highlight: false },
+                      { formula: 'r repeated', description: 'y = c₁e^(rx) + c₂xe^(rx)', highlight: false },
+                      { formula: 'r = α ± βi complex', description: 'y = e^(αx)(c₁cos(βx) + c₂sin(βx))', highlight: true }
+                    ],
+                    annotations: [
+                      { text: 'Complex roots produce oscillations!', position: 'right', arrow: true }
+                    ],
+                    explanation: 'The discriminant b² - 4ac determines which case applies, just like in the quadratic formula.'
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'mat275-ch2-t2',
+            number: '2.2',
+            title: 'Nonhomogeneous Equations',
+            lessons: [
+              {
+                id: 'mat275-ch2-t2-l1',
+                title: 'Method of Undetermined Coefficients',
+                duration: '16 min',
+                type: 'lesson',
+                content: "For ay'' + by' + cy = g(x), the general solution is y = yₕ + yₚ where yₕ is the homogeneous solution and yₚ is a particular solution.\n\nUndetermined coefficients works when g(x) is a polynomial, exponential, sine, cosine, or products of these.\n\nThe idea: guess the form of yₚ based on g(x), with unknown coefficients. Substitute into the equation and solve for the coefficients.\n\nIf g(x) = polynomial of degree n, try yₚ = Aₙxⁿ + ... + A₁x + A₀.\nIf g(x) = e^(kx), try yₚ = Ae^(kx).\nIf g(x) = cos(kx) or sin(kx), try yₚ = Acos(kx) + Bsin(kx).\nFor products, use products of the corresponding forms.\n\nCrucial modification: if your guess is part of yₕ, multiply by x (or x² if needed) until it's independent.\n\nExample: y'' - 3y' + 2y = 4e^(3x). Characteristic: r² - 3r + 2 = 0, roots r = 1, 2. So yₕ = c₁e^x + c₂e^(2x).\n\nTry yₚ = Ae^(3x). Then y'ₚ = 3Ae^(3x), y''ₚ = 9Ae^(3x). Substitute: 9Ae^(3x) - 9Ae^(3x) + 2Ae^(3x) = 4e^(3x). So 2A = 4, A = 2.\n\nGeneral solution: y = c₁e^x + c₂e^(2x) + 2e^(3x).",
+                keyPoints: [
+                  'General solution = homogeneous + particular',
+                  'Guess form based on g(x), solve for coefficients',
+                  'If guess matches yₕ, multiply by x'
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'mat275-ch3',
+        number: 3,
+        title: 'Laplace Transforms',
+        duration: '5hr',
+        topics: [
+          {
+            id: 'mat275-ch3-t1',
+            number: '3.1',
+            title: 'Definition and Basic Transforms',
+            lessons: [
+              {
+                id: 'mat275-ch3-t1-l1',
+                title: 'Introduction to Laplace Transforms',
+                duration: '15 min',
+                type: 'lesson',
+                content: "The Laplace transform converts differential equations into algebraic equations, which are easier to solve. It's especially powerful for initial value problems.\n\nDefinition: L{f(t)} = F(s) = ∫₀^∞ e^(-st)f(t)dt. We transform functions of t into functions of s.\n\nBasic transforms:\nL{1} = 1/s for s > 0\nL{t} = 1/s²\nL{tⁿ} = n!/s^(n+1)\nL{e^(at)} = 1/(s-a) for s > a\nL{sin(bt)} = b/(s² + b²)\nL{cos(bt)} = s/(s² + b²)\n\nLinearity: L{af(t) + bg(t)} = aL{f(t)} + bL{g(t)}. Transforms distribute over sums.\n\nCrucially, L{f'(t)} = sF(s) - f(0). Differentiation becomes multiplication by s (minus initial value). Similarly, L{f''(t)} = s²F(s) - sf(0) - f'(0).\n\nThis is the key: derivatives turn into polynomials in s. A differential equation becomes an algebraic equation in F(s). Solve for F(s), then inverse transform to get f(t).",
+                keyPoints: [
+                  'L{f(t)} = ∫₀^∞ e^(-st)f(t)dt',
+                  'Transforms derivatives: L{f\'} = sF(s) - f(0)',
+                  'Converts DEs to algebraic equations'
+                ],
+                visualExamples: [
+                  {
+                    title: 'Common Laplace Transforms',
+                    mainFormula: 'L{f(t)} = F(s)',
+                    formulaBoxes: [
+                      { formula: 'L{1} = 1/s', description: 'Constant function', highlight: false },
+                      { formula: 'L{e^(at)} = 1/(s-a)', description: 'Exponential', highlight: true },
+                      { formula: 'L{sin(bt)} = b/(s²+b²)', description: 'Sine function', highlight: false },
+                      { formula: 'L{f\'} = sF(s) - f(0)', description: 'Derivative property', highlight: true }
+                    ],
+                    annotations: [
+                      { text: 'Memorize these - they\'re used constantly!', position: 'left', arrow: true }
+                    ],
+                    explanation: 'The Laplace transform is a powerful tool because it turns calculus into algebra.'
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'mat275-ch3-t2',
+            number: '3.2',
+            title: 'Solving Initial Value Problems',
+            lessons: [
+              {
+                id: 'mat275-ch3-t2-l1',
+                title: 'Using Laplace Transforms to Solve DEs',
+                duration: '18 min',
+                type: 'lesson',
+                content: "The Laplace method for solving y'' + ay' + by = g(t) with initial conditions y(0), y'(0):\n\nStep 1: Take the Laplace transform of both sides.\nL{y''} + aL{y'} + bL{y} = L{g(t)}\n[s²Y(s) - sy(0) - y'(0)] + a[sY(s) - y(0)] + bY(s) = G(s)\n\nStep 2: Solve algebraically for Y(s).\n(s² + as + b)Y(s) = G(s) + sy(0) + y'(0) + ay(0)\nY(s) = [G(s) + initial value terms] / (s² + as + b)\n\nStep 3: Use partial fractions to simplify Y(s).\n\nStep 4: Take the inverse Laplace transform to find y(t).\n\nExample: Solve y'' + 4y = 0 with y(0) = 2, y'(0) = 0.\n\nTransform: s²Y - 2s - 0 + 4Y = 0. So (s² + 4)Y = 2s, Y = 2s/(s² + 4).\n\nRecognize: L{cos(2t)} = s/(s² + 4). So Y = 2 · s/(s² + 4).\n\nInverse: y(t) = 2cos(2t).\n\nThe Laplace method automatically handles initial conditions - they appear in the algebraic equation. This is its major advantage over other methods.",
+                keyPoints: [
+                  'Transform DE → algebraic equation in Y(s)',
+                  'Initial conditions automatically incorporated',
+                  'Solve for Y(s), partial fractions, inverse transform'
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'mat275-ch4',
+        number: 4,
+        title: 'Systems of Differential Equations',
+        duration: '4hr',
+        topics: [
+          {
+            id: 'mat275-ch4-t1',
+            number: '4.1',
+            title: 'Linear Systems',
+            lessons: [
+              {
+                id: 'mat275-ch4-t1-l1',
+                title: 'Solving Systems Using Eigenvalues',
+                duration: '18 min',
+                type: 'lesson',
+                content: "A system of two first-order linear DEs can be written as X' = AX where X is a vector [x, y]ᵀ and A is a 2×2 matrix.\n\nWe guess solutions of the form X = ve^(λt) where v is a constant vector. Substituting: λve^(λt) = Ave^(λt), so Av = λv.\n\nThis means λ is an eigenvalue and v is an eigenvector of A! The solution method reduces to finding eigenvalues and eigenvectors.\n\nFor a 2×2 matrix A, find eigenvalues by solving det(A - λI) = 0, which gives a quadratic. Then for each eigenvalue, solve (A - λI)v = 0 to find the eigenvector.\n\nCase 1: Two distinct real eigenvalues λ₁, λ₂ with eigenvectors v₁, v₂.\nGeneral solution: X = c₁v₁e^(λ₁t) + c₂v₂e^(λ₂t)\n\nCase 2: Complex eigenvalues α ± βi with eigenvector v = a + bi.\nSolution involves e^(αt)cos(βt) and e^(αt)sin(βt) - oscillatory behavior.\n\nCase 3: Repeated eigenvalue - may need generalized eigenvectors.\n\nPhysical interpretation: Positive eigenvalues mean growth, negative mean decay. Complex eigenvalues mean oscillation. The eigenvectors determine the directions of these behaviors.",
+                keyPoints: [
+                  'Write system as X\' = AX',
+                  'Eigenvalues determine solution type',
+                  'X = c₁v₁e^(λ₁t) + c₂v₂e^(λ₂t) for distinct real eigenvalues'
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  // ==================== CSE 310 - DATA STRUCTURES & ALGORITHMS ====================
+  {
+    id: 'cse310',
+    title: 'Data Structures and Algorithms',
+    code: 'CSE 310',
+    subject: 'cse',
+    description: 'Advanced data structures, algorithm design, complexity analysis, sorting, graphs, and dynamic programming',
+    chapters: [
+      {
+        id: 'cse310-ch1',
+        number: 1,
+        title: 'Algorithm Analysis',
+        duration: '4hr',
+        topics: [
+          {
+            id: 'cse310-ch1-t1',
+            number: '1.1',
+            title: 'Asymptotic Notation',
+            lessons: [
+              {
+                id: 'cse310-ch1-t1-l1',
+                title: 'Big-O, Big-Omega, and Big-Theta',
+                duration: '16 min',
+                type: 'lesson',
+                content: "Algorithm analysis predicts how resource usage scales with input size. We care about behavior as inputs get large, not exact counts.\n\nBig-O notation O(g(n)) describes an upper bound. f(n) = O(g(n)) means f(n) ≤ c·g(n) for some constant c and all sufficiently large n. We say f 'is at most order g'. O(n²) means the algorithm takes at most quadratic time.\n\nBig-Omega Ω(g(n)) describes a lower bound. f(n) = Ω(g(n)) means f(n) ≥ c·g(n) for some c > 0 and large n. It represents 'at least' growth.\n\nBig-Theta Θ(g(n)) is a tight bound - both upper and lower. f(n) = Θ(g(n)) means c₁·g(n) ≤ f(n) ≤ c₂·g(n). The algorithm grows exactly like g(n) asymptotically.\n\nCommon complexities in order: O(1) constant, O(log n) logarithmic, O(n) linear, O(n log n) linearithmic, O(n²) quadratic, O(n³) cubic, O(2ⁿ) exponential.\n\nRules: Drop constants (2n² → O(n²)). Drop lower-order terms (n² + n → O(n²)). Multiply for nested loops. Add for sequential operations.\n\nExample: Two nested loops over n elements is O(n²). A loop followed by another loop is O(n) + O(n) = O(n).",
+                keyPoints: [
+                  'O(g): upper bound; Ω(g): lower bound; Θ(g): tight bound',
+                  'Drop constants and lower-order terms',
+                  'Common: O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(2ⁿ)'
+                ],
+                visualExamples: [
+                  {
+                    title: 'Asymptotic Notation',
+                    mainFormula: 'O(g(n)), Ω(g(n)), Θ(g(n))',
+                    formulaBoxes: [
+                      { formula: 'O(g(n))', description: 'Upper bound: f(n) ≤ c·g(n)', highlight: true },
+                      { formula: 'Ω(g(n))', description: 'Lower bound: f(n) ≥ c·g(n)', highlight: false },
+                      { formula: 'Θ(g(n))', description: 'Tight bound: c₁·g(n) ≤ f(n) ≤ c₂·g(n)', highlight: true }
+                    ],
+                    annotations: [
+                      { text: 'Big-O is most common for "worst case" analysis', position: 'left', arrow: true }
+                    ],
+                    explanation: 'Think of O as ≤, Ω as ≥, and Θ as = for growth rates.'
+                  }
+                ]
+              },
+              {
+                id: 'cse310-ch1-t1-l2',
+                title: 'Analyzing Recursive Algorithms',
+                duration: '14 min',
+                type: 'lesson',
+                content: "Recursive algorithms are analyzed using recurrence relations. T(n) expresses the time for input size n in terms of smaller inputs.\n\nMerge sort: T(n) = 2T(n/2) + Θ(n). We make 2 recursive calls on halves, then merge in linear time.\n\nBinary search: T(n) = T(n/2) + Θ(1). One recursive call on half, constant work otherwise.\n\nThe Master Theorem solves recurrences of the form T(n) = aT(n/b) + f(n), where a ≥ 1 is the number of subproblems, n/b is the subproblem size, and f(n) is the work outside recursion.\n\nCompare f(n) to n^(log_b(a)):\n- If f(n) = O(n^(log_b(a) - ε)), then T(n) = Θ(n^(log_b(a))). Recursion dominates.\n- If f(n) = Θ(n^(log_b(a))), then T(n) = Θ(n^(log_b(a)) log n). Equal work at each level.\n- If f(n) = Ω(n^(log_b(a) + ε)), then T(n) = Θ(f(n)). Non-recursive work dominates.\n\nMerge sort: a=2, b=2, f(n)=n. log₂2=1, so compare n to n¹. They're equal! T(n) = Θ(n log n).\n\nBinary search: a=1, b=2, f(n)=1. log₂1=0, so compare 1 to n⁰=1. Equal! T(n) = Θ(log n).",
+                keyPoints: [
+                  'Recurrence: T(n) in terms of T(smaller)',
+                  'Master Theorem: T(n) = aT(n/b) + f(n)',
+                  'Compare f(n) to n^(log_b(a)) to determine complexity'
+                ],
+                visualExamples: [
+                  {
+                    title: 'Master Theorem',
+                    mainFormula: 'T(n) = aT(n/b) + f(n)',
+                    formulaBoxes: [
+                      { formula: 'a = # subproblems', description: 'How many recursive calls?', highlight: false },
+                      { formula: 'n/b = subproblem size', description: 'How much smaller?', highlight: false },
+                      { formula: 'f(n) = non-recursive work', description: 'Work at current level', highlight: false },
+                      { formula: 'Compare f(n) to n^(log_b(a))', description: 'Determines which case applies', highlight: true }
+                    ],
+                    annotations: [
+                      { text: 'If equal: T(n) = Θ(f(n) log n)', position: 'right', arrow: true }
+                    ],
+                    explanation: 'The Master Theorem is a shortcut for analyzing divide-and-conquer algorithms.'
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'cse310-ch2',
+        number: 2,
+        title: 'Sorting Algorithms',
+        duration: '5hr',
+        topics: [
+          {
+            id: 'cse310-ch2-t1',
+            number: '2.1',
+            title: 'Comparison-Based Sorting',
+            lessons: [
+              {
+                id: 'cse310-ch2-t1-l1',
+                title: 'Merge Sort and Quick Sort',
+                duration: '18 min',
+                type: 'lesson',
+                content: "Merge sort divides the array in half, recursively sorts each half, then merges the sorted halves. The key insight: merging two sorted arrays takes linear time.\n\nMerge sort analysis: T(n) = 2T(n/2) + Θ(n). By the Master Theorem, T(n) = Θ(n log n). This is optimal for comparison-based sorting! The lower bound is Ω(n log n) because we need log(n!) = Θ(n log n) comparisons to distinguish n! permutations.\n\nMerge sort is stable (preserves order of equal elements) and consistent (always n log n), but requires O(n) extra space for merging.\n\nQuick sort picks a 'pivot' element, partitions the array so elements less than pivot come before it and greater come after, then recursively sorts the partitions.\n\nQuick sort analysis: Best/average case O(n log n) when partitions are balanced. Worst case O(n²) when pivot always selects min or max. Randomized pivot selection gives expected O(n log n).\n\nQuick sort is in-place (O(log n) stack space) and often faster than merge sort due to cache efficiency, despite the same asymptotic complexity. However, it's not stable.\n\nIn practice: Use quick sort for general sorting, merge sort when stability matters or for linked lists, and hybrid algorithms like Timsort (used by Python and Java) for the best of both.",
+                keyPoints: [
+                  'Merge sort: Θ(n log n) always, stable, O(n) space',
+                  'Quick sort: O(n log n) average, O(n²) worst, in-place',
+                  'Lower bound for comparison sorts: Ω(n log n)'
+                ],
+                visualExamples: [
+                  {
+                    title: 'Sorting Algorithm Comparison',
+                    mainFormula: 'Comparison: Merge vs Quick Sort',
+                    formulaBoxes: [
+                      { formula: 'Merge Sort: Θ(n log n)', description: 'Always n log n, stable, needs O(n) space', highlight: true },
+                      { formula: 'Quick Sort: O(n log n) avg', description: 'Fast in practice, in-place, not stable', highlight: true },
+                      { formula: 'Quick Sort: O(n²) worst', description: 'Bad pivot choices cause quadratic time', highlight: false }
+                    ],
+                    annotations: [
+                      { text: 'No comparison sort can beat Ω(n log n)', position: 'left', arrow: true }
+                    ],
+                    explanation: 'Choose based on stability requirements and space constraints.'
+                  }
+                ]
+              },
+              {
+                id: 'cse310-ch2-t1-l2',
+                title: 'Heap Sort',
+                duration: '14 min',
+                type: 'lesson',
+                content: "A heap is a complete binary tree where each node is greater than (max-heap) or less than (min-heap) its children. Heaps support insert and extract-max in O(log n) time.\n\nHeap property: For a max-heap, A[parent(i)] ≥ A[i]. In array representation: parent(i) = (i-1)/2, left(i) = 2i+1, right(i) = 2i+2.\n\nHeapify(A, i) fixes the heap property at node i assuming subtrees are already heaps. Compare A[i] with its children, swap with the larger child if needed, and recursively heapify the affected subtree. Time: O(log n).\n\nBuild-Heap converts an arbitrary array to a heap. Call heapify on each non-leaf node from bottom to top. Time: O(n), not O(n log n) as you might expect, because most nodes are near the bottom.\n\nHeap sort: Build a max-heap. Repeatedly extract the max (swap root with last element, reduce heap size, heapify root). Time: O(n log n).\n\nHeap sort is in-place and has guaranteed O(n log n) worst-case time, but it's not stable and has poor cache performance compared to quick sort.\n\nPriority queues are the main application of heaps: efficiently support insert and extract-min/max operations.",
+                keyPoints: [
+                  'Heap: complete binary tree with heap property',
+                  'Heapify: O(log n); Build-Heap: O(n)',
+                  'Heap sort: O(n log n) worst case, in-place, not stable'
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'cse310-ch3',
+        number: 3,
+        title: 'Trees and Binary Search Trees',
+        duration: '4hr',
+        topics: [
+          {
+            id: 'cse310-ch3-t1',
+            number: '3.1',
+            title: 'Binary Search Trees',
+            lessons: [
+              {
+                id: 'cse310-ch3-t1-l1',
+                title: 'BST Operations',
+                duration: '16 min',
+                type: 'lesson',
+                content: "A binary search tree (BST) is a binary tree where for every node, all keys in the left subtree are smaller and all keys in the right subtree are larger.\n\nSearch: Compare target with current node. If smaller, go left; if larger, go right. Time: O(h) where h is tree height.\n\nInsert: Search for the key's position, insert as a new leaf. Time: O(h).\n\nDelete is trickier. Three cases:\n1. Node is a leaf: just remove it.\n2. Node has one child: replace node with its child.\n3. Node has two children: replace with in-order successor (leftmost node in right subtree), then delete the successor.\n\nIn-order traversal (left, root, right) visits nodes in sorted order. This is the key property of BSTs.\n\nThe height h can range from log n (balanced tree) to n (degenerate tree that's a linked list). Average case for random insertions is O(log n), but worst case is O(n).\n\nBalanced BSTs (AVL trees, Red-Black trees) maintain O(log n) height through rotations during insert/delete, guaranteeing O(log n) operations.\n\nBSTs support dynamic sorted data: insert, delete, search, min, max, predecessor, successor all in O(log n) for balanced trees.",
+                keyPoints: [
+                  'BST property: left < node < right',
+                  'Search, insert, delete: O(h) where h is height',
+                  'Balanced BSTs guarantee h = O(log n)'
+                ],
+                visualExamples: [
+                  {
+                    title: 'BST Operations Complexity',
+                    mainFormula: 'Time: O(h)',
+                    formulaBoxes: [
+                      { formula: 'Search: O(h)', description: 'Compare and go left or right', highlight: false },
+                      { formula: 'Insert: O(h)', description: 'Search for position, add leaf', highlight: false },
+                      { formula: 'Delete: O(h)', description: 'Three cases based on children', highlight: false },
+                      { formula: 'Balanced: h = O(log n)', description: 'AVL, Red-Black trees maintain balance', highlight: true }
+                    ],
+                    annotations: [
+                      { text: 'Unbalanced BST degenerates to O(n) operations', position: 'left', arrow: true }
+                    ],
+                    explanation: 'The height determines efficiency. Balanced trees are crucial for worst-case guarantees.'
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'cse310-ch4',
+        number: 4,
+        title: 'Hash Tables',
+        duration: '3hr',
+        topics: [
+          {
+            id: 'cse310-ch4-t1',
+            number: '4.1',
+            title: 'Hashing Fundamentals',
+            lessons: [
+              {
+                id: 'cse310-ch4-t1-l1',
+                title: 'Hash Functions and Collision Resolution',
+                duration: '16 min',
+                type: 'lesson',
+                content: "Hash tables provide O(1) average-case insert, delete, and search by using a hash function to compute array indices from keys.\n\nA hash function h(k) maps keys to indices in range [0, m-1]. Good hash functions distribute keys uniformly across the table.\n\nDivision method: h(k) = k mod m. Choose m as a prime not close to a power of 2.\n\nMultiplication method: h(k) = floor(m(kA mod 1)) where A ≈ (√5 - 1)/2 works well.\n\nCollisions occur when h(k₁) = h(k₂) for different keys. Two main resolution strategies:\n\nChaining: Each table slot holds a linked list of elements hashing to that slot. Search walks the list. Average list length is n/m = α (load factor). Operations are O(1 + α) average.\n\nOpen addressing: All elements stored in the table itself. On collision, probe for an empty slot. Linear probing: try h(k)+1, h(k)+2, etc. Quadratic probing: try h(k)+1², h(k)+2², etc. Double hashing: use a second hash function for probe sequence.\n\nOpen addressing requires α < 1 and suffers from clustering (consecutive runs of filled slots). Deletions are tricky - use tombstones.\n\nHash tables excel when you need fast lookup by key. They don't support ordering operations like min/max efficiently.",
+                keyPoints: [
+                  'Hash function maps keys to indices',
+                  'Chaining: linked lists at each slot',
+                  'Open addressing: probe for empty slots'
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'cse310-ch5',
+        number: 5,
+        title: 'Graph Algorithms',
+        duration: '5hr',
+        topics: [
+          {
+            id: 'cse310-ch5-t1',
+            number: '5.1',
+            title: 'Shortest Paths',
+            lessons: [
+              {
+                id: 'cse310-ch5-t1-l1',
+                title: "Dijkstra's Algorithm",
+                duration: '18 min',
+                type: 'lesson',
+                content: "Dijkstra's algorithm finds shortest paths from a source vertex to all other vertices in a graph with non-negative edge weights.\n\nIdea: Maintain a set S of vertices whose shortest path is known. Repeatedly add the closest vertex not in S, then update distances to its neighbors.\n\nAlgorithm:\n1. Initialize d[source] = 0, d[v] = ∞ for all other vertices.\n2. Use a priority queue keyed by distance.\n3. Extract minimum, add to S.\n4. For each neighbor: if d[u] + w(u,v) < d[v], update d[v] and add to queue.\n5. Repeat until queue empty.\n\nCorrectness relies on edge weights being non-negative. The greedy choice of the minimum distance vertex is always optimal because no shorter path can be found later.\n\nTime complexity: O((V + E) log V) with a binary heap, O(V² + E) with an array. For sparse graphs, use the heap. For dense graphs, the array version may be faster.\n\nDijkstra's doesn't work with negative edges because a later discovery might provide a shorter path. For negative edges (without negative cycles), use Bellman-Ford: O(VE) time, relaxes all edges V-1 times.\n\nApplications: GPS navigation, network routing, and any weighted shortest-path problem with non-negative weights.",
+                keyPoints: [
+                  'Greedy: always process minimum distance vertex',
+                  'Time: O((V+E) log V) with binary heap',
+                  'Requires non-negative edge weights'
+                ],
+                visualExamples: [
+                  {
+                    title: "Dijkstra's Algorithm",
+                    mainFormula: 'd[v] = min(d[v], d[u] + w(u,v))',
+                    formulaBoxes: [
+                      { formula: 'd[source] = 0', description: 'Initialize source distance', highlight: false },
+                      { formula: 'd[v] = ∞', description: 'All others start at infinity', highlight: false },
+                      { formula: 'Extract-Min + Relax', description: 'Greedily process closest vertex', highlight: true }
+                    ],
+                    annotations: [
+                      { text: 'Priority queue enables efficient minimum extraction', position: 'left', arrow: true }
+                    ],
+                    explanation: 'The "relaxation" step checks if going through u provides a shorter path to v.'
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'cse310-ch5-t2',
+            number: '5.2',
+            title: 'Minimum Spanning Trees',
+            lessons: [
+              {
+                id: 'cse310-ch5-t2-l1',
+                title: 'Prim and Kruskal Algorithms',
+                duration: '16 min',
+                type: 'lesson',
+                content: "A minimum spanning tree (MST) of a connected, weighted graph is a tree including all vertices with minimum total edge weight.\n\nPrim's algorithm: Grow the tree from a starting vertex. Repeatedly add the minimum weight edge connecting the tree to a new vertex.\n\nPrim's implementation: Use a priority queue of vertices keyed by minimum edge weight to the growing tree. Update keys when new edges are discovered. Time: O((V+E) log V) with binary heap.\n\nKruskal's algorithm: Sort all edges by weight. Add edges in order, skipping any that would create a cycle.\n\nKruskal uses Union-Find (disjoint set) to efficiently check if adding an edge creates a cycle. If the two endpoints are in different sets, add the edge and union the sets. Time: O(E log E) for sorting, nearly O(E) for union-find with path compression.\n\nBoth algorithms are greedy and always produce an MST. They make locally optimal choices that turn out to be globally optimal.\n\nProof of correctness relies on the 'cut property': for any cut (partition of vertices), the minimum weight edge crossing the cut is in some MST.\n\nApplications: Network design (minimize cable/pipe length), clustering (delete heavy edges from MST), and approximation algorithms.",
+                keyPoints: [
+                  'Prim: grow tree, add minimum edge to new vertex',
+                  'Kruskal: sort edges, add if no cycle (Union-Find)',
+                  'Both are greedy, both produce MST'
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'cse310-ch6',
+        number: 6,
+        title: 'Dynamic Programming',
+        duration: '5hr',
+        topics: [
+          {
+            id: 'cse310-ch6-t1',
+            number: '6.1',
+            title: 'DP Principles',
+            lessons: [
+              {
+                id: 'cse310-ch6-t1-l1',
+                title: 'Introduction to Dynamic Programming',
+                duration: '18 min',
+                type: 'lesson',
+                content: "Dynamic programming solves problems by combining solutions to overlapping subproblems. It's applicable when a problem has optimal substructure (optimal solution contains optimal solutions to subproblems) and overlapping subproblems.\n\nKey insight: Compute each subproblem once and store the result. This avoids redundant computation that makes naive recursion exponential.\n\nTwo approaches:\n1. Top-down with memoization: Write recursive solution, cache results.\n2. Bottom-up: Fill a table in order so subproblems are solved before needed.\n\nFibonacci example: Naive recursion is O(2ⁿ) because fib(n-1) and fib(n-2) overlap. With memoization: O(n) time, O(n) space.\n\nDP recipe:\n1. Define subproblems: What are we computing for each state?\n2. Write recurrence: How does the solution depend on smaller subproblems?\n3. Identify base cases.\n4. Determine computation order (bottom-up) or use memoization (top-down).\n5. Analyze time and space.\n\nClassic examples: Longest common subsequence, edit distance, matrix chain multiplication, knapsack, shortest paths (Bellman-Ford, Floyd-Warshall).\n\nDP transforms exponential time into polynomial time by recognizing and eliminating redundant computation.",
+                keyPoints: [
+                  'Optimal substructure + overlapping subproblems',
+                  'Memoization (top-down) or tabulation (bottom-up)',
+                  'Transforms exponential → polynomial time'
+                ],
+                visualExamples: [
+                  {
+                    title: 'Dynamic Programming Steps',
+                    mainFormula: 'DP = Subproblems + Recurrence + Memoization',
+                    formulaBoxes: [
+                      { formula: '1. Define subproblems', description: 'What states do we need?', highlight: false },
+                      { formula: '2. Write recurrence', description: 'How do solutions relate?', highlight: true },
+                      { formula: '3. Base cases', description: 'Where do we start?', highlight: false },
+                      { formula: '4. Order/Memoize', description: 'How to compute efficiently?', highlight: true }
+                    ],
+                    annotations: [
+                      { text: 'The recurrence relation is the heart of DP', position: 'left', arrow: true }
+                    ],
+                    explanation: 'DP is about identifying what information to remember and how to combine it.'
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  // ==================== CSE 330 - OPERATING SYSTEMS ====================
+  {
+    id: 'cse330',
+    title: 'Operating Systems',
+    code: 'CSE 330',
+    subject: 'cse',
+    description: 'Processes, threads, synchronization, memory management, file systems, and security',
+    chapters: [
+      {
+        id: 'cse330-ch1',
+        number: 1,
+        title: 'Introduction to Operating Systems',
+        duration: '2hr',
+        topics: [
+          {
+            id: 'cse330-ch1-t1',
+            number: '1.1',
+            title: 'OS Fundamentals',
+            lessons: [
+              {
+                id: 'cse330-ch1-t1-l1',
+                title: 'What is an Operating System?',
+                duration: '12 min',
+                type: 'lesson',
+                content: "An operating system is software that manages computer hardware and provides services for programs. It's the intermediary between users and hardware.\n\nKey roles: Resource allocation (CPU, memory, I/O devices), abstraction (hide hardware complexity), protection (isolate processes, enforce security), and efficiency (maximize resource utilization).\n\nOS structure: The kernel is the core, running in privileged mode with full hardware access. User programs run in user mode with restricted access. System calls are the interface between them.\n\nCommon OS types: Batch systems (process jobs sequentially), time-sharing (multiple users, rapid switching), real-time (guaranteed response times), distributed (multiple machines), and mobile (power-constrained devices).\n\nKernel architectures: Monolithic kernels (Linux) have all services in kernel space - fast but complex. Microkernels (MINIX) keep only essentials in kernel - more modular but slower due to message passing. Hybrid kernels (Windows NT) combine both approaches.\n\nThe OS provides abstractions: processes (running programs), virtual memory (each program thinks it has all memory), files (persistent named data). These abstractions hide hardware complexity and enable portability.\n\nYou interact with the OS through shell (command line), GUI, or system calls in programs.",
+                keyPoints: [
+                  'OS manages hardware and provides services',
+                  'Kernel runs in privileged mode; user programs in user mode',
+                  'Key abstractions: processes, virtual memory, files'
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'cse330-ch2',
+        number: 2,
+        title: 'Processes and Threads',
+        duration: '5hr',
+        topics: [
+          {
+            id: 'cse330-ch2-t1',
+            number: '2.1',
+            title: 'Process Concepts',
+            lessons: [
+              {
+                id: 'cse330-ch2-t1-l1',
+                title: 'Processes and Process States',
+                duration: '14 min',
+                type: 'lesson',
+                content: "A process is a program in execution. It includes the program code, current activity (program counter, registers), stack (temporary data), data section (global variables), and heap (dynamically allocated memory).\n\nProcess states: New (being created), Ready (waiting for CPU), Running (executing), Waiting/Blocked (waiting for I/O or event), Terminated (finished). The scheduler moves processes between Ready and Running.\n\nThe Process Control Block (PCB) stores all information about a process: state, program counter, CPU registers, memory management info, I/O status, accounting info. When switching processes, the OS saves the current process's PCB and loads the next process's.\n\nContext switching is the overhead of switching CPU from one process to another. The OS must save state, select next process (scheduling), and restore state. It takes microseconds but adds up with frequent switches.\n\nProcess creation: Parent creates child (fork in Unix). Options include resource sharing (all, some, or none) and execution (concurrent or parent waits). Child gets a copy of parent's address space.\n\nProcess termination: Normal exit, error exit, killed by another process (kill), or killed by OS (resource violation). Parent may wait for child to collect exit status.\n\nInter-process communication (IPC): Shared memory (fast but needs synchronization) or message passing (cleaner but slower).",
+                keyPoints: [
+                  'Process = program + execution state',
+                  'States: New, Ready, Running, Waiting, Terminated',
+                  'PCB stores all process information'
+                ],
+                visualExamples: [
+                  {
+                    title: 'Process State Diagram',
+                    mainFormula: 'New → Ready → Running → Terminated',
+                    formulaBoxes: [
+                      { formula: 'New → Ready', description: 'Process created, waiting for CPU', highlight: false },
+                      { formula: 'Ready → Running', description: 'Scheduler dispatches process', highlight: true },
+                      { formula: 'Running → Waiting', description: 'Process needs I/O or event', highlight: false },
+                      { formula: 'Running → Ready', description: 'Time slice expired (preemption)', highlight: true }
+                    ],
+                    annotations: [
+                      { text: 'Context switch saves/restores PCB', position: 'left', arrow: true }
+                    ],
+                    explanation: 'Understanding process states is fundamental to understanding CPU scheduling.'
+                  }
+                ]
+              },
+              {
+                id: 'cse330-ch2-t1-l2',
+                title: 'Threads and Multithreading',
+                duration: '16 min',
+                type: 'lesson',
+                content: "A thread is a lightweight process - a unit of CPU execution within a process. Threads of the same process share code, data, and resources, but each has its own registers, stack, and program counter.\n\nWhy threads? Creating a thread is much cheaper than creating a process (no need to copy address space). Communication is faster (shared memory). Parallelism: multiple threads can run on multiple cores.\n\nSingle-threaded vs multi-threaded: A web server can handle each request in a separate thread, enabling concurrent handling without the overhead of separate processes.\n\nThread types: User-level threads (managed by user library, invisible to OS) are fast to create/switch but block entire process on I/O. Kernel-level threads (managed by OS) can run in parallel on multiprocessors but have higher overhead.\n\nMany-to-one: Multiple user threads map to one kernel thread. One blocks, all block. Many-to-many: Multiple user threads map to equal or fewer kernel threads. Best flexibility.\n\nThread pools maintain a set of waiting threads. When work arrives, a thread handles it, then returns to the pool. This avoids thread creation overhead for each request.\n\nChallenges: Shared data requires synchronization. Race conditions occur when outcome depends on thread scheduling. We need mutexes, semaphores, monitors to coordinate.",
+                keyPoints: [
+                  'Thread: lightweight unit of execution sharing process resources',
+                  'Cheaper than processes; enables parallelism',
+                  'Shared data requires careful synchronization'
+                ]
+              }
+            ]
+          },
+          {
+            id: 'cse330-ch2-t2',
+            number: '2.2',
+            title: 'CPU Scheduling',
+            lessons: [
+              {
+                id: 'cse330-ch2-t2-l1',
+                title: 'Scheduling Algorithms',
+                duration: '18 min',
+                type: 'lesson',
+                content: "CPU scheduling decides which process runs when. Goals: maximize CPU utilization and throughput, minimize waiting time, turnaround time, and response time.\n\nFirst-Come First-Served (FCFS): Simple queue. Long processes delay short ones (convoy effect). Non-preemptive.\n\nShortest Job First (SJF): Run shortest job next. Provably optimal for average waiting time. But how do you know job length? Estimate from history. Non-preemptive or preemptive (SRTF).\n\nRound Robin (RR): Each process gets a time quantum (10-100ms). After quantum, process goes to end of ready queue. Fair but context switch overhead. Quantum too small = too much switching. Too large = poor response.\n\nPriority Scheduling: Each process has priority. Run highest priority. Problem: starvation - low priority never runs. Solution: aging - increase priority over time.\n\nMultilevel Queue: Separate queues for different types (interactive, batch). Each queue has own scheduling algorithm. Fixed priority between queues.\n\nMultilevel Feedback Queue: Processes can move between queues. Start in high-priority queue. If use full quantum, move to lower queue. Favors interactive processes.\n\nLinux uses Completely Fair Scheduler (CFS): Red-black tree of processes, each with 'virtual runtime'. Always runs process with lowest virtual runtime. Interactive processes naturally get priority because they use less CPU.",
+                keyPoints: [
+                  'FCFS: simple but convoy effect',
+                  'SJF: optimal average wait, but need predictions',
+                  'RR: fair, good response, quantum matters'
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'cse330-ch3',
+        number: 3,
+        title: 'Synchronization',
+        duration: '5hr',
+        topics: [
+          {
+            id: 'cse330-ch3-t1',
+            number: '3.1',
+            title: 'The Critical Section Problem',
+            lessons: [
+              {
+                id: 'cse330-ch3-t1-l1',
+                title: 'Race Conditions and Mutual Exclusion',
+                duration: '16 min',
+                type: 'lesson',
+                content: "A race condition occurs when multiple threads access shared data and the outcome depends on timing. Example: two threads incrementing a counter. Thread 1 reads 5, Thread 2 reads 5, both write 6. We lost an increment!\n\nThe critical section is code that accesses shared resources. We need mutual exclusion: only one thread in the critical section at a time.\n\nRequirements for a solution:\n1. Mutual exclusion: At most one thread in critical section.\n2. Progress: If no one is in and someone wants in, eventually someone enters.\n3. Bounded waiting: A thread's wait is bounded; no starvation.\n\nPeterson's solution works for two threads using two flags and a turn variable. But it relies on memory ordering and doesn't scale.\n\nHardware support: Test-and-set, compare-and-swap are atomic instructions. Test-and-set atomically reads a value and sets it to true. If it was false, you got the lock.\n\nSpin locks use busy waiting - continuously check the lock. Simple but wastes CPU cycles. Good when wait is short and context switch would be more expensive.\n\nMutexes block the waiting thread, putting it to sleep until the lock is available. The OS handles wake-up. Better for longer waits.\n\nSemaphores generalize mutexes. A counting semaphore has an integer value. wait() decrements, signal() increments. If value would go negative, block. Semaphores can limit concurrent access to a pool of resources.",
+                keyPoints: [
+                  'Race condition: outcome depends on thread timing',
+                  'Mutual exclusion: only one in critical section',
+                  'Semaphores: generalized synchronization primitive'
+                ],
+                visualExamples: [
+                  {
+                    title: 'Synchronization Primitives',
+                    mainFormula: 'wait(S) / signal(S)',
+                    formulaBoxes: [
+                      { formula: 'Mutex', description: 'Binary lock: lock() / unlock()', highlight: true },
+                      { formula: 'Semaphore', description: 'Counter: wait() decrements, signal() increments', highlight: true },
+                      { formula: 'wait(S)', description: 'If S > 0, decrement. Else block.', highlight: false },
+                      { formula: 'signal(S)', description: 'Increment S. Wake a waiter if any.', highlight: false }
+                    ],
+                    annotations: [
+                      { text: 'Mutex is a semaphore with value 0 or 1', position: 'left', arrow: true }
+                    ],
+                    explanation: 'Choose mutex for simple exclusion, semaphore for limiting concurrent access to N resources.'
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'cse330-ch3-t2',
+            number: '3.2',
+            title: 'Classic Synchronization Problems',
+            lessons: [
+              {
+                id: 'cse330-ch3-t2-l1',
+                title: 'Deadlock',
+                duration: '16 min',
+                type: 'lesson',
+                content: "Deadlock occurs when threads are stuck waiting for each other forever. Thread A holds resource 1, waits for resource 2. Thread B holds resource 2, waits for resource 1. Neither can proceed.\n\nFour necessary conditions for deadlock (all must hold):\n1. Mutual exclusion: Resources are non-sharable.\n2. Hold and wait: Threads hold resources while waiting for others.\n3. No preemption: Resources can't be forcibly taken.\n4. Circular wait: Circular chain of threads waiting.\n\nPrevention breaks one condition:\n- No mutual exclusion: Make resources sharable (not always possible).\n- No hold-and-wait: Request all resources at once before starting.\n- Allow preemption: Take resources from waiting threads.\n- No circular wait: Order resources, request in order.\n\nAvoidance: Use knowledge of maximum resource needs. Banker's algorithm: only grant request if resulting state is 'safe' (can complete all processes in some order).\n\nDetection: Build a resource-allocation graph. Deadlock exists if there's a cycle (for single-instance resources). For multi-instance, use a detection algorithm.\n\nRecovery: Terminate processes (all or one at a time) or preempt resources. Both may lose work.\n\nMost operating systems don't handle deadlock systematically. Developers are expected to avoid deadlock through careful programming.",
+                keyPoints: [
+                  'Deadlock: threads waiting forever in a cycle',
+                  'Four conditions: mutual exclusion, hold-wait, no preemption, circular wait',
+                  'Prevent, avoid, detect, or recover'
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'cse330-ch4',
+        number: 4,
+        title: 'Memory Management',
+        duration: '5hr',
+        topics: [
+          {
+            id: 'cse330-ch4-t1',
+            number: '4.1',
+            title: 'Virtual Memory',
+            lessons: [
+              {
+                id: 'cse330-ch4-t1-l1',
+                title: 'Paging and Page Tables',
+                duration: '18 min',
+                type: 'lesson',
+                content: "Virtual memory gives each process the illusion of having its own large, contiguous address space. In reality, memory is shared and may overflow to disk.\n\nPaging divides memory into fixed-size blocks. Physical memory uses frames; virtual memory uses pages. A page table maps virtual page numbers to physical frame numbers.\n\nAddress translation: Virtual address = page number + offset. The MMU (Memory Management Unit) looks up the page number in the page table to find the frame number. Physical address = frame number + offset.\n\nPage tables can be huge. With 4KB pages and 32-bit addresses, we have 2^20 pages = 1 million entries. Solutions: Hierarchical paging (multi-level page tables), hashed page tables, inverted page tables.\n\nThe TLB (Translation Lookaside Buffer) caches recent page table entries. TLB hit is fast; TLB miss requires page table walk. TLB dramatically speeds up address translation.\n\nDemand paging: Don't load a page until it's accessed. Page fault occurs when accessing an unmapped page. The OS handles it: find the page on disk, load it into a free frame, update page table, resume instruction.\n\nPage replacement algorithms decide which page to evict: FIFO (simple but may evict frequently used pages), LRU (evict least recently used - good but expensive), Clock (approximates LRU with lower overhead).",
+                keyPoints: [
+                  'Virtual address → page table → physical address',
+                  'TLB caches translations for speed',
+                  'Page fault: load page from disk on demand'
+                ],
+                visualExamples: [
+                  {
+                    title: 'Address Translation',
+                    mainFormula: 'VA → Page Table → PA',
+                    formulaBoxes: [
+                      { formula: 'VA = page# + offset', description: 'Virtual address split', highlight: false },
+                      { formula: 'Page Table Lookup', description: 'Map page# to frame#', highlight: true },
+                      { formula: 'PA = frame# + offset', description: 'Physical address constructed', highlight: false }
+                    ],
+                    annotations: [
+                      { text: 'TLB caches this translation', position: 'right', arrow: true }
+                    ],
+                    explanation: 'Every memory access involves translation. The TLB makes it fast.'
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'cse330-ch5',
+        number: 5,
+        title: 'File Systems',
+        duration: '4hr',
+        topics: [
+          {
+            id: 'cse330-ch5-t1',
+            number: '5.1',
+            title: 'File System Implementation',
+            lessons: [
+              {
+                id: 'cse330-ch5-t1-l1',
+                title: 'Files, Directories, and Disk Layout',
+                duration: '16 min',
+                type: 'lesson',
+                content: "A file is a named collection of related data stored on secondary storage. The file system organizes files and provides operations: create, delete, open, close, read, write, seek.\n\nFiles have attributes: name, type, location, size, protection, timestamps. Metadata is stored separately from file contents.\n\nDirectories organize files into a hierarchy. A directory is a file containing a list of (name, pointer) pairs. Path traversal follows these pointers.\n\nDisk layout: The disk is divided into blocks (typically 4KB). The file system tracks which blocks are free and which belong to which files.\n\nAllocation strategies:\n- Contiguous: File occupies consecutive blocks. Fast, but external fragmentation and file growth problems.\n- Linked: Each block contains pointer to next. No fragmentation, but random access is O(n).\n- Indexed: An index block contains pointers to all data blocks. Good random access, wastes space for small files.\n\nUnix uses inodes (index nodes). Each inode contains metadata and block pointers: direct pointers for small files, indirect pointers (pointer to block of pointers) for larger files, double/triple indirect for huge files.\n\nFree space management: Bitmap (one bit per block) or linked list of free blocks.\n\nCaching: The buffer cache stores recently accessed disk blocks in memory. Dramatically improves performance. Write-through or write-back policies manage consistency.",
+                keyPoints: [
+                  'File = named persistent data; directory = hierarchy',
+                  'Allocation: contiguous, linked, or indexed',
+                  'Unix inodes: direct + indirect block pointers'
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  // ==================== PHY 241 - UNIVERSITY PHYSICS III ====================
+  {
+    id: 'physics3',
+    title: 'University Physics III: Waves, Optics, and Modern Physics',
+    code: 'PHY 241',
+    subject: 'physics',
+    description: 'Wave phenomena, electromagnetic waves, geometric and physical optics, and introduction to modern physics',
+    chapters: [
+      {
+        id: 'phys3-ch1',
+        number: 1,
+        title: 'Mechanical Waves',
+        duration: '4hr',
+        topics: [
+          {
+            id: 'phys3-ch1-t1',
+            number: '1.1',
+            title: 'Wave Motion',
+            lessons: [
+              {
+                id: 'phys3-ch1-t1-l1',
+                title: 'Types of Waves and Wave Properties',
+                duration: '15 min',
+                type: 'lesson',
+                content: "A wave is a disturbance that transfers energy without transferring matter. The medium oscillates but doesn't travel; the wave pattern does.\n\nTransverse waves: oscillation perpendicular to wave direction. Examples: light waves, waves on a string. Think of doing 'the wave' in a stadium.\n\nLongitudinal waves: oscillation parallel to wave direction. Examples: sound waves, compression waves. Springs demonstrate this well.\n\nKey quantities: Amplitude (A) is maximum displacement from equilibrium. Wavelength (λ) is distance between consecutive crests. Frequency (f) is oscillations per second. Period (T = 1/f) is time for one complete oscillation.\n\nThe wave equation: v = fλ. Wave speed equals frequency times wavelength. For a string, v = √(T/μ) where T is tension and μ is mass per unit length. Tighter strings have higher wave speeds.\n\nThe mathematical description of a sinusoidal wave traveling in the +x direction: y(x,t) = A sin(kx - ωt), where k = 2π/λ is the wave number and ω = 2πf is the angular frequency. The phase (kx - ωt) determines where you are in the oscillation cycle.\n\nSuperposition: When waves overlap, displacements add. This leads to interference - constructive (in phase, amplitudes add) or destructive (out of phase, amplitudes subtract).",
+                keyPoints: [
+                  'Transverse: oscillation ⊥ to travel; Longitudinal: parallel',
+                  'v = fλ relates wave speed, frequency, wavelength',
+                  'y = A sin(kx - ωt) describes traveling wave'
+                ],
+                visualExamples: [
+                  {
+                    title: 'Wave Equation',
+                    mainFormula: 'y(x,t) = A sin(kx - ωt)',
+                    formulaBoxes: [
+                      { formula: 'A = amplitude', description: 'Maximum displacement', highlight: false },
+                      { formula: 'k = 2π/λ', description: 'Wave number (rad/m)', highlight: false },
+                      { formula: 'ω = 2πf', description: 'Angular frequency (rad/s)', highlight: false },
+                      { formula: 'v = ω/k = fλ', description: 'Wave speed', highlight: true }
+                    ],
+                    annotations: [
+                      { text: 'kx - ωt constant means following a crest', position: 'left', arrow: true }
+                    ],
+                    explanation: 'This equation describes how displacement varies in space (x) and time (t) for a sinusoidal wave.'
+                  }
+                ]
+              },
+              {
+                id: 'phys3-ch1-t1-l2',
+                title: 'Standing Waves and Resonance',
+                duration: '14 min',
+                type: 'lesson',
+                content: "Standing waves form when two waves of equal amplitude and frequency travel in opposite directions - typically from reflection at boundaries.\n\nMathematically: y = 2A sin(kx) cos(ωt). The spatial pattern sin(kx) is stationary; it just oscillates in time with cos(ωt). Some points (nodes) never move; others (antinodes) have maximum amplitude.\n\nFor a string fixed at both ends, standing wave patterns only form at specific frequencies. The length must equal an integer number of half-wavelengths: L = nλ/2, giving λₙ = 2L/n.\n\nThe frequencies are fₙ = nv/(2L) = nf₁. These are called harmonics. n=1 is the fundamental; n=2 is the first overtone (twice the frequency); and so on. Musical instruments work by exciting specific harmonics.\n\nResonance occurs when driving frequency matches a natural frequency. The amplitude builds up dramatically. A singer can break a glass by matching its resonant frequency. Bridges have collapsed from marching soldiers hitting resonant frequencies.\n\nOpen pipes (open both ends) have antinodes at the ends. Closed pipes (closed one end) have a node at the closed end and antinode at the open end. This affects which harmonics are present:\n- Open pipe: all harmonics fₙ = nv/(2L)\n- Closed pipe: only odd harmonics fₙ = nv/(4L) for n = 1, 3, 5, ...",
+                keyPoints: [
+                  'Standing waves: stationary pattern from superposition',
+                  'Nodes never move; antinodes have max amplitude',
+                  'String fixed both ends: fₙ = nv/(2L)'
+                ]
+              }
+            ]
+          },
+          {
+            id: 'phys3-ch1-t2',
+            number: '1.2',
+            title: 'Sound Waves',
+            lessons: [
+              {
+                id: 'phys3-ch1-t2-l1',
+                title: 'Sound Intensity and the Doppler Effect',
+                duration: '16 min',
+                type: 'lesson',
+                content: "Sound waves are longitudinal pressure waves in a medium. In air at 20°C, sound travels at about 343 m/s. Speed increases with temperature and depends on the medium.\n\nIntensity (I) is power per unit area: I = P/(4πr²) for a point source. The decibel scale is logarithmic: β = 10 log(I/I₀) dB, where I₀ = 10⁻¹² W/m² is the threshold of hearing. Each 10 dB increase is a factor of 10 in intensity.\n\nTypical levels: whisper 30 dB, conversation 60 dB, rock concert 110 dB, pain threshold 120 dB.\n\nThe Doppler effect: relative motion between source and observer changes the observed frequency. If source and observer approach, frequency increases (pitch rises). If they recede, frequency decreases (pitch drops).\n\nFor a moving source: f' = f/(1 ∓ vs/v). Minus when approaching (wavelengths compressed), plus when receding.\n\nFor a moving observer: f' = f(1 ± vo/v). Plus when approaching (observer meets more waves), minus when receding.\n\nFor both moving: f' = f(v ± vo)/(v ∓ vs). Upper signs for approach, lower for recession.\n\nApplications: radar speed guns, medical ultrasound, cosmological redshift. Police measure the Doppler shift of reflected radar waves to determine your speed.",
+                keyPoints: [
+                  'Sound: longitudinal pressure wave, v ≈ 343 m/s in air',
+                  'Decibels: β = 10 log(I/I₀), logarithmic scale',
+                  'Doppler: motion changes observed frequency'
+                ],
+                visualExamples: [
+                  {
+                    title: 'Doppler Effect',
+                    mainFormula: 'f\' = f(v ± vo)/(v ∓ vs)',
+                    formulaBoxes: [
+                      { formula: 'f\' = f/(1 - vs/v)', description: 'Source approaching: frequency increases', highlight: true },
+                      { formula: 'f\' = f/(1 + vs/v)', description: 'Source receding: frequency decreases', highlight: false },
+                      { formula: 'f\' = f(1 + vo/v)', description: 'Observer approaching: frequency increases', highlight: false }
+                    ],
+                    annotations: [
+                      { text: 'Ambulance siren drops pitch as it passes', position: 'left', arrow: true }
+                    ],
+                    explanation: 'The Doppler effect explains why an ambulance siren sounds different as it approaches vs recedes.'
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'phys3-ch2',
+        number: 2,
+        title: 'Electromagnetic Waves',
+        duration: '3hr',
+        topics: [
+          {
+            id: 'phys3-ch2-t1',
+            number: '2.1',
+            title: 'Properties of EM Waves',
+            lessons: [
+              {
+                id: 'phys3-ch2-t1-l1',
+                title: 'The Electromagnetic Spectrum',
+                duration: '14 min',
+                type: 'lesson',
+                content: "Electromagnetic waves are oscillating electric and magnetic fields that propagate through space. They don't require a medium - they travel through vacuum at the speed of light, c ≈ 3×10⁸ m/s.\n\nThe electric and magnetic fields are perpendicular to each other and to the direction of propagation. Both oscillate in phase, and E = cB relates their magnitudes.\n\nEM waves carry energy. The intensity (power per area) is related to the fields by I = c𝜀₀E²/2 = E²/(2μ₀c). They also carry momentum and can exert radiation pressure.\n\nThe electromagnetic spectrum spans many orders of magnitude in frequency:\n- Radio waves: f < 10⁹ Hz, λ > 0.3 m. Communication, radar.\n- Microwaves: ~10⁹-10¹² Hz. Cooking, WiFi, satellites.\n- Infrared: ~10¹²-4×10¹⁴ Hz. Heat, night vision, remote controls.\n- Visible light: 4-8×10¹⁴ Hz, λ ~ 400-700 nm. What we see!\n- Ultraviolet: ~10¹⁵ Hz. Sunburn, sterilization.\n- X-rays: ~10¹⁶-10¹⁹ Hz. Medical imaging, security.\n- Gamma rays: f > 10¹⁹ Hz. Nuclear processes, cancer treatment.\n\nAll EM waves obey c = fλ. Higher frequency means shorter wavelength and higher energy per photon (E = hf, where h is Planck's constant).",
+                keyPoints: [
+                  'EM waves: E and B perpendicular, in phase, propagating',
+                  'Speed c = 3×10⁸ m/s in vacuum',
+                  'Spectrum: radio → microwave → IR → visible → UV → X-ray → gamma'
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'phys3-ch3',
+        number: 3,
+        title: 'Geometric Optics',
+        duration: '4hr',
+        topics: [
+          {
+            id: 'phys3-ch3-t1',
+            number: '3.1',
+            title: 'Reflection and Refraction',
+            lessons: [
+              {
+                id: 'phys3-ch3-t1-l1',
+                title: 'Snell\'s Law and Total Internal Reflection',
+                duration: '15 min',
+                type: 'lesson',
+                content: "Geometric optics treats light as rays traveling in straight lines. This approximation works when objects are much larger than the wavelength of light.\n\nThe law of reflection: angle of incidence equals angle of reflection, both measured from the normal (perpendicular to the surface).\n\nWhen light enters a new medium, it bends. Snell's law: n₁ sin θ₁ = n₂ sin θ₂, where n is the refractive index (n = c/v, ratio of light speed in vacuum to speed in medium). Higher n means slower light and more bending toward the normal.\n\nCommon indices: air ≈ 1.00, water ≈ 1.33, glass ≈ 1.5, diamond ≈ 2.4.\n\nWhen light goes from higher n to lower n (like glass to air), it bends away from normal. At the critical angle θc, the refracted ray grazes the surface. sin θc = n₂/n₁.\n\nBeyond the critical angle, no light refracts - it all reflects. This is total internal reflection (TIR). Fiber optics work by TIR: light enters a glass fiber at a steep angle and bounces along inside, carrying signals for miles.\n\nDispersion: different wavelengths have slightly different n, so they refract by different amounts. This separates white light into a spectrum, creating rainbows and the 'fire' of diamonds.",
+                keyPoints: [
+                  'Reflection: angle in = angle out',
+                  'Snell\'s law: n₁ sin θ₁ = n₂ sin θ₂',
+                  'TIR: beyond critical angle, all light reflects'
+                ],
+                visualExamples: [
+                  {
+                    title: "Snell's Law of Refraction",
+                    mainFormula: 'n₁ sin θ₁ = n₂ sin θ₂',
+                    formulaBoxes: [
+                      { formula: 'n = c/v', description: 'Refractive index: how much light slows', highlight: false },
+                      { formula: 'n₁ sin θ₁ = n₂ sin θ₂', description: 'Angles measured from normal', highlight: true },
+                      { formula: 'sin θc = n₂/n₁', description: 'Critical angle for TIR (n₁ > n₂)', highlight: true }
+                    ],
+                    annotations: [
+                      { text: 'Higher n → light bends toward normal', position: 'left', arrow: true }
+                    ],
+                    explanation: 'Snell\'s law explains why a straw looks bent in a glass of water.'
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'phys3-ch3-t2',
+            number: '3.2',
+            title: 'Lenses and Mirrors',
+            lessons: [
+              {
+                id: 'phys3-ch3-t2-l1',
+                title: 'Image Formation',
+                duration: '16 min',
+                type: 'lesson',
+                content: "Mirrors and lenses form images by redirecting light rays. We use the thin lens equation: 1/s + 1/s' = 1/f, where s is object distance, s' is image distance, and f is focal length.\n\nSign conventions (important!):\n- s > 0 if object is in front (on incoming light side)\n- s' > 0 if image is behind (on outgoing light side) - real image\n- s' < 0 if image is in front - virtual image\n- f > 0 for converging lenses/concave mirrors\n- f < 0 for diverging lenses/convex mirrors\n\nMagnification m = -s'/s = h'/h. Negative m means inverted image. |m| > 1 means magnified; |m| < 1 means diminished.\n\nConverging lenses: Parallel rays focus at focal point. Object beyond 2f: real, inverted, diminished image. At 2f: real, inverted, same size. Between f and 2f: real, inverted, magnified. Inside f: virtual, upright, magnified (magnifying glass).\n\nDiverging lenses: Parallel rays diverge as if from focal point behind. Always produce virtual, upright, diminished images.\n\nFor mirrors, concave (converging) and convex (diverging) follow similar rules. Mirror formula: 1/s + 1/s' = 1/f = 2/R, where R is radius of curvature.\n\nRay tracing: Draw 3 rays - parallel to axis (reflects through f), through center (undeviated), through f (reflects parallel). Intersection locates image.",
+                keyPoints: [
+                  'Thin lens: 1/s + 1/s\' = 1/f',
+                  'Magnification: m = -s\'/s',
+                  'Real (s\' > 0): rays converge; Virtual (s\' < 0): rays appear to diverge'
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'phys3-ch4',
+        number: 4,
+        title: 'Physical Optics',
+        duration: '4hr',
+        topics: [
+          {
+            id: 'phys3-ch4-t1',
+            number: '4.1',
+            title: 'Interference',
+            lessons: [
+              {
+                id: 'phys3-ch4-t1-l1',
+                title: 'Double-Slit Interference',
+                duration: '16 min',
+                type: 'lesson',
+                content: "Physical optics treats light as a wave, explaining phenomena like interference and diffraction that geometric optics can't.\n\nInterference occurs when waves overlap. Constructive interference: waves in phase, amplitudes add. Destructive interference: waves out of phase, amplitudes cancel.\n\nYoung's double-slit experiment: Light passing through two narrow slits creates an interference pattern of bright and dark fringes on a screen.\n\nPath difference determines fringe type. For two sources separated by d, the path difference to angle θ is d sin θ.\n\nBright fringes (constructive): d sin θ = mλ, where m = 0, ±1, ±2, ... The central bright fringe (m=0) is at θ = 0.\n\nDark fringes (destructive): d sin θ = (m + ½)λ.\n\nFor small angles, sin θ ≈ tan θ = y/L, where y is position on screen and L is distance to screen. Fringe spacing: Δy = λL/d. Larger wavelength or smaller slit spacing means wider fringes.\n\nThin film interference (soap bubbles, oil slicks): Light reflects from top and bottom surfaces with path difference 2t (thickness). Phase shift of π occurs when reflecting from higher n medium. Colors appear because different wavelengths interfere constructively at different angles.",
+                keyPoints: [
+                  'Constructive: d sin θ = mλ (bright)',
+                  'Destructive: d sin θ = (m+½)λ (dark)',
+                  'Fringe spacing: Δy = λL/d'
+                ],
+                visualExamples: [
+                  {
+                    title: 'Double-Slit Interference',
+                    mainFormula: 'd sin θ = mλ',
+                    formulaBoxes: [
+                      { formula: 'd sin θ = mλ', description: 'Bright fringes (m = 0, ±1, ±2...)', highlight: true },
+                      { formula: 'd sin θ = (m+½)λ', description: 'Dark fringes', highlight: false },
+                      { formula: 'Δy = λL/d', description: 'Fringe spacing on screen', highlight: true }
+                    ],
+                    annotations: [
+                      { text: 'Path difference determines constructive/destructive', position: 'left', arrow: true }
+                    ],
+                    explanation: 'This experiment proved light behaves as a wave, not just particles.'
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'phys3-ch4-t2',
+            number: '4.2',
+            title: 'Diffraction',
+            lessons: [
+              {
+                id: 'phys3-ch4-t2-l1',
+                title: 'Single-Slit Diffraction',
+                duration: '14 min',
+                type: 'lesson',
+                content: "Diffraction is the bending of waves around obstacles or through openings. It's significant when the opening is comparable to the wavelength.\n\nSingle-slit diffraction: Light passing through a slit of width a produces a pattern with a bright central maximum and fainter side maxima.\n\nDark fringes (minima) occur at: a sin θ = mλ, where m = ±1, ±2, ±3, ... (not 0). The central maximum spans from m = -1 to m = +1.\n\nThe central maximum is twice as wide as the side maxima and contains most of the light intensity. Side maxima are progressively dimmer.\n\nFor double slits, the patterns combine: interference fringes are modulated by the single-slit diffraction envelope.\n\nDiffraction gratings have many parallel slits. Constructive interference: d sin θ = mλ. With many slits, maxima become very sharp and bright. Gratings are used in spectrometers to separate wavelengths precisely.\n\nRayleigh criterion for resolution: Two sources are just resolved when the central maximum of one falls on the first minimum of the other. For a circular aperture: θmin ≈ 1.22 λ/D, where D is aperture diameter. Larger apertures and shorter wavelengths give better resolution - that's why telescopes need big mirrors.",
+                keyPoints: [
+                  'Single slit dark fringes: a sin θ = mλ',
+                  'Grating sharpens maxima: d sin θ = mλ',
+                  'Rayleigh resolution: θmin ≈ 1.22 λ/D'
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'phys3-ch5',
+        number: 5,
+        title: 'Introduction to Modern Physics',
+        duration: '5hr',
+        topics: [
+          {
+            id: 'phys3-ch5-t1',
+            number: '5.1',
+            title: 'Quantum Concepts',
+            lessons: [
+              {
+                id: 'phys3-ch5-t1-l1',
+                title: 'The Photoelectric Effect and Photons',
+                duration: '16 min',
+                type: 'lesson',
+                content: "Classical physics couldn't explain several phenomena observed around 1900. Modern physics emerged from resolving these puzzles.\n\nBlackbody radiation: Hot objects emit radiation. Classical theory predicted infinite energy at high frequencies (ultraviolet catastrophe). Planck solved this by assuming energy is quantized: E = nhf, where h = 6.63×10⁻³⁴ J·s is Planck's constant.\n\nThe photoelectric effect: Light hitting metal can eject electrons. Classical predictions failed: intensity should determine electron energy, but experiments showed only frequency mattered. Below a threshold frequency, no electrons were ejected regardless of intensity.\n\nEinstein's explanation (1905): Light consists of photons, each with energy E = hf. A photon gives all its energy to one electron. The electron escapes if hf > φ (work function, the minimum energy to escape). Kinetic energy of ejected electron: KE_max = hf - φ.\n\nThis proved light has particle properties! Wave-particle duality: light behaves as both wave (interference, diffraction) and particle (photoelectric effect). The photon momentum is p = h/λ.\n\nCompton scattering: X-rays scattering off electrons show wavelength shift, proving photons carry momentum. The scattered wavelength depends on scattering angle: Δλ = (h/mc)(1 - cos θ).",
+                keyPoints: [
+                  'Energy quantization: E = nhf',
+                  'Photoelectric: E = hf; KE_max = hf - φ',
+                  'Light is both wave and particle'
+                ],
+                visualExamples: [
+                  {
+                    title: 'Photoelectric Effect',
+                    mainFormula: 'KE_max = hf - φ',
+                    formulaBoxes: [
+                      { formula: 'E = hf', description: 'Photon energy', highlight: true },
+                      { formula: 'φ = work function', description: 'Minimum energy to escape metal', highlight: false },
+                      { formula: 'KE_max = hf - φ', description: 'Maximum electron kinetic energy', highlight: true }
+                    ],
+                    annotations: [
+                      { text: 'No emission if hf < φ, regardless of intensity', position: 'left', arrow: true }
+                    ],
+                    explanation: 'Einstein won the Nobel Prize for explaining the photoelectric effect, not for relativity!'
+                  }
+                ]
+              },
+              {
+                id: 'phys3-ch5-t1-l2',
+                title: 'De Broglie Waves and Wave-Particle Duality',
+                duration: '14 min',
+                type: 'lesson',
+                content: "If light waves can act like particles, can particles act like waves? De Broglie proposed (1924) that all matter has wave properties. The de Broglie wavelength is λ = h/p = h/(mv).\n\nFor everyday objects, λ is negligible. A 1 kg ball moving at 1 m/s has λ ≈ 10⁻³⁴ m - way too small to detect. But electrons are light enough that their wave nature matters.\n\nDavisson and Germer (1927) confirmed de Broglie's hypothesis by observing electron diffraction from a crystal. Electrons produced interference patterns just like X-rays, proving matter waves exist.\n\nElectron microscopes use electron waves. Since λ = h/p, accelerating electrons gives them very short wavelengths (much shorter than visible light), enabling imaging of viruses and atoms.\n\nHeisenberg's uncertainty principle (1927): You cannot simultaneously know both position and momentum with arbitrary precision. Δx·Δp ≥ ℏ/2, where ℏ = h/(2π).\n\nThis isn't about measurement limitations - it's fundamental. A particle doesn't have definite position and momentum simultaneously. Trying to localize it precisely makes momentum uncertain, and vice versa.\n\nSimilarly, ΔE·Δt ≥ ℏ/2: energy uncertainty limits how quickly you can measure it. This allows 'virtual particles' to briefly exist by 'borrowing' energy.",
+                keyPoints: [
+                  'De Broglie: λ = h/p for all matter',
+                  'Electron diffraction confirmed matter waves',
+                  'Uncertainty: Δx·Δp ≥ ℏ/2'
+                ]
+              }
+            ]
+          },
+          {
+            id: 'phys3-ch5-t2',
+            number: '5.2',
+            title: 'Atomic Structure',
+            lessons: [
+              {
+                id: 'phys3-ch5-t2-l1',
+                title: 'The Bohr Model and Hydrogen Spectrum',
+                duration: '16 min',
+                type: 'lesson',
+                content: "Atoms emit light at specific wavelengths, creating line spectra. The Balmer series for hydrogen has visible lines at 656 nm (red), 486 nm (cyan), 434 nm (blue), etc.\n\nBohr's model (1913) explained this: Electrons orbit the nucleus only in specific allowed orbits. Each orbit has quantized angular momentum L = nℏ, where n = 1, 2, 3, ... is the principal quantum number.\n\nThe energy of orbit n: Eₙ = -13.6 eV / n². The ground state (n=1) has E = -13.6 eV. Higher n means higher energy (less negative). n = ∞ is the ionization limit (E = 0, electron free).\n\nPhotons are emitted when electrons drop from higher to lower orbits. The photon energy equals the energy difference: hf = Eᵢ - Eᶠ = 13.6 eV (1/nᶠ² - 1/nᵢ²).\n\nSpectral series:\n- Lyman (nᶠ = 1): UV, high energy transitions\n- Balmer (nᶠ = 2): visible\n- Paschen (nᶠ = 3): infrared\n\nBohr's model worked for hydrogen but failed for multi-electron atoms. The full quantum mechanical treatment using Schrödinger's equation is needed. Electrons are not particles in orbits but probability waves spread around the nucleus in orbitals.\n\nQuantum numbers describe orbitals: n (energy level), l (orbital shape: s, p, d, f), mₗ (orientation), mₛ (spin ±½). Pauli exclusion: no two electrons can have identical quantum numbers.",
+                keyPoints: [
+                  'Bohr orbits: L = nℏ, Eₙ = -13.6 eV/n²',
+                  'Photon emission: hf = Eᵢ - Eᶠ',
+                  'Quantum numbers: n, l, mₗ, mₛ describe electron states'
+                ],
+                visualExamples: [
+                  {
+                    title: 'Hydrogen Energy Levels',
+                    mainFormula: 'Eₙ = -13.6 eV / n²',
+                    formulaBoxes: [
+                      { formula: 'E₁ = -13.6 eV', description: 'Ground state (n=1)', highlight: true },
+                      { formula: 'E₂ = -3.4 eV', description: 'First excited state', highlight: false },
+                      { formula: 'E∞ = 0', description: 'Ionization limit', highlight: false },
+                      { formula: 'hf = Eᵢ - Eᶠ', description: 'Photon energy from transition', highlight: true }
+                    ],
+                    annotations: [
+                      { text: 'Lines get closer as n increases', position: 'right', arrow: true }
+                    ],
+                    explanation: 'The discrete energy levels explain why atoms emit light at specific wavelengths only.'
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 ];
