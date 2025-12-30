@@ -431,24 +431,101 @@ const LessonContent = ({
           {/* Main Content */}
           <div className="flex-1 p-6">
             {mode === 'video' && (
-              <div className="space-y-6">
-                {/* Video Player with Audio */}
-                <VideoPlayer
-                  video={lesson.video}
-                  lessonTitle={lesson.title}
-                  isAudioMode={true}
-                  isSpeaking={isSpeaking}
-                  isPaused={isPaused}
-                  progress={progress}
-                  onPlay={speakText}
-                  onPause={speakText}
-                  onStop={stopSpeaking}
-                />
+              <div className="space-y-8">
+                {/* Video Section */}
+                {lesson.video?.url && (
+                  <div className="space-y-4">
+                    <div className="flex items-center gap-2">
+                      <Video className="h-5 w-5 text-primary" />
+                      <h3 className="text-lg font-semibold">Video Lecture</h3>
+                    </div>
+                    <VideoPlayer
+                      video={lesson.video}
+                      lessonTitle={lesson.title}
+                      isAudioMode={false}
+                    />
+                  </div>
+                )}
+
+                {/* Audio Revision Lecture Section - Separate from Video */}
+                <div className="space-y-4">
+                  <div className="flex items-center gap-2">
+                    <Volume2 className="h-5 w-5 text-accent" />
+                    <h3 className="text-lg font-semibold">Audio Revision Lecture</h3>
+                  </div>
+                  <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 rounded-xl p-6">
+                    <div className="flex items-center gap-4 mb-4">
+                      <div className={cn(
+                        "h-3 w-3 rounded-full",
+                        isSpeaking && !isPaused ? "bg-red-500 animate-pulse" : "bg-white/30"
+                      )} />
+                      <span className="text-white/80 text-sm font-medium">
+                        {isSpeaking ? (isPaused ? "Paused" : "Now Playing") : "Ready to Play"}
+                      </span>
+                    </div>
+                    <h4 className="text-white text-lg font-semibold mb-4">{lesson.title} - Revision Summary</h4>
+                    
+                    {/* Audio Visualizer */}
+                    <div className="flex items-end justify-center gap-1 h-20 mb-6">
+                      {Array(30).fill(0).map((_, i) => (
+                        <div
+                          key={i}
+                          className={cn(
+                            "w-1.5 rounded-full transition-all duration-75",
+                            isSpeaking ? "bg-gradient-to-t from-primary to-accent" : "bg-white/20"
+                          )}
+                          style={{ 
+                            height: isSpeaking && !isPaused ? `${Math.random() * 80 + 20}%` : '20%',
+                          }}
+                        />
+                      ))}
+                    </div>
+
+                    {/* Progress Bar */}
+                    <div className="w-full bg-white/20 rounded-full h-1.5 mb-4">
+                      <div 
+                        className="bg-primary h-1.5 rounded-full transition-all duration-300"
+                        style={{ width: `${progress}%` }}
+                      />
+                    </div>
+
+                    {/* Controls */}
+                    <div className="flex items-center justify-center gap-4">
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="text-white hover:bg-white/20"
+                        onClick={stopSpeaking}
+                      >
+                        <Square className="h-5 w-5" />
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="text-white hover:bg-white/20 h-14 w-14 rounded-full bg-primary/80"
+                        onClick={speakText}
+                      >
+                        {isSpeaking && !isPaused ? (
+                          <Pause className="h-6 w-6" />
+                        ) : (
+                          <Play className="h-6 w-6 ml-1" />
+                        )}
+                      </Button>
+                      <div className="flex items-center gap-2 text-white/80">
+                        <Volume2 className="h-5 w-5" />
+                        <span className="text-sm">Vol</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
 
                 {/* Visual Examples */}
                 {lesson.visualExamples && lesson.visualExamples.length > 0 && (
                   <div className="space-y-6">
-                    <h3 className="text-lg font-semibold">Visual Examples</h3>
+                    <div className="flex items-center gap-2">
+                      <Lightbulb className="h-5 w-5 text-amber-500" />
+                      <h3 className="text-lg font-semibold">Visual Examples</h3>
+                    </div>
                     {lesson.visualExamples.map((example, index) => (
                       <VisualExample
                         key={index}
@@ -462,19 +539,29 @@ const LessonContent = ({
                   </div>
                 )}
 
-                {/* Ask Question Section */}
-                <div className="content-card text-center">
-                  <h3 className="text-xl font-semibold mb-2">Have Questions?</h3>
-                  <p className="text-muted-foreground mb-4">
-                    Get help from our study community or review the notes.
-                  </p>
-                  <div className="flex justify-center gap-3">
-                    <Button variant="outline" onClick={() => setMode('notes')}>
-                      View Notes
-                    </Button>
-                    <Button onClick={() => setMode('flashcards')}>
-                      Study Flashcards
-                    </Button>
+                {/* Study Actions */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="content-card hover:border-primary/50 transition-colors cursor-pointer" onClick={() => setMode('notes')}>
+                    <div className="flex items-center gap-3">
+                      <div className="p-3 rounded-xl bg-primary/10">
+                        <BookOpen className="h-6 w-6 text-primary" />
+                      </div>
+                      <div>
+                        <h4 className="font-semibold">View Notes</h4>
+                        <p className="text-sm text-muted-foreground">Read detailed lesson content</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="content-card hover:border-accent/50 transition-colors cursor-pointer" onClick={() => setMode('flashcards')}>
+                    <div className="flex items-center gap-3">
+                      <div className="p-3 rounded-xl bg-accent/10">
+                        <Layers className="h-6 w-6 text-accent" />
+                      </div>
+                      <div>
+                        <h4 className="font-semibold">Study Flashcards</h4>
+                        <p className="text-sm text-muted-foreground">Review key concepts</p>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
