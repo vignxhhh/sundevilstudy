@@ -48,24 +48,24 @@ const Index = () => {
               Comprehensive notes, worked examples, and voice lectures for ASU Math, Physics, and Chemistry courses
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link to="/subject/math">
+              <Link to={`/course/${courses[0]?.id || 'mat-265'}`}>
                 <Button size="lg" variant="secondary" className="w-full sm:w-auto gap-2 text-base">
                   <PlayCircle className="h-5 w-5" />
                   Start Learning
                 </Button>
               </Link>
-              <Link to="/subject/math">
-                <Button size="lg" variant="hero" className="w-full sm:w-auto text-base">
-                  View All Courses
-                </Button>
-              </Link>
+              <Button size="lg" variant="hero" className="w-full sm:w-auto text-base" onClick={() => {
+                document.getElementById('subjects-section')?.scrollIntoView({ behavior: 'smooth' });
+              }}>
+                View All Courses
+              </Button>
             </div>
           </div>
         </div>
       </section>
 
       {/* Subjects Section */}
-      <section className="py-16 lg:py-20">
+      <section id="subjects-section" className="py-16 lg:py-20">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold mb-4">Choose Your Subject</h2>
