@@ -209,6 +209,57 @@ const LessonContent = ({
     return maleVoices[0] || voices[0] || null;
   };
 
+  // Generate a revision-style lecture summary
+  const generateRevisionLecture = (lesson: Lesson): string => {
+    const title = lesson.title;
+    const keyPoints = lesson.keyPoints || [];
+    const visualExamples = lesson.visualExamples || [];
+    
+    let lecture = `Welcome to this revision lecture on ${title}. `;
+    lecture += `Today, we're going to review the key concepts you need to know for your exam. `;
+    lecture += `Let's dive right in. `;
+    
+    // Main concept overview
+    const firstSentence = lesson.content.split('.')[0];
+    if (firstSentence) {
+      lecture += `The main idea here is that ${firstSentence.toLowerCase()}. `;
+    }
+    
+    // Key points summary
+    if (keyPoints.length > 0) {
+      lecture += `There are ${keyPoints.length} key points you should remember. `;
+      keyPoints.forEach((point, index) => {
+        const cleanPoint = point.replace(/[*#`]/g, '').trim();
+        lecture += `Point ${index + 1}: ${cleanPoint}. `;
+      });
+    }
+    
+    // Formula highlights
+    if (visualExamples.length > 0) {
+      lecture += `Now let's talk about the important formulas. `;
+      visualExamples.forEach((example) => {
+        if (example.mainFormula) {
+          const cleanFormula = example.mainFormula.replace(/[\\{}$]/g, ' ').trim();
+          lecture += `For ${example.title}, the key formula is ${cleanFormula}. `;
+        }
+        if (example.explanation) {
+          const cleanExplanation = example.explanation.replace(/[*#`]/g, '').substring(0, 100);
+          lecture += `${cleanExplanation}. `;
+        }
+      });
+    }
+    
+    // Tips if available
+    if (lesson.tips && lesson.tips.length > 0) {
+      lecture += `Here's an important tip to remember: ${lesson.tips[0].replace(/[*#`]/g, '')}. `;
+    }
+    
+    lecture += `That covers the essential points for ${title}. `;
+    lecture += `Make sure to practice these concepts and review the formulas before your exam. Good luck with your studies!`;
+    
+    return lecture;
+  };
+
   const speakText = () => {
     if ('speechSynthesis' in window) {
       if (isSpeaking && !isPaused) {
@@ -223,18 +274,20 @@ const LessonContent = ({
         return;
       }
 
-      const utterance = new SpeechSynthesisUtterance(lesson.content);
+      // Generate revision-style lecture instead of reading notes verbatim
+      const lectureText = generateRevisionLecture(lesson);
+      const utterance = new SpeechSynthesisUtterance(lectureText);
       
       const voice = getMaleVoice();
       if (voice) {
         utterance.voice = voice;
       }
       
-      utterance.rate = 0.9;
-      utterance.pitch = 0.95;
+      utterance.rate = 0.95;
+      utterance.pitch = 1.0;
       utterance.volume = volume[0];
 
-      const words = lesson.content.split(' ').length;
+      const words = lectureText.split(' ').length;
       let wordIndex = 0;
       
       utterance.onboundary = (event) => {

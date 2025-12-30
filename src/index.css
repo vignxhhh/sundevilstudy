@@ -6,7 +6,7 @@
 
 @layer base {
   :root {
-    --background: 210 20% 98%;
+    --background: 45 20% 97%;
     --foreground: 215 25% 15%;
 
     --card: 0 0% 100%;
@@ -15,94 +15,98 @@
     --popover: 0 0% 100%;
     --popover-foreground: 215 25% 15%;
 
-    --primary: 215 90% 52%;
+    /* ASU Maroon */
+    --primary: 350 85% 35%;
     --primary-foreground: 0 0% 100%;
-    --primary-hover: 215 90% 45%;
+    --primary-hover: 350 85% 30%;
 
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 215 25% 25%;
+    --secondary: 45 30% 95%;
+    --secondary-foreground: 350 60% 25%;
 
-    --muted: 210 20% 94%;
-    --muted-foreground: 215 15% 50%;
+    --muted: 45 15% 92%;
+    --muted-foreground: 215 15% 45%;
 
-    --accent: 215 85% 55%;
-    --accent-foreground: 0 0% 100%;
+    /* ASU Gold Accent */
+    --accent: 45 100% 50%;
+    --accent-foreground: 215 25% 15%;
 
     --success: 160 60% 45%;
     --success-foreground: 0 0% 100%;
 
-    --warning: 38 92% 50%;
-    --warning-foreground: 0 0% 100%;
+    --warning: 45 100% 50%;
+    --warning-foreground: 215 25% 15%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 215 90% 52%;
+    --border: 45 20% 88%;
+    --input: 45 20% 88%;
+    --ring: 350 85% 35%;
 
     --radius: 0.5rem;
 
     --sidebar-bg: 0 0% 100%;
-    --sidebar-border: 214 32% 91%;
-    --sidebar-active: 215 90% 52%;
-    --sidebar-hover: 210 40% 96%;
+    --sidebar-border: 45 20% 88%;
+    --sidebar-active: 350 85% 35%;
+    --sidebar-hover: 45 30% 95%;
 
-    --tip-bg: 215 85% 97%;
-    --tip-border: 215 70% 70%;
-    --tip-text: 215 90% 40%;
+    --tip-bg: 350 50% 97%;
+    --tip-border: 350 60% 60%;
+    --tip-text: 350 70% 35%;
 
     --lesson-completed: 160 60% 45%;
-    --lesson-active: 215 90% 52%;
+    --lesson-active: 350 85% 35%;
   }
 
   .dark {
-    --background: 215 30% 8%;
-    --foreground: 210 20% 95%;
+    --background: 350 20% 8%;
+    --foreground: 45 20% 95%;
 
-    --card: 215 28% 12%;
-    --card-foreground: 210 20% 95%;
+    --card: 350 20% 12%;
+    --card-foreground: 45 20% 95%;
 
-    --popover: 215 28% 12%;
-    --popover-foreground: 210 20% 95%;
+    --popover: 350 20% 12%;
+    --popover-foreground: 45 20% 95%;
 
-    --primary: 215 90% 55%;
+    /* ASU Maroon Dark Mode */
+    --primary: 350 80% 45%;
     --primary-foreground: 0 0% 100%;
-    --primary-hover: 215 90% 48%;
+    --primary-hover: 350 80% 40%;
 
-    --secondary: 215 25% 18%;
-    --secondary-foreground: 210 20% 90%;
+    --secondary: 350 15% 18%;
+    --secondary-foreground: 45 20% 90%;
 
-    --muted: 215 25% 18%;
-    --muted-foreground: 210 15% 60%;
+    --muted: 350 15% 18%;
+    --muted-foreground: 45 15% 60%;
 
-    --accent: 215 85% 55%;
-    --accent-foreground: 0 0% 100%;
+    /* ASU Gold Accent Dark Mode */
+    --accent: 45 100% 55%;
+    --accent-foreground: 215 25% 15%;
 
     --success: 160 60% 45%;
     --success-foreground: 0 0% 100%;
 
-    --warning: 38 92% 50%;
-    --warning-foreground: 0 0% 100%;
+    --warning: 45 100% 55%;
+    --warning-foreground: 215 25% 15%;
 
     --destructive: 0 62% 50%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 215 25% 22%;
-    --input: 215 25% 22%;
-    --ring: 215 90% 55%;
+    --border: 350 15% 22%;
+    --input: 350 15% 22%;
+    --ring: 350 80% 45%;
 
-    --sidebar-bg: 215 28% 10%;
-    --sidebar-border: 215 25% 20%;
-    --sidebar-active: 215 90% 55%;
-    --sidebar-hover: 215 25% 16%;
+    --sidebar-bg: 350 20% 10%;
+    --sidebar-border: 350 15% 20%;
+    --sidebar-active: 350 80% 45%;
+    --sidebar-hover: 350 15% 16%;
 
-    --tip-bg: 215 40% 15%;
-    --tip-border: 215 60% 45%;
-    --tip-text: 215 80% 70%;
+    --tip-bg: 350 30% 15%;
+    --tip-border: 350 50% 45%;
+    --tip-text: 350 60% 70%;
 
     --lesson-completed: 160 60% 45%;
-    --lesson-active: 215 90% 55%;
+    --lesson-active: 350 80% 45%;
   }
 }
 
