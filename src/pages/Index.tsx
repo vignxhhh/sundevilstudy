@@ -54,9 +54,11 @@ const Index = () => {
                   Start Learning
                 </Button>
               </Link>
-              <Button size="lg" variant="outline" className="w-full sm:w-auto border-white/30 text-white hover:bg-white/10 text-base">
-                View All Courses
-              </Button>
+              <Link to="/subject/math">
+                <Button size="lg" variant="hero" className="w-full sm:w-auto text-base">
+                  View All Courses
+                </Button>
+              </Link>
             </div>
           </div>
         </div>
