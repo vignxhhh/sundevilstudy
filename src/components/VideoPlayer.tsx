@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import { VideoContent } from '@/types/course';
 import { Button } from '@/components/ui/button';
 import { Slider } from '@/components/ui/slider';
@@ -24,6 +24,8 @@ interface VideoPlayerProps {
   onPlay?: () => void;
   onPause?: () => void;
   onStop?: () => void;
+  onVolumeChange?: (volume: number) => void;
+  onSeek?: (progress: number) => void;
 }
 
 const VideoPlayer = ({ 
@@ -35,14 +37,17 @@ const VideoPlayer = ({
   progress = 0,
   onPlay,
   onPause,
-  onStop
+  onStop,
+  onVolumeChange,
+  onSeek
 }: VideoPlayerProps) => {
   const [volume, setVolume] = useState([0.8]);
   const [showControls, setShowControls] = useState(true);
   const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(0);
+  const [duration, setDuration] = useState(300); // Default 5 minutes
   const videoRef = useRef<HTMLVideoElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const progressRef = useRef<HTMLDivElement>(null);
 
   // Audio visualization bars
   const [bars, setBars] = useState<number[]>(Array(40).fill(0));
@@ -59,6 +64,28 @@ const VideoPlayer = ({
     return () => clearInterval(interval);
   }, [isSpeaking, isPaused]);
 
+  // Handle volume changes
+  const handleVolumeChange = useCallback((newVolume: number[]) => {
+    setVolume(newVolume);
+    onVolumeChange?.(newVolume[0]);
+    
+    // Apply volume to speech synthesis if available
+    if (window.speechSynthesis) {
+      // Volume is handled by the utterance
+    }
+  }, [onVolumeChange]);
+
+  // Handle progress bar click for seeking
+  const handleProgressClick = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    if (!progressRef.current) return;
+    
+    const rect = progressRef.current.getBoundingClientRect();
+    const clickX = e.clientX - rect.left;
+    const newProgress = (clickX / rect.width) * 100;
+    
+    onSeek?.(Math.max(0, Math.min(100, newProgress)));
+  }, [onSeek]);
+
   const formatTime = (seconds: number) => {
     const mins = Math.floor(seconds / 60);
     const secs = Math.floor(seconds % 60);
@@ -71,6 +98,16 @@ const VideoPlayer = ({
     } else {
       onPlay?.();
     }
+  };
+
+  const handleSkipBack = () => {
+    const newProgress = Math.max(0, progress - 10);
+    onSeek?.(newProgress);
+  };
+
+  const handleSkipForward = () => {
+    const newProgress = Math.min(100, progress + 10);
+    onSeek?.(newProgress);
   };
 
   // If no video URL, show audio visualization mode
@@ -140,13 +177,17 @@ const VideoPlayer = ({
           "bg-gradient-to-t from-black/80 via-black/40 to-transparent",
           showControls ? "opacity-100" : "opacity-0"
         )}>
-          {/* Progress Bar */}
-          <div className="w-full bg-white/20 rounded-full h-1.5 mb-4 cursor-pointer group">
+          {/* Progress Bar - Clickable for seeking */}
+          <div 
+            ref={progressRef}
+            className="w-full bg-white/20 rounded-full h-2 mb-4 cursor-pointer group hover:h-3 transition-all"
+            onClick={handleProgressClick}
+          >
             <div 
-              className="bg-primary h-1.5 rounded-full transition-all duration-300 relative"
+              className="bg-primary h-full rounded-full transition-all duration-150 relative"
               style={{ width: `${progress}%` }}
             >
-              <div className="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 bg-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
+              <div className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 bg-white rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-opacity cursor-grab" />
             </div>
           </div>
 
@@ -157,7 +198,8 @@ const VideoPlayer = ({
                 variant="ghost"
                 size="icon"
                 className="text-white hover:bg-white/20"
-                onClick={() => onStop?.()}
+                onClick={handleSkipBack}
+                title="Skip back 10%"
               >
                 <SkipBack className="h-5 w-5" />
               </Button>
@@ -179,30 +221,38 @@ const VideoPlayer = ({
                 variant="ghost"
                 size="icon"
                 className="text-white hover:bg-white/20"
+                onClick={handleSkipForward}
+                title="Skip forward 10%"
               >
                 <SkipForward className="h-5 w-5" />
               </Button>
 
-              {/* Volume */}
+              {/* Volume Control */}
               <div className="flex items-center gap-2 ml-2">
-                {volume[0] === 0 ? (
-                  <VolumeX className="h-5 w-5 text-white" />
-                ) : (
-                  <Volume2 className="h-5 w-5 text-white" />
-                )}
+                <button 
+                  className="p-1 hover:bg-white/10 rounded"
+                  onClick={() => handleVolumeChange(volume[0] === 0 ? [0.8] : [0])}
+                >
+                  {volume[0] === 0 ? (
+                    <VolumeX className="h-5 w-5 text-white" />
+                  ) : (
+                    <Volume2 className="h-5 w-5 text-white" />
+                  )}
+                </button>
                 <Slider
                   value={volume}
-                  onValueChange={setVolume}
+                  onValueChange={handleVolumeChange}
                   max={1}
-                  step={0.1}
-                  className="w-24"
+                  step={0.05}
+                  className="w-24 [&_[role=slider]]:bg-white [&_[role=slider]]:border-0 [&_.bg-primary]:bg-primary"
                 />
+                <span className="text-white/60 text-xs w-8">{Math.round(volume[0] * 100)}%</span>
               </div>
             </div>
 
             <div className="flex items-center gap-3">
               <span className="text-white/80 text-sm">
-                {formatTime((progress / 100) * 300)} / 5:00
+                {formatTime((progress / 100) * duration)} / {formatTime(duration)}
               </span>
               <Button
                 variant="ghost"
@@ -236,7 +286,7 @@ const VideoPlayer = ({
     return (
       <div className="relative w-full aspect-video rounded-xl overflow-hidden">
         <iframe
-          src={`https://www.youtube.com/embed/${videoId}`}
+          src={`https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1`}
           title={lessonTitle}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowFullScreen
@@ -246,11 +296,13 @@ const VideoPlayer = ({
     );
   }
 
-  // Local video mode
+  // Local video mode with full controls
   return (
     <div 
       ref={containerRef}
-      className="relative w-full aspect-video bg-black rounded-xl overflow-hidden"
+      className="relative w-full aspect-video bg-black rounded-xl overflow-hidden group"
+      onMouseEnter={() => setShowControls(true)}
+      onMouseLeave={() => setShowControls(false)}
     >
       <video
         ref={videoRef}
@@ -258,9 +310,137 @@ const VideoPlayer = ({
         className="w-full h-full object-contain"
         onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
         onDurationChange={(e) => setDuration(e.currentTarget.duration)}
+        onPlay={() => onPlay?.()}
+        onPause={() => onPause?.()}
       />
       
-      {/* Controls would be similar to audio mode */}
+      {/* Controls overlay for local video */}
+      <div className={cn(
+        "absolute bottom-0 left-0 right-0 p-4 transition-opacity duration-300",
+        "bg-gradient-to-t from-black/80 via-black/40 to-transparent",
+        showControls ? "opacity-100" : "opacity-0"
+      )}>
+        <div 
+          className="w-full bg-white/20 rounded-full h-2 mb-4 cursor-pointer group/progress hover:h-3 transition-all"
+          onClick={(e) => {
+            if (!videoRef.current) return;
+            const rect = e.currentTarget.getBoundingClientRect();
+            const clickX = e.clientX - rect.left;
+            const newTime = (clickX / rect.width) * duration;
+            videoRef.current.currentTime = newTime;
+          }}
+        >
+          <div 
+            className="bg-primary h-full rounded-full relative"
+            style={{ width: `${duration ? (currentTime / duration) * 100 : 0}%` }}
+          >
+            <div className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 bg-white rounded-full shadow-lg opacity-0 group-hover/progress:opacity-100 transition-opacity" />
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <Button
+              variant="ghost"
+              size="icon"
+              className="text-white hover:bg-white/20"
+              onClick={() => {
+                if (videoRef.current) {
+                  videoRef.current.currentTime = Math.max(0, videoRef.current.currentTime - 10);
+                }
+              }}
+            >
+              <SkipBack className="h-5 w-5" />
+            </Button>
+            
+            <Button
+              variant="ghost"
+              size="icon"
+              className="text-white hover:bg-white/20 h-12 w-12"
+              onClick={() => {
+                if (videoRef.current) {
+                  if (videoRef.current.paused) {
+                    videoRef.current.play();
+                  } else {
+                    videoRef.current.pause();
+                  }
+                }
+              }}
+            >
+              {videoRef.current?.paused !== false ? (
+                <Play className="h-6 w-6 ml-1" />
+              ) : (
+                <Pause className="h-6 w-6" />
+              )}
+            </Button>
+
+            <Button
+              variant="ghost"
+              size="icon"
+              className="text-white hover:bg-white/20"
+              onClick={() => {
+                if (videoRef.current) {
+                  videoRef.current.currentTime = Math.min(duration, videoRef.current.currentTime + 10);
+                }
+              }}
+            >
+              <SkipForward className="h-5 w-5" />
+            </Button>
+
+            <div className="flex items-center gap-2 ml-2">
+              <button 
+                className="p-1 hover:bg-white/10 rounded"
+                onClick={() => {
+                  if (videoRef.current) {
+                    videoRef.current.muted = !videoRef.current.muted;
+                    handleVolumeChange(videoRef.current.muted ? [0] : [0.8]);
+                  }
+                }}
+              >
+                {volume[0] === 0 ? (
+                  <VolumeX className="h-5 w-5 text-white" />
+                ) : (
+                  <Volume2 className="h-5 w-5 text-white" />
+                )}
+              </button>
+              <Slider
+                value={volume}
+                onValueChange={(v) => {
+                  handleVolumeChange(v);
+                  if (videoRef.current) {
+                    videoRef.current.volume = v[0];
+                  }
+                }}
+                max={1}
+                step={0.05}
+                className="w-24 [&_[role=slider]]:bg-white [&_[role=slider]]:border-0"
+              />
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <span className="text-white/80 text-sm">
+              {formatTime(currentTime)} / {formatTime(duration)}
+            </span>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="text-white hover:bg-white/20"
+              onClick={() => {
+                if (containerRef.current) {
+                  if (document.fullscreenElement) {
+                    document.exitFullscreen();
+                  } else {
+                    containerRef.current.requestFullscreen();
+                  }
+                }
+              }}
+            >
+              <Maximize2 className="h-5 w-5" />
+            </Button>
+          </div>
+        </div>
+      </div>
     </div>
   );
 };
