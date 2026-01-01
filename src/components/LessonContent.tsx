@@ -26,6 +26,8 @@ import { cn } from '@/lib/utils';
 import VisualExample from './VisualExample';
 import VideoPlayer from './VideoPlayer';
 import FlashcardViewer from './FlashcardViewer';
+import StudyTimer from './StudyTimer';
+import BookmarkButton from './BookmarkButton';
 
 interface LessonContentProps {
   lesson: Lesson;
@@ -428,6 +430,7 @@ ${lesson.visualExamples?.map(v => `- ${v.title}: ${v.mainFormula || 'N/A'}`).joi
         
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
           <span className="hidden md:inline">{topic.number} {topic.title} : {lesson.title}</span>
+          <BookmarkButton lessonId={lesson.id} lessonTitle={lesson.title} />
         </div>
 
         <div className="flex items-center gap-2">
@@ -467,6 +470,10 @@ ${lesson.visualExamples?.map(v => `- ${v.title}: ${v.mainFormula || 'N/A'}`).joi
         <div className="flex min-h-full">
           {/* Main Content */}
           <div className="flex-1 p-6">
+            {/* Study Timer - Floating */}
+            <div className="fixed bottom-4 right-4 z-50 hidden lg:block">
+              <StudyTimer />
+            </div>
             {mode === 'video' && (
               <div className="space-y-8">
                 {/* Video Section - Always show with YouTube or placeholder */}

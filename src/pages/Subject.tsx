@@ -15,6 +15,22 @@ import {
   ExternalLink
 } from 'lucide-react';
 
+// Import subject-specific hero images
+import heroMath from '@/assets/hero-math.jpg';
+import heroPhysics from '@/assets/hero-physics.jpg';
+import heroChemistry from '@/assets/hero-chemistry.jpg';
+import heroBiology from '@/assets/hero-biology.jpg';
+import heroCse from '@/assets/hero-cse.jpg';
+
+// Subject-specific images mapping
+const subjectImages: Record<string, string> = {
+  math: heroMath,
+  physics: heroPhysics,
+  chemistry: heroChemistry,
+  biology: heroBiology,
+  cse: heroCse
+};
+
 // Study modes inspired by Note Ninja
 const studyModes = [
   {
@@ -105,15 +121,9 @@ const Subject = () => {
     return count;
   };
 
-  // Generate course images based on subject
-  const getCourseImage = (index: number) => {
-    const images = [
-      'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=400&h=300&fit=crop',
-      'https://images.unsplash.com/photo-1509228468518-180dd4864904?w=400&h=300&fit=crop',
-      'https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=400&h=300&fit=crop',
-      'https://images.unsplash.com/photo-1453733190371-0a9bedd82893?w=400&h=300&fit=crop',
-    ];
-    return images[index % images.length];
+  // Get subject-specific image
+  const getSubjectImage = () => {
+    return subjectImages[subjectId || 'math'] || heroMath;
   };
 
   return (
@@ -170,7 +180,7 @@ const Subject = () => {
                 {/* Course Image */}
                 <div className="aspect-[4/3] relative overflow-hidden">
                   <img 
-                    src={getCourseImage(index)} 
+                    src={getSubjectImage()} 
                     alt={course.title}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                   />

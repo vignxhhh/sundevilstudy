@@ -759,7 +759,12 @@ export const courses: Course[] = [
                   'Derived units come from combinations of base units',
                   'Dimensional analysis checks equation validity'
                 ],
-                tips: ['Always check that your final answer has the correct units. This single habit will catch many calculation errors.']
+                tips: ['Always check that your final answer has the correct units. This single habit will catch many calculation errors.'],
+                video: {
+                  url: 'https://www.youtube.com/watch?v=hQpQ0hxVNTg',
+                  embedType: 'youtube',
+                  description: 'Crash Course Physics - SI Units'
+                }
               }
             ]
           }
@@ -815,7 +820,12 @@ export const courses: Course[] = [
                   'All three can be positive, negative, or zero independently',
                   'Kinematic equations apply only when acceleration is constant'
                 ],
-                tips: ['In problem solving, carefully define your positive direction first and stick to it throughout.']
+                tips: ['In problem solving, carefully define your positive direction first and stick to it throughout.'],
+                video: {
+                  url: 'https://www.youtube.com/watch?v=ZM8ECpBuQYE',
+                  embedType: 'youtube',
+                  description: 'Physics - Motion in One Dimension'
+                }
               },
               {
                 id: 'phys1-ch3-t1-l2',
@@ -895,7 +905,12 @@ export const courses: Course[] = [
                   'Second law: F equals ma - force changes motion',
                   'Third law: action-reaction pairs are equal, opposite, on different objects'
                 ],
-                tips: ['When confused about the third law, ask: what object is this force acting ON? The reaction force acts on a different object.']
+                tips: ['When confused about the third law, ask: what object is this force acting ON? The reaction force acts on a different object.'],
+                video: {
+                  url: 'https://www.youtube.com/watch?v=kKKM8Y-u7ds',
+                  embedType: 'youtube',
+                  description: 'Crash Course Physics - Newton\'s Laws'
+                }
               },
               {
                 id: 'phys1-ch4-t2-l2',
@@ -1483,7 +1498,12 @@ export const courses: Course[] = [
                   'Java compiles to bytecode running on the JVM',
                   'Every program needs a main method as the entry point'
                 ],
-                tips: ['Capitalization matters in Java! Public is different from public. Pay attention to uppercase and lowercase.']
+                tips: ['Capitalization matters in Java! Public is different from public. Pay attention to uppercase and lowercase.'],
+                video: {
+                  url: 'https://www.youtube.com/watch?v=eIrMbAQSU34',
+                  embedType: 'youtube',
+                  description: 'CS Dojo - Java Programming Tutorial for Beginners'
+                }
               }
             ]
           }
@@ -1551,7 +1571,12 @@ export const courses: Course[] = [
                   'Else provides an alternative path',
                   'Combine conditions with ampersand ampersand (AND) and pipe pipe (OR)'
                 ],
-                tips: ['A common mistake: using single equals for comparison. Remember, equals equals tests equality; single equals assigns.']
+                tips: ['A common mistake: using single equals for comparison. Remember, equals equals tests equality; single equals assigns.'],
+                video: {
+                  url: 'https://www.youtube.com/watch?v=ldYLYRNaucM',
+                  embedType: 'youtube',
+                  description: 'CS50 - Conditional Statements'
+                }
               }
             ]
           },
