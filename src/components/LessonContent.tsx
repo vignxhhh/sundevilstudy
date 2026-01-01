@@ -19,7 +19,8 @@ import {
   XCircle,
   HelpCircle,
   Layers,
-  Video
+  Video,
+  FileText
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import VisualExample from './VisualExample';
@@ -367,6 +368,33 @@ const LessonContent = ({
     }
   };
 
+  // Download notes as text file
+  const downloadNotes = () => {
+    const content = `
+${lesson.title}
+${'='.repeat(lesson.title.length)}
+
+${lesson.content}
+
+KEY POINTS:
+${lesson.keyPoints?.map((p, i) => `${i + 1}. ${p}`).join('\n') || 'No key points available'}
+
+TIPS:
+${lesson.tips?.map((t, i) => `${i + 1}. ${t}`).join('\n') || 'No tips available'}
+
+FORMULAS:
+${lesson.visualExamples?.map(v => `- ${v.title}: ${v.mainFormula || 'N/A'}`).join('\n') || 'No formulas available'}
+    `.trim();
+
+    const blob = new Blob([content], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${lesson.title.replace(/[^a-z0-9]/gi, '_')}_notes.txt`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   const typeInfo = getLessonTypeLabel();
   const currentQuestion = practiceQuestions[currentQuestionIndex];
 
@@ -406,6 +434,15 @@ const LessonContent = ({
           <Button
             variant="outline"
             size="sm"
+            onClick={downloadNotes}
+            className="gap-2 hidden sm:flex"
+          >
+            <Download className="h-4 w-4" />
+            Download
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
             onClick={onPrevious}
             disabled={!hasPrevious}
             className="nav-button"
@@ -432,26 +469,35 @@ const LessonContent = ({
           <div className="flex-1 p-6">
             {mode === 'video' && (
               <div className="space-y-8">
-                {/* Video Section */}
-                {lesson.video?.url && (
-                  <div className="space-y-4">
+                {/* Video Section - Always show with YouTube or placeholder */}
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <Video className="h-5 w-5 text-primary" />
                       <h3 className="text-lg font-semibold">Video Lecture</h3>
                     </div>
-                    <VideoPlayer
-                      video={lesson.video}
-                      lessonTitle={lesson.title}
-                      isAudioMode={false}
-                    />
+                    {lesson.video?.description && (
+                      <span className="text-sm text-muted-foreground">{lesson.video.description}</span>
+                    )}
                   </div>
-                )}
+                  <VideoPlayer
+                    video={lesson.video}
+                    lessonTitle={lesson.title}
+                    isAudioMode={!lesson.video?.url}
+                  />
+                  {!lesson.video?.url && (
+                    <p className="text-sm text-muted-foreground text-center italic">
+                      Video content coming soon. Use the Audio Revision Lecture below for now.
+                    </p>
+                  )}
+                </div>
 
-                {/* Audio Revision Lecture Section - Separate from Video */}
-                <div className="space-y-4">
+                {/* Audio Revision Lecture Section - Separate Panel */}
+                <div className="space-y-4 border-t pt-8">
                   <div className="flex items-center gap-2">
                     <Volume2 className="h-5 w-5 text-accent" />
                     <h3 className="text-lg font-semibold">Audio Revision Lecture</h3>
+                    <span className="text-xs bg-accent/20 text-accent-foreground px-2 py-0.5 rounded-full">AI Generated</span>
                   </div>
                   <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 rounded-xl p-6">
                     <div className="flex items-center gap-4 mb-4">
@@ -500,9 +546,8 @@ const LessonContent = ({
                         <Square className="h-5 w-5" />
                       </Button>
                       <Button
-                        variant="ghost"
-                        size="icon"
-                        className="text-white hover:bg-white/20 h-14 w-14 rounded-full bg-primary/80"
+                        size="lg"
+                        className="rounded-full h-14 w-14"
                         onClick={speakText}
                       >
                         {isSpeaking && !isPaused ? (
@@ -511,132 +556,83 @@ const LessonContent = ({
                           <Play className="h-6 w-6 ml-1" />
                         )}
                       </Button>
-                      <div className="flex items-center gap-2 text-white/80">
-                        <Volume2 className="h-5 w-5" />
-                        <span className="text-sm">Vol</span>
-                      </div>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="text-white hover:bg-white/20"
+                        onClick={() => {
+                          const newVol = volume[0] === 0 ? [0.8] : [0];
+                          setVolume(newVol);
+                        }}
+                      >
+                        {volume[0] === 0 ? (
+                          <VolumeX className="h-5 w-5" />
+                        ) : (
+                          <Volume2 className="h-5 w-5" />
+                        )}
+                      </Button>
                     </div>
                   </div>
                 </div>
 
                 {/* Visual Examples */}
                 {lesson.visualExamples && lesson.visualExamples.length > 0 && (
-                  <div className="space-y-6">
+                  <div className="space-y-4 border-t pt-8">
                     <div className="flex items-center gap-2">
-                      <Lightbulb className="h-5 w-5 text-amber-500" />
-                      <h3 className="text-lg font-semibold">Visual Examples</h3>
+                      <Lightbulb className="h-5 w-5 text-warning" />
+                      <h3 className="text-lg font-semibold">Visual Examples & Diagrams</h3>
                     </div>
-                    {lesson.visualExamples.map((example, index) => (
-                      <VisualExample
-                        key={index}
-                        title={example.title}
-                        mainFormula={example.mainFormula}
-                        formulaBoxes={example.formulaBoxes}
-                        annotations={example.annotations}
-                        explanation={example.explanation}
-                      />
-                    ))}
-                  </div>
-                )}
-
-                {/* Study Actions */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="content-card hover:border-primary/50 transition-colors cursor-pointer" onClick={() => setMode('notes')}>
-                    <div className="flex items-center gap-3">
-                      <div className="p-3 rounded-xl bg-primary/10">
-                        <BookOpen className="h-6 w-6 text-primary" />
-                      </div>
-                      <div>
-                        <h4 className="font-semibold">View Notes</h4>
-                        <p className="text-sm text-muted-foreground">Read detailed lesson content</p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="content-card hover:border-accent/50 transition-colors cursor-pointer" onClick={() => setMode('flashcards')}>
-                    <div className="flex items-center gap-3">
-                      <div className="p-3 rounded-xl bg-accent/10">
-                        <Layers className="h-6 w-6 text-accent" />
-                      </div>
-                      <div>
-                        <h4 className="font-semibold">Study Flashcards</h4>
-                        <p className="text-sm text-muted-foreground">Review key concepts</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {mode === 'notes' && (
-              <div className="max-w-3xl mx-auto space-y-6">
-                {/* Lesson Header */}
-                <div className="flex items-center gap-3 mb-6">
-                  <div className={cn(
-                    "p-3 rounded-full",
-                    lesson.type === 'lesson' && "bg-primary/20",
-                    lesson.type === 'example' && "bg-amber-500/20",
-                    lesson.type === 'practice' && "bg-emerald-500/20"
-                  )}>
-                    {lesson.type === 'lesson' && <BookOpen className={cn("h-6 w-6", typeInfo.color)} />}
-                    {lesson.type === 'example' && <Lightbulb className={cn("h-6 w-6", typeInfo.color)} />}
-                    {lesson.type === 'practice' && <FileQuestion className={cn("h-6 w-6", typeInfo.color)} />}
-                  </div>
-                  <div>
-                    <span className={cn(
-                      "text-xs font-medium px-2 py-1 rounded-full",
-                      lesson.type === 'lesson' && "bg-primary/20 text-primary",
-                      lesson.type === 'example' && "bg-amber-500/20 text-amber-600",
-                      lesson.type === 'practice' && "bg-emerald-500/20 text-emerald-600"
-                    )}>
-                      {typeInfo.label}
-                    </span>
-                    <h1 className="text-2xl font-bold mt-1">{lesson.title}</h1>
-                    <p className="text-muted-foreground">{lesson.duration}</p>
-                  </div>
-                </div>
-
-                {/* Notes Content */}
-                <div className="content-card">
-                  <div className="prose prose-slate dark:prose-invert max-w-none">
-                    {lesson.content.split('\n\n').map((paragraph, index) => (
-                      <p key={index} className="text-foreground leading-relaxed mb-4">
-                        {paragraph}
-                      </p>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Key Points */}
-                {lesson.keyPoints && lesson.keyPoints.length > 0 && (
-                  <div className="content-card">
-                    <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
-                      <CheckCircle className="h-5 w-5 text-primary" />
-                      Key Points
-                    </h3>
-                    <div className="space-y-3">
-                      {lesson.keyPoints.map((point, index) => (
-                        <div key={index} className="key-point">
-                          <span className="text-foreground">{point}</span>
-                        </div>
+                    <div className="grid gap-6">
+                      {lesson.visualExamples.map((example, index) => (
+                        <VisualExample key={index} {...example} />
                       ))}
                     </div>
                   </div>
                 )}
+              </div>
+            )}
 
-                {/* Visual Examples in Notes */}
-                {lesson.visualExamples && lesson.visualExamples.length > 0 && (
-                  <div className="space-y-4">
-                    <h3 className="text-lg font-semibold">Formulas & Examples</h3>
-                    {lesson.visualExamples.map((example, index) => (
-                      <VisualExample
-                        key={index}
-                        title={example.title}
-                        mainFormula={example.mainFormula}
-                        formulaBoxes={example.formulaBoxes}
-                        annotations={example.annotations}
-                        explanation={example.explanation}
-                      />
-                    ))}
+            {mode === 'notes' && (
+              <div className="max-w-4xl mx-auto space-y-8">
+                {/* Lesson Header */}
+                <div className="flex items-start justify-between">
+                  <div>
+                    <div className="flex items-center gap-2 text-sm text-muted-foreground mb-2">
+                      <span className="font-mono">{topic.number}</span>
+                      <span>•</span>
+                      <span className={typeInfo.color}>{typeInfo.label}</span>
+                    </div>
+                    <h1 className="text-3xl font-bold mb-2">{lesson.title}</h1>
+                    <p className="text-muted-foreground">Duration: {lesson.duration}</p>
+                  </div>
+                  <Button variant="outline" size="sm" onClick={downloadNotes} className="gap-2">
+                    <Download className="h-4 w-4" />
+                    Download Notes
+                  </Button>
+                </div>
+
+                {/* Main Content */}
+                <div className="prose prose-lg dark:prose-invert max-w-none">
+                  {lesson.content.split('\n\n').map((paragraph, index) => (
+                    <p key={index} className="text-foreground leading-relaxed">{paragraph}</p>
+                  ))}
+                </div>
+
+                {/* Key Points */}
+                {lesson.keyPoints && lesson.keyPoints.length > 0 && (
+                  <div className="bg-primary/5 rounded-xl p-6 border border-primary/20">
+                    <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
+                      <Info className="h-5 w-5 text-primary" />
+                      Key Points
+                    </h3>
+                    <ul className="space-y-3">
+                      {lesson.keyPoints.map((point, index) => (
+                        <li key={index} className="flex items-start gap-3">
+                          <CheckCircle className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                          <span className="text-foreground">{point}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 )}
 
@@ -644,48 +640,47 @@ const LessonContent = ({
                 {lesson.tips && lesson.tips.length > 0 && (
                   <div className="tip-box">
                     <div className="tip-box-header">
-                      <Info className="h-4 w-4" />
-                      <span>STUDY TIP</span>
+                      <Lightbulb className="h-5 w-5" />
+                      Study Tips
                     </div>
-                    {lesson.tips.map((tip, index) => (
-                      <p key={index} className="text-sm" style={{ color: 'hsl(var(--tip-text))' }}>
-                        {tip}
-                      </p>
-                    ))}
+                    <ul className="space-y-2">
+                      {lesson.tips.map((tip, index) => (
+                        <li key={index} className="text-foreground">{tip}</li>
+                      ))}
+                    </ul>
                   </div>
                 )}
 
-                {/* Download Button */}
-                <div className="flex justify-center">
-                  <Button variant="outline" className="gap-2">
-                    <Download className="h-4 w-4" />
-                    Download Notes as PDF
-                  </Button>
-                </div>
+                {/* Visual Examples */}
+                {lesson.visualExamples && lesson.visualExamples.length > 0 && (
+                  <div className="space-y-4">
+                    <h3 className="text-lg font-semibold flex items-center gap-2">
+                      <FileText className="h-5 w-5 text-primary" />
+                      Formulas & Diagrams
+                    </h3>
+                    <div className="grid gap-6">
+                      {lesson.visualExamples.map((example, index) => (
+                        <VisualExample key={index} {...example} />
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             )}
 
             {mode === 'flashcards' && (
               <div className="max-w-2xl mx-auto">
-                <FlashcardViewer
-                  flashcards={flashcards}
-                  lessonTitle={lesson.title}
-                />
+                <FlashcardViewer flashcards={flashcards} lessonTitle={lesson.title} />
               </div>
             )}
 
             {mode === 'practice' && (
-              <div className="max-w-2xl mx-auto space-y-6">
-                {/* Score Header */}
-                <div className="content-card flex items-center justify-between">
-                  <div className="flex items-center gap-4">
-                    <div className="p-3 rounded-full bg-primary/10">
-                      <FileQuestion className="h-6 w-6 text-primary" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold">Practice Mode</h3>
-                      <p className="text-sm text-muted-foreground">Test your understanding of {lesson.title}</p>
-                    </div>
+              <div className="max-w-2xl mx-auto">
+                {/* Progress Header */}
+                <div className="flex items-center justify-between mb-6">
+                  <div>
+                    <h2 className="text-2xl font-bold">Practice Questions</h2>
+                    <p className="text-muted-foreground">Test your understanding of {lesson.title}</p>
                   </div>
                   <div className="text-right">
                     <div className="text-2xl font-bold text-primary">{score}/{questionsAnswered}</div>
@@ -694,175 +689,94 @@ const LessonContent = ({
                 </div>
 
                 {/* Question Card */}
-                {questionsAnswered < practiceQuestions.length ? (
-                  <div className="content-card">
-                    <div className="flex items-center gap-2 mb-4">
-                      <span className="bg-primary/10 text-primary text-sm font-medium px-3 py-1 rounded-full">
-                        Question {currentQuestionIndex + 1} of {practiceQuestions.length}
-                      </span>
-                    </div>
-
-                    <h4 className="text-lg font-medium mb-6">{currentQuestion.question}</h4>
-
-                    <div className="space-y-3">
-                      {currentQuestion.options.map((option, index) => {
-                        const isSelected = selectedAnswer === index;
-                        const isCorrect = index === currentQuestion.correctAnswer;
-                        const showCorrectness = showResult;
-
-                        return (
-                          <button
-                            key={index}
-                            onClick={() => handleAnswerSelect(index)}
-                            disabled={showResult}
-                            className={cn(
-                              "w-full text-left p-4 rounded-lg border-2 transition-all",
-                              !showResult && isSelected && "border-primary bg-primary/5",
-                              !showResult && !isSelected && "border-border hover:border-primary/50",
-                              showResult && isCorrect && "border-emerald-500 bg-emerald-500/10",
-                              showResult && isSelected && !isCorrect && "border-destructive bg-destructive/10"
-                            )}
-                          >
-                            <div className="flex items-center gap-3">
-                              <div className={cn(
-                                "w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium border-2",
-                                !showResult && isSelected && "border-primary bg-primary text-primary-foreground",
-                                !showResult && !isSelected && "border-muted-foreground/30",
-                                showResult && isCorrect && "border-emerald-500 bg-emerald-500 text-white",
-                                showResult && isSelected && !isCorrect && "border-destructive bg-destructive text-destructive-foreground"
-                              )}>
-                                {showCorrectness ? (
-                                  isCorrect ? <CheckCircle className="h-4 w-4" /> : 
-                                  isSelected ? <XCircle className="h-4 w-4" /> : 
-                                  String.fromCharCode(65 + index)
-                                ) : (
-                                  String.fromCharCode(65 + index)
-                                )}
-                              </div>
-                              <span className={cn(
-                                showResult && isCorrect && "text-emerald-600 font-medium",
-                                showResult && isSelected && !isCorrect && "text-destructive"
-                              )}>
-                                {option}
-                              </span>
-                            </div>
-                          </button>
-                        );
-                      })}
-                    </div>
-
-                    <div className="flex justify-end gap-3 mt-6">
-                      {!showResult ? (
-                        <Button 
-                          onClick={handleSubmitAnswer}
-                          disabled={selectedAnswer === null}
-                        >
-                          Submit Answer
-                        </Button>
-                      ) : currentQuestionIndex < practiceQuestions.length - 1 ? (
-                        <Button onClick={handleNextQuestion}>
-                          Next Question
-                          <ChevronRight className="ml-2 h-4 w-4" />
-                        </Button>
-                      ) : (
-                        <Button onClick={handleRestartPractice} variant="outline">
-                          Restart Practice
-                        </Button>
-                      )}
+                <div className="bg-card rounded-xl border p-6 mb-6">
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="text-sm font-medium text-muted-foreground">
+                      Question {currentQuestionIndex + 1} of {practiceQuestions.length}
+                    </span>
+                    <div className="flex gap-1">
+                      {practiceQuestions.map((_, i) => (
+                        <div
+                          key={i}
+                          className={cn(
+                            "w-2 h-2 rounded-full",
+                            i === currentQuestionIndex ? "bg-primary" : 
+                            i < currentQuestionIndex ? "bg-primary/30" : "bg-muted"
+                          )}
+                        />
+                      ))}
                     </div>
                   </div>
-                ) : (
-                  /* Results Card */
-                  <div className="content-card text-center">
-                    <div className="p-4 rounded-full bg-primary/10 w-fit mx-auto mb-4">
-                      <CheckCircle className="h-12 w-12 text-primary" />
-                    </div>
-                    <h3 className="text-2xl font-bold mb-2">Practice Complete!</h3>
-                    <p className="text-muted-foreground mb-4">
-                      You scored {score} out of {practiceQuestions.length} questions correctly.
-                    </p>
-                    <div className="flex justify-center gap-3">
-                      <Button variant="outline" onClick={handleRestartPractice}>
+
+                  <h3 className="text-xl font-semibold mb-6">{currentQuestion.question}</h3>
+
+                  <div className="space-y-3">
+                    {currentQuestion.options.map((option, index) => (
+                      <button
+                        key={index}
+                        onClick={() => handleAnswerSelect(index)}
+                        disabled={showResult}
+                        className={cn(
+                          "w-full p-4 rounded-lg border-2 text-left transition-all",
+                          selectedAnswer === index && !showResult && "border-primary bg-primary/5",
+                          showResult && index === currentQuestion.correctAnswer && "border-green-500 bg-green-500/10",
+                          showResult && selectedAnswer === index && index !== currentQuestion.correctAnswer && "border-red-500 bg-red-500/10",
+                          !showResult && selectedAnswer !== index && "border-border hover:border-primary/50 hover:bg-muted/50"
+                        )}
+                      >
+                        <div className="flex items-center gap-3">
+                          <div className={cn(
+                            "w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium shrink-0",
+                            selectedAnswer === index && !showResult && "bg-primary text-primary-foreground",
+                            showResult && index === currentQuestion.correctAnswer && "bg-green-500 text-white",
+                            showResult && selectedAnswer === index && index !== currentQuestion.correctAnswer && "bg-red-500 text-white",
+                            !showResult && selectedAnswer !== index && "bg-muted"
+                          )}>
+                            {showResult && index === currentQuestion.correctAnswer ? (
+                              <CheckCircle className="h-4 w-4" />
+                            ) : showResult && selectedAnswer === index ? (
+                              <XCircle className="h-4 w-4" />
+                            ) : (
+                              String.fromCharCode(65 + index)
+                            )}
+                          </div>
+                          <span className="text-foreground">{option}</span>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Action Buttons */}
+                <div className="flex gap-3">
+                  {!showResult ? (
+                    <Button
+                      onClick={handleSubmitAnswer}
+                      disabled={selectedAnswer === null}
+                      className="flex-1"
+                    >
+                      Submit Answer
+                    </Button>
+                  ) : currentQuestionIndex < practiceQuestions.length - 1 ? (
+                    <Button onClick={handleNextQuestion} className="flex-1">
+                      Next Question
+                      <ChevronRight className="h-4 w-4 ml-2" />
+                    </Button>
+                  ) : (
+                    <div className="flex-1 text-center p-6 bg-primary/10 rounded-xl">
+                      <h3 className="text-xl font-bold mb-2">Practice Complete!</h3>
+                      <p className="text-muted-foreground mb-4">
+                        You scored {score} out of {practiceQuestions.length}
+                      </p>
+                      <Button onClick={handleRestartPractice}>
                         Try Again
                       </Button>
-                      <Button onClick={() => setMode('notes')}>
-                        Review Notes
-                      </Button>
                     </div>
-                  </div>
-                )}
-
-                {/* Tip Box */}
-                <div className="tip-box flex items-start gap-3">
-                  <HelpCircle className="h-5 w-5 shrink-0 mt-0.5" style={{ color: 'hsl(var(--tip-text))' }} />
-                  <div>
-                    <div className="font-medium mb-1" style={{ color: 'hsl(var(--tip-text))' }}>Practice Tip</div>
-                    <p className="text-sm" style={{ color: 'hsl(var(--tip-text))' }}>
-                      Review the lesson content in Notes before attempting practice questions. 
-                      Understanding the concepts will help you answer more accurately.
-                    </p>
-                  </div>
+                  )}
                 </div>
               </div>
             )}
           </div>
-
-          {/* Right Sidebar - Quick Info */}
-          {mode !== 'flashcards' && mode !== 'practice' && (
-            <div className="w-80 border-l bg-card overflow-y-auto hidden lg:block">
-              <div className="p-6">
-                {/* Topic Info */}
-                <div className="mb-6">
-                  <div className="text-xs uppercase tracking-wide text-muted-foreground mb-1">Current Topic</div>
-                  <h3 className="font-semibold text-primary">{topic.title}</h3>
-                  <p className="text-sm text-muted-foreground mt-1">Chapter {chapter.number}: {chapter.title}</p>
-                </div>
-
-                {/* Quick Stats */}
-                <div className="grid grid-cols-2 gap-3 mb-6">
-                  <div className="bg-muted/50 rounded-lg p-3 text-center">
-                    <div className="text-2xl font-bold text-primary">{lesson.duration}</div>
-                    <div className="text-xs text-muted-foreground">Duration</div>
-                  </div>
-                  <div className="bg-muted/50 rounded-lg p-3 text-center">
-                    <div className="text-2xl font-bold text-primary">{flashcards.length}</div>
-                    <div className="text-xs text-muted-foreground">Flashcards</div>
-                  </div>
-                </div>
-
-                {/* Key Points Preview */}
-                {lesson.keyPoints && lesson.keyPoints.length > 0 && (
-                  <div className="mb-6">
-                    <h4 className="text-sm font-medium mb-3">Key Points</h4>
-                    <div className="space-y-2">
-                      {lesson.keyPoints.slice(0, 3).map((point, index) => (
-                        <div key={index} className="text-sm text-muted-foreground flex items-start gap-2">
-                          <CheckCircle className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                          <span className="line-clamp-2">{point}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {/* Quick Actions */}
-                <div className="space-y-2">
-                  <Button variant="outline" className="w-full justify-start gap-2" onClick={() => setMode('flashcards')}>
-                    <Layers className="h-4 w-4" />
-                    Study Flashcards
-                  </Button>
-                  <Button variant="outline" className="w-full justify-start gap-2" onClick={() => setMode('practice')}>
-                    <FileQuestion className="h-4 w-4" />
-                    Take Practice Quiz
-                  </Button>
-                  <Button variant="outline" className="w-full justify-start gap-2">
-                    <Download className="h-4 w-4" />
-                    Download Notes
-                  </Button>
-                </div>
-              </div>
-            </div>
-          )}
         </div>
       </div>
     </div>

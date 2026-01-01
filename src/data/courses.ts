@@ -70,6 +70,11 @@ export const courses: Course[] = [
                   'Limits form the foundation for derivatives and integrals'
                 ],
                 tips: ['Think of limits as describing behavior near a point. The question is always: what is the function getting close to?'],
+                video: {
+                  url: 'https://www.youtube.com/watch?v=riXcZT2ICjA',
+                  embedType: 'youtube',
+                  description: '3Blue1Brown - Essence of Calculus: Limits'
+                },
                 visualExamples: [
                   {
                     title: 'Limit Definition',
@@ -220,7 +225,12 @@ export const courses: Course[] = [
                   'Geometrically, the derivative is the slope of the tangent line',
                   'Positive derivative means increasing, negative means decreasing'
                 ],
-                tips: ['Always remember both interpretations: rate of change for applications, tangent slope for geometry. They are two sides of the same coin.']
+                tips: ['Always remember both interpretations: rate of change for applications, tangent slope for geometry. They are two sides of the same coin.'],
+                video: {
+                  url: 'https://www.youtube.com/watch?v=9vKqVkMQHKk',
+                  embedType: 'youtube',
+                  description: '3Blue1Brown - Essence of Calculus: Derivatives'
+                }
               },
               {
                 id: 'calc1-ch2-t1-l2',
