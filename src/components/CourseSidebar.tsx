@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Course, Chapter, Topic, Lesson } from '@/types/course';
-import { ChevronDown, ChevronRight, Check, Circle, BookOpen, Lightbulb, FileQuestion } from 'lucide-react';
+import { ChevronDown, ChevronRight, Check, Circle, BookOpen, Lightbulb, FileQuestion, Play } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { Progress } from '@/components/ui/progress';
 
 interface CourseSidebarProps {
   course: Course;
@@ -46,7 +47,7 @@ const CourseSidebar = ({ course, activeLesson, onLessonSelect, completedLessons 
     if (isActive) {
       return (
         <div className="lesson-indicator bg-primary text-primary-foreground">
-          <Circle className="h-2.5 w-2.5 fill-current" />
+          <Play className="h-2.5 w-2.5" />
         </div>
       );
     }
@@ -54,11 +55,11 @@ const CourseSidebar = ({ course, activeLesson, onLessonSelect, completedLessons 
     const iconClass = "h-3.5 w-3.5";
     switch (lesson.type) {
       case 'lesson':
-        return <div className="lesson-indicator border-2 border-muted-foreground/40"><BookOpen className={iconClass + " text-muted-foreground"} /></div>;
+        return <div className="lesson-indicator border-2 border-muted-foreground/30 bg-muted/50"><BookOpen className={iconClass + " text-muted-foreground"} /></div>;
       case 'example':
-        return <div className="lesson-indicator border-2 border-muted-foreground/40"><Lightbulb className={iconClass + " text-muted-foreground"} /></div>;
+        return <div className="lesson-indicator border-2 border-muted-foreground/30 bg-muted/50"><Lightbulb className={iconClass + " text-muted-foreground"} /></div>;
       case 'practice':
-        return <div className="lesson-indicator border-2 border-muted-foreground/40"><FileQuestion className={iconClass + " text-muted-foreground"} /></div>;
+        return <div className="lesson-indicator border-2 border-muted-foreground/30 bg-muted/50"><FileQuestion className={iconClass + " text-muted-foreground"} /></div>;
     }
   };
 
@@ -67,18 +68,43 @@ const CourseSidebar = ({ course, activeLesson, onLessonSelect, completedLessons 
     return `${completed}/${topic.lessons.length}`;
   };
 
+  const getChapterProgress = (chapter: Chapter) => {
+    let total = 0;
+    let completed = 0;
+    chapter.topics.forEach(topic => {
+      topic.lessons.forEach(lesson => {
+        total++;
+        if (completedLessons.has(lesson.id)) completed++;
+      });
+    });
+    return total > 0 ? (completed / total) * 100 : 0;
+  };
+
   return (
-    <div className="w-72 lg:w-80 bg-card border-r flex flex-col h-full">
+    <div className="w-full h-full bg-card border-r flex flex-col">
       {/* Header */}
       <div className="p-4 border-b">
-        <div className="text-sm font-medium text-muted-foreground">{course.code}</div>
-        <div className="font-semibold text-foreground mt-0.5">{course.title}</div>
+        <div className="text-sm font-medium text-primary">{course.code}</div>
+        <div className="font-semibold text-foreground mt-0.5 line-clamp-2">{course.title}</div>
+        
+        {/* Overall progress */}
+        <div className="mt-3">
+          <div className="flex items-center justify-between text-xs mb-1">
+            <span className="text-muted-foreground">Overall Progress</span>
+            <span className="font-medium">{completedLessons.size} completed</span>
+          </div>
+          <Progress 
+            value={(completedLessons.size / Math.max(1, course.chapters.reduce((acc, ch) => 
+              acc + ch.topics.reduce((a, t) => a + t.lessons.length, 0), 0))) * 100} 
+            className="h-1.5"
+          />
+        </div>
       </div>
 
       {/* Lessons List */}
       <div className="flex-1 overflow-y-auto scrollbar-thin p-2">
         <div className="text-xs font-semibold text-muted-foreground uppercase tracking-wide px-3 py-2">
-          Lessons & Practice
+          Chapters
         </div>
 
         {course.chapters.map((chapter) => (
@@ -88,19 +114,20 @@ const CourseSidebar = ({ course, activeLesson, onLessonSelect, completedLessons 
               className="chapter-header"
               onClick={() => toggleChapter(chapter.id)}
             >
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 flex-1 min-w-0">
                 {expandedChapters.has(chapter.id) ? (
-                  <ChevronDown className="h-4 w-4 text-muted-foreground" />
+                  <ChevronDown className="h-4 w-4 text-muted-foreground shrink-0" />
                 ) : (
-                  <ChevronRight className="h-4 w-4 text-muted-foreground" />
+                  <ChevronRight className="h-4 w-4 text-muted-foreground shrink-0" />
                 )}
-                <div>
-                  <div className="text-sm font-medium">
+                <div className="min-w-0 flex-1">
+                  <div className="text-sm font-medium truncate">
                     {chapter.number}. {chapter.title}
                   </div>
+                  <Progress value={getChapterProgress(chapter)} className="h-1 mt-1" />
                 </div>
               </div>
-              <span className="text-xs text-muted-foreground">{chapter.duration}</span>
+              <span className="text-xs text-muted-foreground shrink-0 ml-2">{chapter.duration}</span>
             </div>
 
             {/* Topics */}
@@ -113,16 +140,16 @@ const CourseSidebar = ({ course, activeLesson, onLessonSelect, completedLessons 
                       className="flex items-center justify-between px-3 py-2 cursor-pointer hover:bg-secondary/50 rounded-lg text-sm"
                       onClick={() => toggleTopic(topic.id)}
                     >
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-2 min-w-0">
                         {expandedTopics.has(topic.id) ? (
-                          <ChevronDown className="h-3.5 w-3.5 text-muted-foreground" />
+                          <ChevronDown className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
                         ) : (
-                          <ChevronRight className="h-3.5 w-3.5 text-muted-foreground" />
+                          <ChevronRight className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
                         )}
-                        <span className="text-muted-foreground font-medium">{topic.number}.</span>
-                        <span>{topic.title}</span>
+                        <span className="text-muted-foreground font-medium shrink-0">{topic.number}</span>
+                        <span className="truncate">{topic.title}</span>
                       </div>
-                      <span className="text-xs text-muted-foreground">{getTopicProgress(topic)}</span>
+                      <span className="text-xs text-muted-foreground shrink-0 ml-2">{getTopicProgress(topic)}</span>
                     </div>
 
                     {/* Lessons */}
@@ -143,10 +170,10 @@ const CourseSidebar = ({ course, activeLesson, onLessonSelect, completedLessons 
                             >
                               {getLessonIcon(lesson, isActive, isCompleted)}
                               <div className="flex-1 min-w-0">
-                                <div className="truncate">{lesson.title}</div>
+                                <div className="truncate text-sm">{lesson.title}</div>
                               </div>
                               <span className={cn(
-                                "text-xs shrink-0",
+                                "text-xs shrink-0 ml-2",
                                 isActive ? "text-primary-foreground/80" : "text-muted-foreground"
                               )}>
                                 {lesson.duration}
