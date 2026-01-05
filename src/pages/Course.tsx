@@ -2,16 +2,21 @@ import { useState, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { courses } from '@/data/courses';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, BookOpen } from 'lucide-react';
+import { ArrowLeft, BookOpen, Menu, X } from 'lucide-react';
 import CourseSidebar from '@/components/CourseSidebar';
 import LessonContent from '@/components/LessonContent';
+import TopicChecklist from '@/components/TopicChecklist';
+import { ThemeToggle } from '@/components/ThemeToggle';
 import { Lesson, Topic, Chapter } from '@/types/course';
+import { cn } from '@/lib/utils';
 
 const Course = () => {
   const { courseId } = useParams<{ courseId: string }>();
   const course = courses.find(c => c.id === courseId);
   
   const [completedLessons, setCompletedLessons] = useState<Set<string>>(new Set());
+  const [showSidebar, setShowSidebar] = useState(true);
+  const [showChecklist, setShowChecklist] = useState(false);
   
   // Flatten all lessons for navigation
   const allLessons = useMemo(() => {
@@ -25,6 +30,22 @@ const Course = () => {
       });
     });
     return lessons;
+  }, [course]);
+
+  // Get all topics for checklist
+  const allTopics = useMemo(() => {
+    if (!course) return [];
+    const topics: { id: string; title: string; number: string }[] = [];
+    course.chapters.forEach(chapter => {
+      chapter.topics.forEach(topic => {
+        topics.push({
+          id: topic.id,
+          title: topic.title,
+          number: topic.number
+        });
+      });
+    });
+    return topics;
   }, [course]);
 
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -73,8 +94,16 @@ const Course = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       {/* Top Header */}
-      <header className="h-14 border-b bg-card flex items-center justify-between px-4">
+      <header className="h-14 border-b bg-card/80 backdrop-blur-xl flex items-center justify-between px-4 sticky top-0 z-50">
         <div className="flex items-center gap-4">
+          <Button 
+            variant="ghost" 
+            size="icon"
+            className="lg:hidden"
+            onClick={() => setShowSidebar(!showSidebar)}
+          >
+            {showSidebar ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </Button>
           <Link to={`/subject/${course.subject}`}>
             <Button variant="ghost" size="sm" className="gap-2">
               <ArrowLeft className="h-4 w-4" />
@@ -87,45 +116,68 @@ const Course = () => {
           </div>
         </div>
         
-        <div className="text-sm text-muted-foreground">
-          ASU Engineering Notes
+        <div className="text-sm text-muted-foreground hidden md:block">
+          {course.title}
         </div>
 
         <div className="flex items-center gap-2">
-          <Button variant="outline" size="sm">
-            Course Overview
+          <Button 
+            variant="outline" 
+            size="sm"
+            onClick={() => setShowChecklist(!showChecklist)}
+            className="hidden lg:flex"
+          >
+            {showChecklist ? 'Hide Checklist' : 'Topic Checklist'}
           </Button>
+          <ThemeToggle />
         </div>
       </header>
 
       {/* Main Layout */}
-      <div className="flex-1 flex min-h-0">
+      <div className="flex-1 flex min-h-0 relative">
         {/* Sidebar */}
-        <CourseSidebar
-          course={course}
-          activeLesson={activeLesson}
-          onLessonSelect={handleLessonSelect}
-          completedLessons={completedLessons}
-        />
+        <div className={cn(
+          "transition-all duration-300",
+          showSidebar ? "w-72 lg:w-80" : "w-0",
+          "lg:relative absolute inset-y-0 left-0 z-40"
+        )}>
+          {showSidebar && (
+            <CourseSidebar
+              course={course}
+              activeLesson={activeLesson}
+              onLessonSelect={handleLessonSelect}
+              completedLessons={completedLessons}
+            />
+          )}
+        </div>
 
         {/* Content */}
-        {activeLesson && activeTopic && activeChapter ? (
-          <LessonContent
-            lesson={activeLesson}
-            topic={activeTopic}
-            chapter={activeChapter}
-            courseTitle={course.title}
-            onPrevious={handlePrevious}
-            onNext={handleNext}
-            hasPrevious={currentIndex > 0}
-            hasNext={currentIndex < allLessons.length - 1}
-          />
-        ) : (
-          <div className="flex-1 flex items-center justify-center">
-            <div className="text-center">
-              <h2 className="text-xl font-semibold mb-2">Select a lesson to begin</h2>
-              <p className="text-muted-foreground">Choose a lesson from the sidebar to start learning</p>
+        <div className="flex-1 flex min-h-0">
+          {activeLesson && activeTopic && activeChapter ? (
+            <LessonContent
+              lesson={activeLesson}
+              topic={activeTopic}
+              chapter={activeChapter}
+              courseTitle={course.title}
+              onPrevious={handlePrevious}
+              onNext={handleNext}
+              hasPrevious={currentIndex > 0}
+              hasNext={currentIndex < allLessons.length - 1}
+            />
+          ) : (
+            <div className="flex-1 flex items-center justify-center">
+              <div className="text-center">
+                <h2 className="text-xl font-semibold mb-2">Select a lesson to begin</h2>
+                <p className="text-muted-foreground">Choose a lesson from the sidebar to start learning</p>
+              </div>
             </div>
+          )}
+        </div>
+
+        {/* Topic Checklist Panel */}
+        {showChecklist && (
+          <div className="w-72 border-l p-4 hidden lg:block bg-card">
+            <TopicChecklist topics={allTopics} courseId={course.id} />
           </div>
         )}
       </div>

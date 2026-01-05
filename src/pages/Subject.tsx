@@ -1,6 +1,6 @@
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import { courses, subjects } from '@/data/courses';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { 
   BookOpen, 
@@ -12,8 +12,10 @@ import {
   FileText, 
   Headphones,
   Download,
-  ExternalLink
+  ExternalLink,
+  GraduationCap
 } from 'lucide-react';
+import { ThemeToggle } from '@/components/ThemeToggle';
 
 // Import subject-specific hero images
 import heroMath from '@/assets/hero-math.jpg';
@@ -31,7 +33,7 @@ const subjectImages: Record<string, string> = {
   cse: heroCse
 };
 
-// Study modes inspired by Note Ninja
+// Study modes
 const studyModes = [
   {
     id: 'cram',
@@ -78,6 +80,7 @@ const syllabusLinks: Record<string, string> = {
 
 const Subject = () => {
   const { subjectId } = useParams<{ subjectId: string }>();
+  const navigate = useNavigate();
   const subject = subjects.find(s => s.id === subjectId);
   const subjectCourses = courses.filter(c => c.subject === subjectId);
 
@@ -121,16 +124,19 @@ const Subject = () => {
     return count;
   };
 
-  // Get subject-specific image
   const getSubjectImage = () => {
     return subjectImages[subjectId || 'math'] || heroMath;
   };
 
+  const handleStudyModeClick = (modeId: string) => {
+    navigate(`/study/${subjectId}/${modeId}`);
+  };
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary/5 via-background to-accent/5">
+    <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className="bg-card/80 backdrop-blur-sm border-b sticky top-0 z-50">
-        <div className="container mx-auto px-4 py-4">
+      <header className="bg-card/80 backdrop-blur-xl border-b sticky top-0 z-50">
+        <div className="container mx-auto px-4 py-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
               <Link to="/">
@@ -149,7 +155,8 @@ const Subject = () => {
               </div>
             </div>
             
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-3">
+              <ThemeToggle />
               <a 
                 href={syllabusLinks[subjectId || ''] || '#'} 
                 target="_blank" 
@@ -172,48 +179,6 @@ const Subject = () => {
           <p className="text-muted-foreground text-lg">Today's top study guides...</p>
         </div>
 
-        {/* Course Cards - Note Ninja Style */}
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 mb-12">
-          {subjectCourses.map((course, index) => (
-            <Link key={course.id} to={`/course/${course.id}`}>
-              <Card className="group h-full overflow-hidden hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 cursor-pointer border-2 border-transparent hover:border-primary/30 bg-card">
-                {/* Course Image */}
-                <div className="aspect-[4/3] relative overflow-hidden">
-                  <img 
-                    src={getSubjectImage()} 
-                    alt={course.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                  <div className="absolute bottom-3 left-3 right-3">
-                    <span className="text-xs font-medium px-2 py-1 rounded-full bg-primary/90 text-primary-foreground">
-                      {getTotalLessons(course)} lessons
-                    </span>
-                  </div>
-                </div>
-                
-                {/* Course Info */}
-                <CardContent className="p-4 bg-gradient-to-b from-card to-muted/30">
-                  <div className="font-mono text-sm text-primary font-semibold mb-1">{course.code}</div>
-                  <h3 className="font-bold text-lg leading-tight group-hover:text-primary transition-colors line-clamp-2">
-                    {course.title}
-                  </h3>
-                  <div className="flex items-center gap-3 mt-3 text-sm text-muted-foreground">
-                    <div className="flex items-center gap-1">
-                      <BookOpen className="h-3.5 w-3.5" />
-                      <span>{course.chapters.length} ch</span>
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <Clock className="h-3.5 w-3.5" />
-                      <span>{getTotalDuration(course)}</span>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </Link>
-          ))}
-        </div>
-
         {/* Study Modes Section */}
         <div className="mb-12">
           <h3 className="text-xl font-semibold mb-6 text-center">Choose Your Study Mode</h3>
@@ -221,7 +186,8 @@ const Subject = () => {
             {studyModes.map((mode) => (
               <Card 
                 key={mode.id}
-                className="group cursor-pointer hover:shadow-xl transition-all duration-300 hover:-translate-y-1 overflow-hidden"
+                onClick={() => handleStudyModeClick(mode.id)}
+                className="group cursor-pointer hover-card-lift overflow-hidden"
               >
                 <CardContent className="p-5">
                   <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${mode.color} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300`}>
@@ -235,22 +201,78 @@ const Subject = () => {
           </div>
         </div>
 
+        {/* Course Cards */}
+        <div className="mb-12">
+          <h3 className="text-xl font-semibold mb-6 text-center">Available Courses</h3>
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {subjectCourses.map((course) => (
+              <Link key={course.id} to={`/course/${course.id}`}>
+                <Card className="group h-full overflow-hidden hover-card-lift cursor-pointer border-2 border-transparent hover:border-primary/30 bg-card">
+                  {/* Course Image */}
+                  <div className="aspect-[16/10] relative overflow-hidden">
+                    <img 
+                      src={getSubjectImage()} 
+                      alt={course.title}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                    <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
+                      <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-primary/90 text-white">
+                        {getTotalLessons(course)} lessons
+                      </span>
+                      <span className="text-xs text-white/80 flex items-center gap-1">
+                        <Clock className="h-3 w-3" />
+                        {getTotalDuration(course)}
+                      </span>
+                    </div>
+                  </div>
+                  
+                  {/* Course Info */}
+                  <CardContent className="p-4">
+                    <div className="font-mono text-sm text-primary font-semibold mb-1">{course.code}</div>
+                    <h3 className="font-bold text-lg leading-tight group-hover:text-primary transition-colors line-clamp-2">
+                      {course.title}
+                    </h3>
+                    <div className="flex items-center gap-3 mt-3 text-sm text-muted-foreground">
+                      <div className="flex items-center gap-1">
+                        <BookOpen className="h-3.5 w-3.5" />
+                        <span>{course.chapters.length} chapters</span>
+                      </div>
+                    </div>
+                    <Button className="w-full mt-4 group-hover:bg-primary group-hover:text-primary-foreground" variant="outline">
+                      Start Learning
+                      <ChevronRight className="h-4 w-4 ml-1" />
+                    </Button>
+                  </CardContent>
+                </Card>
+              </Link>
+            ))}
+          </div>
+        </div>
+
         {/* Quick Access Section */}
         <Card className="p-6 bg-gradient-to-r from-primary/10 via-card to-accent/10">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <div>
-              <h3 className="text-xl font-bold mb-1">Download Course Materials</h3>
-              <p className="text-muted-foreground">Access syllabus, notes, and practice problems offline</p>
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 rounded-xl gradient-bg flex items-center justify-center">
+                <GraduationCap className="h-6 w-6 text-white" />
+              </div>
+              <div>
+                <h3 className="text-xl font-bold">Download Course Materials</h3>
+                <p className="text-muted-foreground">Access syllabus, notes, and practice problems offline</p>
+              </div>
             </div>
             <div className="flex gap-3">
-              <Button variant="outline" className="gap-2">
-                <Download className="h-4 w-4" />
-                Download Syllabus
-              </Button>
-              <Button className="gap-2">
-                <Download className="h-4 w-4" />
-                Download All Notes
-              </Button>
+              <a 
+                href={syllabusLinks[subjectId || ''] || '#'} 
+                target="_blank" 
+                rel="noopener noreferrer"
+              >
+                <Button variant="outline" className="gap-2">
+                  <Download className="h-4 w-4" />
+                  Download Syllabus
+                </Button>
+              </a>
             </div>
           </div>
         </Card>
