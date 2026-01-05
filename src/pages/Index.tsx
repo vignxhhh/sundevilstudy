@@ -4,15 +4,12 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { GraduationCap, BookOpen, Lightbulb, Volume2, ChevronRight, PlayCircle, Users, Award, Zap, Sparkles } from 'lucide-react';
 import { ThemeToggle } from '@/components/ThemeToggle';
-
 const Index = () => {
   const navigate = useNavigate();
-
   const handleGetStarted = () => {
     // Navigate to first subject
     navigate(`/subject/${subjects[0]?.id || 'math'}`);
   };
-
   const handleStartLearning = () => {
     // Navigate to first available course
     const firstCourse = courses[0];
@@ -20,13 +17,12 @@ const Index = () => {
       navigate(`/course/${firstCourse.id}`);
     }
   };
-
   const scrollToSubjects = () => {
-    document.getElementById('subjects-section')?.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('subjects-section')?.scrollIntoView({
+      behavior: 'smooth'
+    });
   };
-
-  return (
-    <div className="min-h-screen bg-background transition-theme">
+  return <div className="min-h-screen bg-background transition-theme">
       {/* Navigation */}
       <nav className="bg-card/80 backdrop-blur-xl border-b sticky top-0 z-50">
         <div className="container mx-auto px-4">
@@ -39,15 +35,9 @@ const Index = () => {
             </div>
             
             <div className="hidden md:flex items-center gap-6">
-              {subjects.map(subject => (
-                <Link 
-                  key={subject.id}
-                  to={`/subject/${subject.id}`}
-                  className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
-                >
+              {subjects.map(subject => <Link key={subject.id} to={`/subject/${subject.id}`} className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
                   {subject.name}
-                </Link>
-              ))}
+                </Link>)}
             </div>
 
             <div className="flex items-center gap-3">
@@ -86,20 +76,11 @@ const Index = () => {
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button 
-                size="lg" 
-                onClick={handleStartLearning}
-                className="rounded-full gradient-bg hover:opacity-90 transition-opacity text-lg px-8 py-6 gap-2"
-              >
+              <Button size="lg" onClick={handleStartLearning} className="rounded-full gradient-bg hover:opacity-90 transition-opacity text-lg px-8 py-6 gap-2">
                 <PlayCircle className="h-5 w-5" />
                 Start Learning
               </Button>
-              <Button 
-                size="lg" 
-                variant="outline" 
-                onClick={scrollToSubjects}
-                className="rounded-full text-lg px-8 py-6"
-              >
+              <Button size="lg" variant="outline" onClick={scrollToSubjects} className="rounded-full text-lg px-8 py-6">
                 View All Courses
               </Button>
             </div>
@@ -134,10 +115,9 @@ const Index = () => {
           </div>
 
           <div className="grid gap-6 md:grid-cols-3 lg:grid-cols-5 max-w-6xl mx-auto">
-            {subjects.map((subject) => {
-              const subjectCourses = courses.filter(c => c.subject === subject.id);
-              return (
-                <Link key={subject.id} to={`/subject/${subject.id}`}>
+            {subjects.map(subject => {
+            const subjectCourses = courses.filter(c => c.subject === subject.id);
+            return <Link key={subject.id} to={`/subject/${subject.id}`}>
                   <Card className="h-full hover-card-lift cursor-pointer group border-2 border-transparent hover:border-primary/30 bg-card">
                     <CardHeader className="text-center pb-2">
                       <div className="text-5xl mb-3 group-hover:scale-110 transition-transform">{subject.icon}</div>
@@ -151,9 +131,8 @@ const Index = () => {
                       </div>
                     </CardContent>
                   </Card>
-                </Link>
-              );
-            })}
+                </Link>;
+          })}
           </div>
         </div>
       </section>
@@ -184,9 +163,7 @@ const Index = () => {
                 <Lightbulb className="h-7 w-7 text-accent" />
               </div>
               <h3 className="text-xl font-semibold mb-2">Interactive Flashcards</h3>
-              <p className="text-muted-foreground text-sm">
-                Note Ninja-style flashcards with mastery tracking
-              </p>
+              <p className="text-muted-foreground text-sm">Summary Flashcards    with mastery tracking</p>
             </Card>
             
             <Card className="text-center p-6 border-0 shadow-lg hover-card-lift bg-card">
@@ -222,11 +199,7 @@ const Index = () => {
               <p className="text-white/90 text-lg mb-8 max-w-xl mx-auto">
                 Join thousands of ASU students using StudyHub to improve their grades
               </p>
-              <Button 
-                size="lg" 
-                onClick={handleStartLearning}
-                className="rounded-full bg-white text-primary hover:bg-white/90 text-lg px-8"
-              >
+              <Button size="lg" onClick={handleStartLearning} className="rounded-full bg-white text-primary hover:bg-white/90 text-lg px-8">
                 Start Learning Free
                 <ChevronRight className="h-5 w-5 ml-1" />
               </Button>
@@ -245,8 +218,6 @@ const Index = () => {
           <p className="text-sm">© 2024 ASU Study Hub. Made for ASU Engineering Students.</p>
         </div>
       </footer>
-    </div>
-  );
+    </div>;
 };
-
 export default Index;
