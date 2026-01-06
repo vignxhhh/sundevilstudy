@@ -504,16 +504,21 @@ ${lesson.visualExamples?.map(v => `- ${v.title}: ${v.mainFormula || 'N/A'}`).joi
                   <div className="flex items-center gap-2">
                     <Volume2 className="h-5 w-5 text-accent" />
                     <h3 className="text-lg font-semibold">Audio Revision Lecture</h3>
-                    <span className="text-xs bg-accent/20 text-accent-foreground px-2 py-0.5 rounded-full">AI Generated</span>
+                    <span className="text-xs bg-accent/20 text-accent-foreground px-2 py-0.5 rounded-full">AI Tutor</span>
                   </div>
                   <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 rounded-xl p-6">
-                    <div className="flex items-center gap-4 mb-4">
-                      <div className={cn(
-                        "h-3 w-3 rounded-full",
-                        isSpeaking && !isPaused ? "bg-red-500 animate-pulse" : "bg-white/30"
-                      )} />
-                      <span className="text-white/80 text-sm font-medium">
-                        {isSpeaking ? (isPaused ? "Paused" : "Now Playing") : "Ready to Play"}
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="flex items-center gap-4">
+                        <div className={cn(
+                          "h-3 w-3 rounded-full",
+                          isSpeaking && !isPaused ? "bg-red-500 animate-pulse" : "bg-white/30"
+                        )} />
+                        <span className="text-white/80 text-sm font-medium">
+                          {isSpeaking ? (isPaused ? "Paused" : "Now Playing") : "Ready to Play"}
+                        </span>
+                      </div>
+                      <span className="text-white/50 text-xs">
+                        {Math.round(progress)}% complete
                       </span>
                     </div>
                     <h4 className="text-white text-lg font-semibold mb-4">{lesson.title} - Revision Summary</h4>
@@ -535,26 +540,30 @@ ${lesson.visualExamples?.map(v => `- ${v.title}: ${v.mainFormula || 'N/A'}`).joi
                     </div>
 
                     {/* Progress Bar */}
-                    <div className="w-full bg-white/20 rounded-full h-1.5 mb-4">
+                    <div className="w-full bg-white/20 rounded-full h-2 mb-4 cursor-not-allowed" title="Seeking not available for text-to-speech">
                       <div 
-                        className="bg-primary h-1.5 rounded-full transition-all duration-300"
+                        className="bg-gradient-to-r from-primary to-accent h-2 rounded-full transition-all duration-300"
                         style={{ width: `${progress}%` }}
                       />
                     </div>
 
                     {/* Controls */}
-                    <div className="flex items-center justify-center gap-4">
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        className="text-white hover:bg-white/20"
-                        onClick={stopSpeaking}
-                      >
-                        <Square className="h-5 w-5" />
-                      </Button>
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="text-white hover:bg-white/20"
+                          onClick={stopSpeaking}
+                          title="Stop"
+                        >
+                          <Square className="h-5 w-5" />
+                        </Button>
+                      </div>
+                      
                       <Button
                         size="lg"
-                        className="rounded-full h-14 w-14"
+                        className="rounded-full h-14 w-14 gradient-bg hover:opacity-90"
                         onClick={speakText}
                       >
                         {isSpeaking && !isPaused ? (
@@ -563,21 +572,63 @@ ${lesson.visualExamples?.map(v => `- ${v.title}: ${v.mainFormula || 'N/A'}`).joi
                           <Play className="h-6 w-6 ml-1" />
                         )}
                       </Button>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        className="text-white hover:bg-white/20"
-                        onClick={() => {
-                          const newVol = volume[0] === 0 ? [0.8] : [0];
-                          setVolume(newVol);
-                        }}
-                      >
-                        {volume[0] === 0 ? (
-                          <VolumeX className="h-5 w-5" />
-                        ) : (
-                          <Volume2 className="h-5 w-5" />
-                        )}
-                      </Button>
+                      
+                      {/* Volume Control */}
+                      <div className="flex items-center gap-2">
+                        <button 
+                          className="p-2 hover:bg-white/10 rounded-lg transition-colors"
+                          onClick={() => {
+                            const newVol = volume[0] === 0 ? [0.8] : [0];
+                            setVolume(newVol);
+                            if (currentUtterance) {
+                              currentUtterance.volume = newVol[0];
+                            }
+                          }}
+                        >
+                          {volume[0] === 0 ? (
+                            <VolumeX className="h-5 w-5 text-white" />
+                          ) : (
+                            <Volume2 className="h-5 w-5 text-white" />
+                          )}
+                        </button>
+                        <input 
+                          type="range"
+                          min="0"
+                          max="1"
+                          step="0.05"
+                          value={volume[0]}
+                          onChange={(e) => {
+                            const newVol = [parseFloat(e.target.value)];
+                            setVolume(newVol);
+                          }}
+                          className="w-20 h-1 bg-white/20 rounded-lg appearance-none cursor-pointer accent-primary"
+                          style={{
+                            background: `linear-gradient(to right, hsl(var(--primary)) 0%, hsl(var(--primary)) ${volume[0] * 100}%, rgba(255,255,255,0.2) ${volume[0] * 100}%, rgba(255,255,255,0.2) 100%)`
+                          }}
+                        />
+                        <span className="text-white/60 text-xs w-8">{Math.round(volume[0] * 100)}%</span>
+                      </div>
+                    </div>
+                    
+                    {/* Rate Control */}
+                    <div className="mt-4 flex items-center justify-center gap-4">
+                      <span className="text-white/50 text-xs">Speed:</span>
+                      {[0.75, 1, 1.25, 1.5].map((rate) => (
+                        <button
+                          key={rate}
+                          className={cn(
+                            "px-3 py-1 rounded-full text-xs font-medium transition-all",
+                            rate === 1 ? "bg-primary text-white" : "bg-white/10 text-white/70 hover:bg-white/20"
+                          )}
+                          onClick={() => {
+                            if (currentUtterance) {
+                              // Note: Rate can only be set before speaking starts
+                            }
+                          }}
+                        >
+                          {rate}x
+                        </button>
+                      ))}
                     </div>
                   </div>
                 </div>

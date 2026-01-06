@@ -4,36 +4,36 @@ export const subjects: Subject[] = [
   {
     id: 'math',
     name: 'Mathematics',
-    color: 'from-blue-500 to-blue-600',
-    icon: '📐',
+    color: 'from-blue-500 to-indigo-600',
+    icon: '∑',
     description: 'Core mathematics courses for engineering'
   },
   {
     id: 'physics',
     name: 'Physics',
-    color: 'from-purple-500 to-purple-600',
-    icon: '⚡',
+    color: 'from-violet-500 to-purple-600',
+    icon: '⚛',
     description: 'Fundamental physics principles and applications'
   },
   {
     id: 'chemistry',
     name: 'Chemistry',
-    color: 'from-pink-500 to-pink-600',
-    icon: '🧪',
+    color: 'from-rose-500 to-pink-600',
+    icon: '⚗',
     description: 'Chemical principles for engineering students'
   },
   {
     id: 'biology',
     name: 'Biology',
-    color: 'from-green-500 to-green-600',
+    color: 'from-emerald-500 to-green-600',
     icon: '🧬',
     description: 'Life sciences and biological systems'
   },
   {
     id: 'cse',
     name: 'Computer Science',
-    color: 'from-orange-500 to-orange-600',
-    icon: '💻',
+    color: 'from-amber-500 to-orange-600',
+    icon: '{ }',
     description: 'Programming and computer science fundamentals'
   }
 ];

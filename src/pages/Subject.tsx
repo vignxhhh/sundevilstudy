@@ -13,7 +13,7 @@ import {
   Headphones,
   Download,
   ExternalLink,
-  GraduationCap
+  Sparkles
 } from 'lucide-react';
 import { ThemeToggle } from '@/components/ThemeToggle';
 
@@ -255,7 +255,7 @@ const Subject = () => {
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 rounded-xl gradient-bg flex items-center justify-center">
-                <GraduationCap className="h-6 w-6 text-white" />
+                <Sparkles className="h-6 w-6 text-white" />
               </div>
               <div>
                 <h3 className="text-xl font-bold">Download Course Materials</h3>
