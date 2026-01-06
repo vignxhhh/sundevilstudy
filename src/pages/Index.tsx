@@ -28,10 +28,10 @@ const Index = () => {
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl gradient-bg flex items-center justify-center">
-                <GraduationCap className="h-6 w-6 text-white" />
+              <div className="w-10 h-10 rounded-xl gradient-bg flex items-center justify-center shadow-lg">
+                <Sparkles className="h-6 w-6 text-white" />
               </div>
-              <span className="font-bold text-xl tracking-tight">StudyHub</span>
+              <span className="font-bold text-xl tracking-tight">StudyNinja</span>
             </div>
             
             <div className="hidden md:flex items-center gap-6">
@@ -197,9 +197,9 @@ const Index = () => {
             <div className="relative">
               <h2 className="text-3xl md:text-4xl font-bold mb-4">Ready to Ace Your Exams?</h2>
               <p className="text-white/90 text-lg mb-8 max-w-xl mx-auto">
-                Join thousands of ASU students using StudyHub to improve their grades
+                Join thousands of ASU students using StudyNinja to boost their grades
               </p>
-              <Button size="lg" onClick={handleStartLearning} className="rounded-full bg-white text-primary hover:bg-white/90 text-lg px-8">
+              <Button size="lg" onClick={handleStartLearning} className="rounded-full bg-white text-primary hover:bg-white/90 text-lg px-8 shadow-lg">
                 Start Learning Free
                 <ChevronRight className="h-5 w-5 ml-1" />
               </Button>
@@ -212,10 +212,10 @@ const Index = () => {
       <footer className="py-8 border-t">
         <div className="container mx-auto px-4 text-center text-muted-foreground">
           <div className="flex items-center justify-center gap-2 mb-2">
-            <GraduationCap className="h-5 w-5 text-primary" />
-            <span className="font-semibold">StudyHub</span>
+            <Sparkles className="h-5 w-5 text-primary" />
+            <span className="font-semibold">StudyNinja</span>
           </div>
-          <p className="text-sm">© 2024 ASU Study Hub. Made for ASU Engineering Students.</p>
+          <p className="text-sm">© 2025 StudyNinja. Made for ASU Engineering Students.</p>
         </div>
       </footer>
     </div>;
