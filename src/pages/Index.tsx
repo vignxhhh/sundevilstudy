@@ -2,8 +2,9 @@ import { Link, useNavigate } from 'react-router-dom';
 import { subjects, courses } from '@/data/courses';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { GraduationCap, BookOpen, Lightbulb, Volume2, ChevronRight, PlayCircle, Users, Award, Zap, Sparkles } from 'lucide-react';
+import { BookOpen, Lightbulb, Volume2, ChevronRight, PlayCircle, Users, Award, Zap, Sparkles } from 'lucide-react';
 import { ThemeToggle } from '@/components/ThemeToggle';
+import CourseSearch from '@/components/CourseSearch';
 const Index = () => {
   const navigate = useNavigate();
   const handleGetStarted = () => {
@@ -74,6 +75,11 @@ const Index = () => {
             <p className="text-xl md:text-2xl text-muted-foreground mb-10 max-w-2xl mx-auto">
               Comprehensive notes, interactive flashcards, and AI-powered voice lectures for ASU engineering courses
             </p>
+            
+            {/* Search Bar */}
+            <div className="mb-8">
+              <CourseSearch className="mx-auto" />
+            </div>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button size="lg" onClick={handleStartLearning} className="rounded-full gradient-bg hover:opacity-90 transition-opacity text-lg px-8 py-6 gap-2">

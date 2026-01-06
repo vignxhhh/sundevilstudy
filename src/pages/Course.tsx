@@ -9,6 +9,7 @@ import TopicChecklist from '@/components/TopicChecklist';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { Lesson, Topic, Chapter } from '@/types/course';
 import { cn } from '@/lib/utils';
+import { celebrateLessonComplete } from '@/lib/celebrations';
 
 const Course = () => {
   const { courseId } = useParams<{ courseId: string }>();
@@ -85,7 +86,13 @@ const Course = () => {
     if (currentIndex < allLessons.length - 1) {
       // Mark current as completed when moving to next
       if (activeLesson) {
+        const wasAlreadyCompleted = completedLessons.has(activeLesson.id);
         setCompletedLessons(prev => new Set([...prev, activeLesson.id]));
+        
+        // Celebrate first-time completion
+        if (!wasAlreadyCompleted) {
+          celebrateLessonComplete();
+        }
       }
       setCurrentIndex(currentIndex + 1);
     }
