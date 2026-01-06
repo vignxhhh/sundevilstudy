@@ -17,7 +17,6 @@ import {
   FileQuestion,
   CheckCircle,
   XCircle,
-  HelpCircle,
   Layers,
   Video,
   FileText
@@ -28,6 +27,10 @@ import VideoPlayer from './VideoPlayer';
 import FlashcardViewer from './FlashcardViewer';
 import StudyTimer from './StudyTimer';
 import BookmarkButton from './BookmarkButton';
+import { KeyboardShortcutsHelp } from './KeyboardShortcutsHelp';
+import { useKeyboardShortcuts } from '@/hooks/useKeyboardShortcuts';
+import MobileBottomNav from './MobileBottomNav';
+import { celebratePracticeComplete } from '@/lib/celebrations';
 
 interface LessonContentProps {
   lesson: Lesson;
@@ -332,6 +335,15 @@ const LessonContent = ({
     }
   };
 
+  // Keyboard shortcuts
+  useKeyboardShortcuts({
+    onNext: hasNext ? onNext : undefined,
+    onPrevious: hasPrevious ? onPrevious : undefined,
+    onPlayPause: speakText,
+    onModeChange: setMode,
+    enabled: true
+  });
+
   const handleAnswerSelect = (answerIndex: number) => {
     if (showResult) return;
     setSelectedAnswer(answerIndex);
@@ -341,8 +353,18 @@ const LessonContent = ({
     if (selectedAnswer === null) return;
     setShowResult(true);
     setQuestionsAnswered(prev => prev + 1);
-    if (selectedAnswer === practiceQuestions[currentQuestionIndex].correctAnswer) {
+    
+    const isCorrect = selectedAnswer === practiceQuestions[currentQuestionIndex].correctAnswer;
+    if (isCorrect) {
       setScore(prev => prev + 1);
+    }
+    
+    // If this is the last question, celebrate!
+    if (currentQuestionIndex === practiceQuestions.length - 1) {
+      const finalScore = isCorrect ? score + 1 : score;
+      setTimeout(() => {
+        celebratePracticeComplete(finalScore, practiceQuestions.length);
+      }, 500);
     }
   };
 
@@ -401,9 +423,9 @@ ${lesson.visualExamples?.map(v => `- ${v.title}: ${v.mainFormula || 'N/A'}`).joi
   const currentQuestion = practiceQuestions[currentQuestionIndex];
 
   return (
-    <div className="flex-1 flex flex-col min-h-0">
-      {/* Top Navigation Bar */}
-      <div className="flex items-center justify-between px-6 py-3 border-b bg-card">
+    <div className="flex-1 flex flex-col min-h-0 pb-16 lg:pb-0">
+      {/* Top Navigation Bar - Hidden on mobile since we use bottom nav */}
+      <div className="flex items-center justify-between px-4 lg:px-6 py-3 border-b bg-card">
         <div className="flex items-center gap-4">
           {/* Mode Tabs */}
           <Tabs value={mode} onValueChange={(v) => setMode(v as typeof mode)}>
@@ -434,6 +456,7 @@ ${lesson.visualExamples?.map(v => `- ${v.title}: ${v.mainFormula || 'N/A'}`).joi
         </div>
 
         <div className="flex items-center gap-2">
+          <KeyboardShortcutsHelp />
           <Button
             variant="outline"
             size="sm"
@@ -837,6 +860,16 @@ ${lesson.visualExamples?.map(v => `- ${v.title}: ${v.mainFormula || 'N/A'}`).joi
           </div>
         </div>
       </div>
+      
+      {/* Mobile Bottom Navigation */}
+      <MobileBottomNav
+        currentMode={mode}
+        onModeChange={setMode}
+        onPrevious={onPrevious}
+        onNext={onNext}
+        hasPrevious={hasPrevious}
+        hasNext={hasNext}
+      />
     </div>
   );
 };
