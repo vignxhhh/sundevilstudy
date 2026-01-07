@@ -6,123 +6,123 @@
 
 @layer base {
   :root {
-    /* Modern Purple-based theme inspired by SkillStream */
-    --background: 250 20% 98%;
-    --foreground: 240 20% 10%;
+    /* ASU Maroon & Gold Theme */
+    --background: 30 15% 97%;
+    --foreground: 0 0% 10%;
 
     --card: 0 0% 100%;
-    --card-foreground: 240 20% 10%;
+    --card-foreground: 0 0% 10%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 240 20% 10%;
+    --popover-foreground: 0 0% 10%;
 
-    /* Vibrant Purple Primary */
-    --primary: 262 83% 58%;
+    /* ASU Maroon Primary */
+    --primary: 340 77% 33%;
     --primary-foreground: 0 0% 100%;
-    --primary-hover: 262 83% 50%;
+    --primary-hover: 340 77% 28%;
 
-    --secondary: 250 30% 96%;
-    --secondary-foreground: 262 60% 35%;
+    --secondary: 30 20% 95%;
+    --secondary-foreground: 340 60% 25%;
 
-    --muted: 250 20% 94%;
-    --muted-foreground: 240 10% 45%;
+    --muted: 30 15% 92%;
+    --muted-foreground: 0 0% 40%;
 
-    /* Lime Green Accent */
-    --accent: 82 85% 55%;
-    --accent-foreground: 240 20% 10%;
+    /* ASU Gold Accent */
+    --accent: 42 100% 58%;
+    --accent-foreground: 0 0% 10%;
 
     --success: 160 60% 45%;
     --success-foreground: 0 0% 100%;
 
-    --warning: 45 100% 50%;
-    --warning-foreground: 240 20% 10%;
+    --warning: 42 100% 50%;
+    --warning-foreground: 0 0% 10%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 250 20% 90%;
-    --input: 250 20% 90%;
-    --ring: 262 83% 58%;
+    --border: 30 15% 88%;
+    --input: 30 15% 88%;
+    --ring: 340 77% 33%;
 
     --radius: 0.75rem;
 
     --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: 240 20% 10%;
-    --sidebar-primary: 262 83% 58%;
+    --sidebar-foreground: 0 0% 10%;
+    --sidebar-primary: 340 77% 33%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 250 30% 96%;
-    --sidebar-accent-foreground: 262 60% 35%;
-    --sidebar-border: 250 20% 90%;
-    --sidebar-ring: 262 83% 58%;
+    --sidebar-accent: 30 20% 95%;
+    --sidebar-accent-foreground: 340 60% 25%;
+    --sidebar-border: 30 15% 88%;
+    --sidebar-ring: 340 77% 33%;
 
-    --tip-bg: 262 50% 97%;
-    --tip-border: 262 60% 60%;
-    --tip-text: 262 70% 35%;
+    --tip-bg: 340 40% 97%;
+    --tip-border: 340 60% 50%;
+    --tip-text: 340 70% 30%;
 
     --lesson-completed: 160 60% 45%;
-    --lesson-active: 262 83% 58%;
+    --lesson-active: 340 77% 33%;
 
-    /* Gradient colors */
-    --gradient-start: 262 83% 58%;
-    --gradient-end: 82 85% 55%;
+    /* Gradient colors - ASU Maroon to Gold */
+    --gradient-start: 340 77% 33%;
+    --gradient-end: 42 100% 58%;
   }
 
   .dark {
-    --background: 240 20% 6%;
-    --foreground: 250 20% 95%;
+    --background: 20 15% 6%;
+    --foreground: 30 15% 95%;
 
-    --card: 240 15% 10%;
-    --card-foreground: 250 20% 95%;
+    --card: 20 12% 10%;
+    --card-foreground: 30 15% 95%;
 
-    --popover: 240 15% 10%;
-    --popover-foreground: 250 20% 95%;
+    --popover: 20 12% 10%;
+    --popover-foreground: 30 15% 95%;
 
-    /* Vibrant Purple Primary - Dark Mode */
-    --primary: 262 80% 65%;
+    /* ASU Maroon Primary - Dark Mode */
+    --primary: 340 72% 45%;
     --primary-foreground: 0 0% 100%;
-    --primary-hover: 262 80% 58%;
+    --primary-hover: 340 72% 38%;
 
-    --secondary: 240 15% 14%;
-    --secondary-foreground: 250 20% 90%;
+    --secondary: 20 12% 14%;
+    --secondary-foreground: 30 20% 90%;
 
-    --muted: 240 15% 16%;
-    --muted-foreground: 250 15% 60%;
+    --muted: 20 12% 16%;
+    --muted-foreground: 30 10% 60%;
 
-    /* Lime Green Accent - Dark Mode */
-    --accent: 82 80% 60%;
-    --accent-foreground: 240 20% 10%;
+    /* ASU Gold Accent - Dark Mode */
+    --accent: 42 95% 60%;
+    --accent-foreground: 0 0% 10%;
 
     --success: 160 60% 50%;
     --success-foreground: 0 0% 100%;
 
-    --warning: 45 100% 55%;
-    --warning-foreground: 240 20% 10%;
+    --warning: 42 100% 55%;
+    --warning-foreground: 0 0% 10%;
 
     --destructive: 0 62% 55%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 240 15% 18%;
-    --input: 240 15% 18%;
-    --ring: 262 80% 65%;
+    --border: 20 12% 18%;
+    --input: 20 12% 18%;
+    --ring: 340 72% 45%;
 
-    --sidebar-background: 240 15% 8%;
-    --sidebar-foreground: 250 20% 95%;
-    --sidebar-primary: 262 80% 65%;
+    --sidebar-background: 20 12% 8%;
+    --sidebar-foreground: 30 15% 95%;
+    --sidebar-primary: 340 72% 45%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 15% 14%;
-    --sidebar-accent-foreground: 250 20% 90%;
-    --sidebar-border: 240 15% 18%;
-    --sidebar-ring: 262 80% 65%;
+    --sidebar-accent: 20 12% 14%;
+    --sidebar-accent-foreground: 30 20% 90%;
+    --sidebar-border: 20 12% 18%;
+    --sidebar-ring: 340 72% 45%;
 
-    --tip-bg: 262 30% 15%;
-    --tip-border: 262 50% 50%;
-    --tip-text: 262 60% 75%;
+    --tip-bg: 340 25% 15%;
+    --tip-border: 340 50% 45%;
+    --tip-text: 340 55% 70%;
 
     --lesson-completed: 160 60% 50%;
-    --lesson-active: 262 80% 65%;
+    --lesson-active: 340 72% 45%;
 
-    --gradient-start: 262 80% 65%;
-    --gradient-end: 82 80% 60%;
+    --gradient-start: 340 72% 45%;
+    --gradient-end: 42 95% 60%;
   }
 }
 
@@ -224,7 +224,7 @@
     @apply bg-white/80 dark:bg-black/40 backdrop-blur-xl;
   }
 
-  /* Gradient text */
+  /* Gradient text - ASU Maroon to Gold */
   .gradient-text {
     @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
   }
@@ -241,6 +241,16 @@
 
   .topic-checkbox.checked {
     @apply bg-primary border-primary;
+  }
+
+  /* ASU Devil Logo styles */
+  .devil-logo {
+    @apply relative;
+  }
+
+  .devil-logo::before {
+    content: '🔱';
+    @apply absolute -top-1 left-1/2 -translate-x-1/2 text-xs;
   }
 }
 

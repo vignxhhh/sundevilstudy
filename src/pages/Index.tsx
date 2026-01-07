@@ -2,43 +2,60 @@ import { Link, useNavigate } from 'react-router-dom';
 import { subjects, courses } from '@/data/courses';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { BookOpen, Lightbulb, Volume2, ChevronRight, PlayCircle, Users, Award, Zap, Sparkles } from 'lucide-react';
+import { BookOpen, Lightbulb, Volume2, ChevronRight, PlayCircle, Users, Award, Zap, GraduationCap, Target, Brain, FileText } from 'lucide-react';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import CourseSearch from '@/components/CourseSearch';
+import DevilLogo from '@/components/DevilLogo';
+
 const Index = () => {
   const navigate = useNavigate();
+  
   const handleGetStarted = () => {
-    // Navigate to first subject
     navigate(`/subject/${subjects[0]?.id || 'math'}`);
   };
+  
   const handleStartLearning = () => {
-    // Navigate to first available course
     const firstCourse = courses[0];
     if (firstCourse) {
       navigate(`/course/${firstCourse.id}`);
     }
   };
+  
   const scrollToSubjects = () => {
     document.getElementById('subjects-section')?.scrollIntoView({
       behavior: 'smooth'
     });
   };
-  return <div className="min-h-screen bg-background transition-theme">
+
+  // Calculate total lessons
+  const totalLessons = courses.reduce((acc, course) => 
+    acc + course.chapters.reduce((a, ch) => 
+      a + ch.topics.reduce((t, topic) => t + topic.lessons.length, 0), 0), 0);
+
+  return (
+    <div className="min-h-screen bg-background transition-theme">
       {/* Navigation */}
       <nav className="bg-card/80 backdrop-blur-xl border-b sticky top-0 z-50">
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl gradient-bg flex items-center justify-center shadow-lg">
-                <Sparkles className="h-6 w-6 text-white" />
+              <DevilLogo size="md" />
+              <div className="flex flex-col">
+                <span className="font-bold text-xl tracking-tight">SunDevilStudy</span>
+                <span className="text-[10px] text-muted-foreground -mt-1">For ASU Students</span>
               </div>
-              <span className="font-bold text-xl tracking-tight">StudyNinja</span>
             </div>
             
             <div className="hidden md:flex items-center gap-6">
-              {subjects.map(subject => <Link key={subject.id} to={`/subject/${subject.id}`} className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
+              {subjects.map(subject => (
+                <Link 
+                  key={subject.id} 
+                  to={`/subject/${subject.id}`} 
+                  className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
+                >
                   {subject.name}
-                </Link>)}
+                </Link>
+              ))}
             </div>
 
             <div className="flex items-center gap-3">
@@ -51,29 +68,29 @@ const Index = () => {
         </div>
       </nav>
 
-      {/* Hero Section - Modern gradient style */}
+      {/* Hero Section - ASU themed */}
       <section className="relative overflow-hidden py-20 lg:py-32">
-        {/* Background gradient orbs */}
+        {/* Background gradient orbs - ASU Maroon & Gold */}
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-primary/30 rounded-full blur-[120px] -translate-y-1/2" />
-          <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-accent/30 rounded-full blur-[120px] translate-y-1/2" />
+          <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-primary/20 rounded-full blur-[120px] -translate-y-1/2" />
+          <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-accent/25 rounded-full blur-[120px] translate-y-1/2" />
         </div>
         
         <div className="container mx-auto px-4 relative">
           <div className="max-w-4xl mx-auto text-center">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
-              <Sparkles className="h-4 w-4" />
-              <span>Powered by AI-enhanced learning</span>
+              <GraduationCap className="h-4 w-4" />
+              <span>Arizona State University • Forks Up! 🔱</span>
             </div>
             
             <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight tracking-tight">
-              Learn Smarter,
+              Study Smarter,
               <br />
-              <span className="gradient-text">Not Harder</span>
+              <span className="gradient-text">Ace Your Classes</span>
             </h1>
             
             <p className="text-xl md:text-2xl text-muted-foreground mb-10 max-w-2xl mx-auto">
-              Comprehensive notes, interactive flashcards, and AI-powered voice lectures for ASU engineering courses
+              Comprehensive notes, flashcards, practice tests & AI-powered revision for ASU engineering students
             </p>
             
             {/* Search Bar */}
@@ -87,19 +104,23 @@ const Index = () => {
                 Start Learning
               </Button>
               <Button size="lg" variant="outline" onClick={scrollToSubjects} className="rounded-full text-lg px-8 py-6">
-                View All Courses
+                Explore Courses
               </Button>
             </div>
 
             {/* Stats */}
-            <div className="grid grid-cols-3 gap-8 mt-16 max-w-xl mx-auto">
+            <div className="grid grid-cols-4 gap-6 mt-16 max-w-2xl mx-auto">
               <div className="text-center">
-                <div className="text-3xl font-bold text-primary">{courses.length}+</div>
+                <div className="text-3xl font-bold text-primary">{courses.length}</div>
                 <div className="text-sm text-muted-foreground">Courses</div>
               </div>
               <div className="text-center">
-                <div className="text-3xl font-bold text-primary">100+</div>
+                <div className="text-3xl font-bold text-primary">{totalLessons}+</div>
                 <div className="text-sm text-muted-foreground">Lessons</div>
+              </div>
+              <div className="text-center">
+                <div className="text-3xl font-bold text-primary">500+</div>
+                <div className="text-sm text-muted-foreground">Flashcards</div>
               </div>
               <div className="text-center">
                 <div className="text-3xl font-bold text-primary">24/7</div>
@@ -122,8 +143,13 @@ const Index = () => {
 
           <div className="grid gap-6 md:grid-cols-3 lg:grid-cols-5 max-w-6xl mx-auto">
             {subjects.map(subject => {
-            const subjectCourses = courses.filter(c => c.subject === subject.id);
-            return <Link key={subject.id} to={`/subject/${subject.id}`}>
+              const subjectCourses = courses.filter(c => c.subject === subject.id);
+              const totalSubjectLessons = subjectCourses.reduce((acc, course) => 
+                acc + course.chapters.reduce((a, ch) => 
+                  a + ch.topics.reduce((t, topic) => t + topic.lessons.length, 0), 0), 0);
+              
+              return (
+                <Link key={subject.id} to={`/subject/${subject.id}`}>
                   <Card className="h-full hover-card-lift cursor-pointer group border-2 border-transparent hover:border-primary/30 bg-card">
                     <CardHeader className="text-center pb-2">
                       <div className="text-5xl mb-3 group-hover:scale-110 transition-transform">{subject.icon}</div>
@@ -133,12 +159,13 @@ const Index = () => {
                     </CardHeader>
                     <CardContent className="text-center pt-0">
                       <div className="text-sm text-muted-foreground">
-                        {subjectCourses.length} courses
+                        {subjectCourses.length} courses • {totalSubjectLessons} lessons
                       </div>
                     </CardContent>
                   </Card>
-                </Link>;
-          })}
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -149,7 +176,7 @@ const Index = () => {
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">Everything You Need to Succeed</h2>
             <p className="text-muted-foreground text-lg">
-              Our platform provides comprehensive study tools designed for engineering students
+              Complete study toolkit designed for ASU Sun Devils
             </p>
           </div>
 
@@ -160,36 +187,84 @@ const Index = () => {
               </div>
               <h3 className="text-xl font-semibold mb-2">Detailed Notes</h3>
               <p className="text-muted-foreground text-sm">
-                Comprehensive course notes with downloadable content
+                Comprehensive ASU course notes with visual diagrams
               </p>
             </Card>
             
             <Card className="text-center p-6 border-0 shadow-lg hover-card-lift bg-card">
               <div className="w-14 h-14 rounded-2xl bg-accent/20 flex items-center justify-center mx-auto mb-4">
-                <Lightbulb className="h-7 w-7 text-accent" />
+                <Brain className="h-7 w-7 text-accent" />
               </div>
-              <h3 className="text-xl font-semibold mb-2">Interactive Flashcards</h3>
-              <p className="text-muted-foreground text-sm">Summary Flashcards    with mastery tracking</p>
+              <h3 className="text-xl font-semibold mb-2">Smart Flashcards</h3>
+              <p className="text-muted-foreground text-sm">
+                Interactive flashcards with mastery tracking
+              </p>
             </Card>
             
             <Card className="text-center p-6 border-0 shadow-lg hover-card-lift bg-card">
               <div className="w-14 h-14 rounded-2xl bg-success/10 flex items-center justify-center mx-auto mb-4">
                 <Volume2 className="h-7 w-7 text-success" />
               </div>
-              <h3 className="text-xl font-semibold mb-2">Voice Lectures</h3>
+              <h3 className="text-xl font-semibold mb-2">Audio Revision</h3>
               <p className="text-muted-foreground text-sm">
-                AI-generated revision lectures for better retention
+                AI-powered voice lectures for study on the go
               </p>
             </Card>
 
             <Card className="text-center p-6 border-0 shadow-lg hover-card-lift bg-card">
               <div className="w-14 h-14 rounded-2xl bg-warning/10 flex items-center justify-center mx-auto mb-4">
-                <Zap className="h-7 w-7 text-warning" />
+                <Target className="h-7 w-7 text-warning" />
               </div>
-              <h3 className="text-xl font-semibold mb-2">Study Modes</h3>
+              <h3 className="text-xl font-semibold mb-2">Practice Tests</h3>
               <p className="text-muted-foreground text-sm">
-                Cram, Deep Dive, Exam Review & Audio Notes
+                Exam-style questions with instant feedback
               </p>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Study Modes Section */}
+      <section className="py-20 lg:py-24">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">Multiple Study Modes</h2>
+            <p className="text-muted-foreground text-lg">
+              Choose how you want to learn based on your goals
+            </p>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 max-w-5xl mx-auto">
+            <Card className="p-6 hover-card-lift cursor-pointer border-2 hover:border-primary/30">
+              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-400 to-rose-500 flex items-center justify-center mb-4">
+                <Zap className="h-6 w-6 text-white" />
+              </div>
+              <h3 className="font-bold mb-2">Cram Mode</h3>
+              <p className="text-sm text-muted-foreground">Quick flashcard review before exams</p>
+            </Card>
+
+            <Card className="p-6 hover-card-lift cursor-pointer border-2 hover:border-primary/30">
+              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-400 to-indigo-500 flex items-center justify-center mb-4">
+                <BookOpen className="h-6 w-6 text-white" />
+              </div>
+              <h3 className="font-bold mb-2">Deep Dive</h3>
+              <p className="text-sm text-muted-foreground">In-depth chapter exploration</p>
+            </Card>
+
+            <Card className="p-6 hover-card-lift cursor-pointer border-2 hover:border-primary/30">
+              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center mb-4">
+                <FileText className="h-6 w-6 text-white" />
+              </div>
+              <h3 className="font-bold mb-2">Exam Review</h3>
+              <p className="text-sm text-muted-foreground">Practice tests and mock exams</p>
+            </Card>
+
+            <Card className="p-6 hover-card-lift cursor-pointer border-2 hover:border-primary/30">
+              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-400 to-violet-500 flex items-center justify-center mb-4">
+                <Volume2 className="h-6 w-6 text-white" />
+              </div>
+              <h3 className="font-bold mb-2">Audio Notes</h3>
+              <p className="text-sm text-muted-foreground">Listen while walking to class</p>
             </Card>
           </div>
         </div>
@@ -201,9 +276,10 @@ const Index = () => {
           <div className="max-w-4xl mx-auto text-center bg-gradient-to-br from-primary to-accent rounded-3xl p-12 text-white relative overflow-hidden">
             <div className="absolute inset-0 bg-black/10" />
             <div className="relative">
+              <div className="text-6xl mb-4">🔱</div>
               <h2 className="text-3xl md:text-4xl font-bold mb-4">Ready to Ace Your Exams?</h2>
               <p className="text-white/90 text-lg mb-8 max-w-xl mx-auto">
-                Join thousands of ASU students using StudyNinja to boost their grades
+                Join Sun Devils using SunDevilStudy to boost their GPA
               </p>
               <Button size="lg" onClick={handleStartLearning} className="rounded-full bg-white text-primary hover:bg-white/90 text-lg px-8 shadow-lg">
                 Start Learning Free
@@ -217,13 +293,16 @@ const Index = () => {
       {/* Footer */}
       <footer className="py-8 border-t">
         <div className="container mx-auto px-4 text-center text-muted-foreground">
-          <div className="flex items-center justify-center gap-2 mb-2">
-            <Sparkles className="h-5 w-5 text-primary" />
-            <span className="font-semibold">StudyNinja</span>
+          <div className="flex items-center justify-center gap-3 mb-2">
+            <DevilLogo size="sm" />
+            <span className="font-semibold">SunDevilStudy</span>
           </div>
-          <p className="text-sm">© 2025 StudyNinja. Made for ASU Engineering Students.</p>
+          <p className="text-sm">© 2025 SunDevilStudy. Made for ASU Engineering Students. Go Devils! 🔱</p>
+          <p className="text-xs mt-2 text-muted-foreground/60">Not officially affiliated with Arizona State University</p>
         </div>
       </footer>
-    </div>;
+    </div>
+  );
 };
+
 export default Index;

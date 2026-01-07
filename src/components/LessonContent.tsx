@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Lesson, Topic, Chapter } from '@/types/course';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -19,7 +19,8 @@ import {
   XCircle,
   Layers,
   Video,
-  FileText
+  FileText,
+  RotateCcw
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import VisualExample from './VisualExample';
@@ -89,7 +90,6 @@ const generatePracticeQuestions = (lesson: Lesson) => {
 const generateFlashcards = (lesson: Lesson) => {
   const flashcards = [];
   
-  // Create flashcards from key points
   if (lesson.keyPoints) {
     lesson.keyPoints.forEach((point, index) => {
       flashcards.push({
@@ -101,7 +101,6 @@ const generateFlashcards = (lesson: Lesson) => {
     });
   }
 
-  // Add concept flashcards based on lesson type
   flashcards.push({
     id: 'main-concept',
     front: `What is the main topic of "${lesson.title}"?`,
@@ -109,7 +108,6 @@ const generateFlashcards = (lesson: Lesson) => {
     hint: 'Consider the lesson title and introduction.'
   });
 
-  // Add formula flashcards from visual examples
   if (lesson.visualExamples) {
     lesson.visualExamples.forEach((example, index) => {
       if (example.mainFormula) {
@@ -152,6 +150,7 @@ const LessonContent = ({
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const [volume, setVolume] = useState([0.8]);
+  const [speechRate, setSpeechRate] = useState(1);
   const [currentUtterance, setCurrentUtterance] = useState<SpeechSynthesisUtterance | null>(null);
   const [mode, setMode] = useState<'video' | 'notes' | 'flashcards' | 'practice'>('video');
   const [progress, setProgress] = useState(0);
@@ -176,14 +175,12 @@ const LessonContent = ({
   }, []);
 
   useEffect(() => {
-    // Stop speaking when lesson changes
     if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel();
       setIsSpeaking(false);
       setIsPaused(false);
       setProgress(0);
     }
-    // Reset practice mode state
     setCurrentQuestionIndex(0);
     setSelectedAnswer(null);
     setShowResult(false);
@@ -215,7 +212,6 @@ const LessonContent = ({
     return maleVoices[0] || voices[0] || null;
   };
 
-  // Generate a revision-style lecture summary
   const generateRevisionLecture = (lesson: Lesson): string => {
     const title = lesson.title;
     const keyPoints = lesson.keyPoints || [];
@@ -225,13 +221,11 @@ const LessonContent = ({
     lecture += `Today, we're going to review the key concepts you need to know for your exam. `;
     lecture += `Let's dive right in. `;
     
-    // Main concept overview
     const firstSentence = lesson.content.split('.')[0];
     if (firstSentence) {
       lecture += `The main idea here is that ${firstSentence.toLowerCase()}. `;
     }
     
-    // Key points summary
     if (keyPoints.length > 0) {
       lecture += `There are ${keyPoints.length} key points you should remember. `;
       keyPoints.forEach((point, index) => {
@@ -240,7 +234,6 @@ const LessonContent = ({
       });
     }
     
-    // Formula highlights
     if (visualExamples.length > 0) {
       lecture += `Now let's talk about the important formulas. `;
       visualExamples.forEach((example) => {
@@ -255,7 +248,6 @@ const LessonContent = ({
       });
     }
     
-    // Tips if available
     if (lesson.tips && lesson.tips.length > 0) {
       lecture += `Here's an important tip to remember: ${lesson.tips[0].replace(/[*#`]/g, '')}. `;
     }
@@ -266,8 +258,10 @@ const LessonContent = ({
     return lecture;
   };
 
-  const speakText = () => {
+  const speakText = (rate?: number) => {
     if ('speechSynthesis' in window) {
+      const rateToUse = rate ?? speechRate;
+      
       if (isSpeaking && !isPaused) {
         window.speechSynthesis.pause();
         setIsPaused(true);
@@ -280,7 +274,6 @@ const LessonContent = ({
         return;
       }
 
-      // Generate revision-style lecture instead of reading notes verbatim
       const lectureText = generateRevisionLecture(lesson);
       const utterance = new SpeechSynthesisUtterance(lectureText);
       
@@ -289,7 +282,7 @@ const LessonContent = ({
         utterance.voice = voice;
       }
       
-      utterance.rate = 0.95;
+      utterance.rate = rateToUse;
       utterance.pitch = 1.0;
       utterance.volume = volume[0];
 
@@ -335,6 +328,14 @@ const LessonContent = ({
     }
   };
 
+  const handleRateChange = (newRate: number) => {
+    setSpeechRate(newRate);
+    if (isSpeaking) {
+      stopSpeaking();
+      setTimeout(() => speakText(newRate), 100);
+    }
+  };
+
   // Keyboard shortcuts
   useKeyboardShortcuts({
     onNext: hasNext ? onNext : undefined,
@@ -359,7 +360,6 @@ const LessonContent = ({
       setScore(prev => prev + 1);
     }
     
-    // If this is the last question, celebrate!
     if (currentQuestionIndex === practiceQuestions.length - 1) {
       const finalScore = isCorrect ? score + 1 : score;
       setTimeout(() => {
@@ -392,7 +392,6 @@ const LessonContent = ({
     }
   };
 
-  // Download notes as text file
   const downloadNotes = () => {
     const content = `
 ${lesson.title}
@@ -424,10 +423,9 @@ ${lesson.visualExamples?.map(v => `- ${v.title}: ${v.mainFormula || 'N/A'}`).joi
 
   return (
     <div className="flex-1 flex flex-col min-h-0 pb-16 lg:pb-0">
-      {/* Top Navigation Bar - Hidden on mobile since we use bottom nav */}
+      {/* Top Navigation Bar */}
       <div className="flex items-center justify-between px-4 lg:px-6 py-3 border-b bg-card">
         <div className="flex items-center gap-4">
-          {/* Mode Tabs */}
           <Tabs value={mode} onValueChange={(v) => setMode(v as typeof mode)}>
             <TabsList className="bg-muted">
               <TabsTrigger value="video" className="gap-2">
@@ -491,15 +489,15 @@ ${lesson.visualExamples?.map(v => `- ${v.title}: ${v.mainFormula || 'N/A'}`).joi
       {/* Main Content Area */}
       <div className="flex-1 overflow-y-auto">
         <div className="flex min-h-full">
-          {/* Main Content */}
           <div className="flex-1 p-6">
             {/* Study Timer - Floating */}
             <div className="fixed bottom-4 right-4 z-50 hidden lg:block">
               <StudyTimer />
             </div>
+            
             {mode === 'video' && (
               <div className="space-y-8">
-                {/* Video Section - Always show with YouTube or placeholder */}
+                {/* Video Section */}
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
@@ -522,7 +520,7 @@ ${lesson.visualExamples?.map(v => `- ${v.title}: ${v.mainFormula || 'N/A'}`).joi
                   )}
                 </div>
 
-                {/* Audio Revision Lecture Section - Separate Panel */}
+                {/* Audio Revision Lecture Section */}
                 <div className="space-y-4 border-t pt-8">
                   <div className="flex items-center gap-2">
                     <Volume2 className="h-5 w-5 text-accent" />
@@ -563,7 +561,7 @@ ${lesson.visualExamples?.map(v => `- ${v.title}: ${v.mainFormula || 'N/A'}`).joi
                     </div>
 
                     {/* Progress Bar */}
-                    <div className="w-full bg-white/20 rounded-full h-2 mb-4 cursor-not-allowed" title="Seeking not available for text-to-speech">
+                    <div className="w-full bg-white/20 rounded-full h-2 mb-4">
                       <div 
                         className="bg-gradient-to-r from-primary to-accent h-2 rounded-full transition-all duration-300"
                         style={{ width: `${progress}%` }}
@@ -582,12 +580,24 @@ ${lesson.visualExamples?.map(v => `- ${v.title}: ${v.mainFormula || 'N/A'}`).joi
                         >
                           <Square className="h-5 w-5" />
                         </Button>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="text-white hover:bg-white/20"
+                          onClick={() => {
+                            stopSpeaking();
+                            setTimeout(() => speakText(), 100);
+                          }}
+                          title="Restart"
+                        >
+                          <RotateCcw className="h-5 w-5" />
+                        </Button>
                       </div>
                       
                       <Button
                         size="lg"
                         className="rounded-full h-14 w-14 gradient-bg hover:opacity-90"
-                        onClick={speakText}
+                        onClick={() => speakText()}
                       >
                         {isSpeaking && !isPaused ? (
                           <Pause className="h-6 w-6" />
@@ -603,9 +613,6 @@ ${lesson.visualExamples?.map(v => `- ${v.title}: ${v.mainFormula || 'N/A'}`).joi
                           onClick={() => {
                             const newVol = volume[0] === 0 ? [0.8] : [0];
                             setVolume(newVol);
-                            if (currentUtterance) {
-                              currentUtterance.volume = newVol[0];
-                            }
                           }}
                         >
                           {volume[0] === 0 ? (
@@ -633,21 +640,19 @@ ${lesson.visualExamples?.map(v => `- ${v.title}: ${v.mainFormula || 'N/A'}`).joi
                       </div>
                     </div>
                     
-                    {/* Rate Control */}
+                    {/* Rate Control - Now Functional */}
                     <div className="mt-4 flex items-center justify-center gap-4">
                       <span className="text-white/50 text-xs">Speed:</span>
-                      {[0.75, 1, 1.25, 1.5].map((rate) => (
+                      {[0.75, 1, 1.25, 1.5, 2].map((rate) => (
                         <button
                           key={rate}
                           className={cn(
                             "px-3 py-1 rounded-full text-xs font-medium transition-all",
-                            rate === 1 ? "bg-primary text-white" : "bg-white/10 text-white/70 hover:bg-white/20"
+                            speechRate === rate 
+                              ? "bg-primary text-white" 
+                              : "bg-white/10 text-white/70 hover:bg-white/20"
                           )}
-                          onClick={() => {
-                            if (currentUtterance) {
-                              // Note: Rate can only be set before speaking starts
-                            }
-                          }}
+                          onClick={() => handleRateChange(rate)}
                         >
                           {rate}x
                         </button>
@@ -675,7 +680,6 @@ ${lesson.visualExamples?.map(v => `- ${v.title}: ${v.mainFormula || 'N/A'}`).joi
 
             {mode === 'notes' && (
               <div className="max-w-4xl mx-auto space-y-8">
-                {/* Lesson Header */}
                 <div className="flex items-start justify-between">
                   <div>
                     <div className="flex items-center gap-2 text-sm text-muted-foreground mb-2">
@@ -692,14 +696,12 @@ ${lesson.visualExamples?.map(v => `- ${v.title}: ${v.mainFormula || 'N/A'}`).joi
                   </Button>
                 </div>
 
-                {/* Main Content */}
                 <div className="prose prose-lg dark:prose-invert max-w-none">
                   {lesson.content.split('\n\n').map((paragraph, index) => (
                     <p key={index} className="text-foreground leading-relaxed">{paragraph}</p>
                   ))}
                 </div>
 
-                {/* Key Points */}
                 {lesson.keyPoints && lesson.keyPoints.length > 0 && (
                   <div className="bg-primary/5 rounded-xl p-6 border border-primary/20">
                     <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
@@ -717,7 +719,6 @@ ${lesson.visualExamples?.map(v => `- ${v.title}: ${v.mainFormula || 'N/A'}`).joi
                   </div>
                 )}
 
-                {/* Tips */}
                 {lesson.tips && lesson.tips.length > 0 && (
                   <div className="tip-box">
                     <div className="tip-box-header">
@@ -732,7 +733,6 @@ ${lesson.visualExamples?.map(v => `- ${v.title}: ${v.mainFormula || 'N/A'}`).joi
                   </div>
                 )}
 
-                {/* Visual Examples */}
                 {lesson.visualExamples && lesson.visualExamples.length > 0 && (
                   <div className="space-y-4">
                     <h3 className="text-lg font-semibold flex items-center gap-2">
@@ -757,7 +757,6 @@ ${lesson.visualExamples?.map(v => `- ${v.title}: ${v.mainFormula || 'N/A'}`).joi
 
             {mode === 'practice' && (
               <div className="max-w-2xl mx-auto">
-                {/* Progress Header */}
                 <div className="flex items-center justify-between mb-6">
                   <div>
                     <h2 className="text-2xl font-bold">Practice Questions</h2>
@@ -769,7 +768,6 @@ ${lesson.visualExamples?.map(v => `- ${v.title}: ${v.mainFormula || 'N/A'}`).joi
                   </div>
                 </div>
 
-                {/* Question Card */}
                 <div className="bg-card rounded-xl border p-6 mb-6">
                   <div className="flex items-center justify-between mb-4">
                     <span className="text-sm font-medium text-muted-foreground">
@@ -828,7 +826,6 @@ ${lesson.visualExamples?.map(v => `- ${v.title}: ${v.mainFormula || 'N/A'}`).joi
                   </div>
                 </div>
 
-                {/* Action Buttons */}
                 <div className="flex gap-3">
                   {!showResult ? (
                     <Button
@@ -861,7 +858,6 @@ ${lesson.visualExamples?.map(v => `- ${v.title}: ${v.mainFormula || 'N/A'}`).joi
         </div>
       </div>
       
-      {/* Mobile Bottom Navigation */}
       <MobileBottomNav
         currentMode={mode}
         onModeChange={setMode}
