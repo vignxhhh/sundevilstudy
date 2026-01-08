@@ -1,8 +1,8 @@
 import { useState, useMemo } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import { courses } from '@/data/courses';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, BookOpen, Menu, X } from 'lucide-react';
+import { ArrowLeft, BookOpen, Menu, X, FileQuestion } from 'lucide-react';
 import CourseSidebar from '@/components/CourseSidebar';
 import LessonContent from '@/components/LessonContent';
 import TopicChecklist from '@/components/TopicChecklist';
@@ -128,6 +128,12 @@ const Course = () => {
         </div>
 
         <div className="flex items-center gap-2">
+          <Link to={`/practice-tests/${course.id}`}>
+            <Button variant="outline" size="sm" className="gap-2 hidden sm:flex">
+              <FileQuestion className="h-4 w-4" />
+              Practice Tests
+            </Button>
+          </Link>
           <Button 
             variant="outline" 
             size="sm"

@@ -8,6 +8,7 @@ import Index from "./pages/Index";
 import Subject from "./pages/Subject";
 import Course from "./pages/Course";
 import StudyMode from "./pages/StudyMode";
+import PracticeTests from "./pages/PracticeTests";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -24,6 +25,8 @@ const App = () => (
             <Route path="/subject/:subjectId" element={<Subject />} />
             <Route path="/course/:courseId" element={<Course />} />
             <Route path="/study/:subjectId/:mode" element={<StudyMode />} />
+            <Route path="/practice-tests/:courseId" element={<PracticeTests />} />
+            <Route path="/practice-tests/:courseId/:testId" element={<PracticeTests />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
