@@ -28,6 +28,16 @@ export interface VideoContent {
   description?: string;
 }
 
+export interface PracticeQuestion {
+  id: string;
+  question: string;
+  options: string[];
+  correctAnswer: number;
+  explanation?: string;
+  difficulty?: 'easy' | 'medium' | 'hard';
+  topic?: string;
+}
+
 export interface Lesson {
   id: string;
   title: string;
@@ -39,6 +49,7 @@ export interface Lesson {
   visualExamples?: VisualExample[];
   flashcards?: Flashcard[];
   video?: VideoContent;
+  practiceQuestions?: PracticeQuestion[];
 }
 
 export interface Topic {
@@ -56,6 +67,15 @@ export interface Chapter {
   topics: Topic[];
 }
 
+export interface PracticeTest {
+  id: string;
+  title: string;
+  courseId: string;
+  duration: string;
+  questions: PracticeQuestion[];
+  passingScore: number;
+}
+
 export interface Course {
   id: string;
   title: string;
@@ -63,6 +83,7 @@ export interface Course {
   subject: 'math' | 'physics' | 'chemistry' | 'biology' | 'cse';
   description: string;
   chapters: Chapter[];
+  practiceTests?: PracticeTest[];
 }
 
 export interface Subject {
