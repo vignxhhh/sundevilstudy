@@ -1,4 +1,5 @@
 import { Course, Subject } from '@/types/course';
+import { additionalCourses } from './additionalCourses';
 
 export const subjects: Subject[] = [
   {
