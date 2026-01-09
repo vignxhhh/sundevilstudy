@@ -14,10 +14,10 @@ const DevilLogo = ({ className, size = 'md' }: DevilLogoProps) => {
   };
 
   const iconSizes = {
-    sm: 16,
-    md: 20,
-    lg: 28,
-    xl: 40
+    sm: 20,
+    md: 26,
+    lg: 36,
+    xl: 52
   };
 
   return (
@@ -28,21 +28,74 @@ const DevilLogo = ({ className, size = 'md' }: DevilLogoProps) => {
         className
       )}
     >
-      {/* Devil pitchfork icon */}
+      {/* Devil with Book icon */}
       <svg 
         width={iconSizes[size]} 
         height={iconSizes[size]} 
-        viewBox="0 0 24 24" 
+        viewBox="0 0 32 32" 
         fill="none"
         className="text-white z-10"
       >
-        {/* Pitchfork/Trident - ASU Devil Symbol */}
+        {/* Devil horns */}
         <path 
-          d="M12 2L12 22M12 2L8 6M12 2L16 6M8 6L8 10M16 6L16 10M4 6L4 10M20 6L20 10M4 6L8 6M16 6L20 6" 
+          d="M8 8L6 2M24 8L26 2" 
           stroke="currentColor" 
           strokeWidth="2.5" 
-          strokeLinecap="round" 
+          strokeLinecap="round"
+        />
+        {/* Devil head (circle) */}
+        <circle 
+          cx="16" 
+          cy="10" 
+          r="6" 
+          stroke="currentColor" 
+          strokeWidth="2"
+          fill="none"
+        />
+        {/* Eyes */}
+        <circle cx="14" cy="9" r="1" fill="currentColor" />
+        <circle cx="18" cy="9" r="1" fill="currentColor" />
+        {/* Smile */}
+        <path 
+          d="M13 12C13.5 13 14.5 13.5 16 13.5C17.5 13.5 18.5 13 19 12" 
+          stroke="currentColor" 
+          strokeWidth="1.5" 
+          strokeLinecap="round"
+        />
+        {/* Body */}
+        <path 
+          d="M16 16V20" 
+          stroke="currentColor" 
+          strokeWidth="2" 
+          strokeLinecap="round"
+        />
+        {/* Arms holding book */}
+        <path 
+          d="M16 18L10 20M16 18L22 20" 
+          stroke="currentColor" 
+          strokeWidth="2" 
+          strokeLinecap="round"
+        />
+        {/* Open Book */}
+        <path 
+          d="M8 22L16 20L24 22V28L16 26L8 28V22Z" 
+          stroke="currentColor" 
+          strokeWidth="2" 
           strokeLinejoin="round"
+          fill="none"
+        />
+        {/* Book center line */}
+        <path 
+          d="M16 20V26" 
+          stroke="currentColor" 
+          strokeWidth="1.5"
+        />
+        {/* Book pages lines */}
+        <path 
+          d="M10 24L14 23.5M18 23.5L22 24" 
+          stroke="currentColor" 
+          strokeWidth="1" 
+          strokeLinecap="round"
         />
       </svg>
       {/* Glow effect */}
