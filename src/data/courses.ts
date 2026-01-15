@@ -1,5 +1,7 @@
 import { Course, Subject } from '@/types/course';
 import { additionalCourses } from './additionalCourses';
+import { extendedCourses } from './moreCourses';
+import { expandedCourses } from './expandedCourses';
 
 export const subjects: Subject[] = [
   {
@@ -39,7 +41,7 @@ export const subjects: Subject[] = [
   }
 ];
 
-export const courses: Course[] = [
+const baseCourses: Course[] = [
   // ==================== MATHEMATICS ====================
   {
     id: 'calc1',
@@ -3285,3 +3287,6 @@ export const courses: Course[] = [
     ]
   }
 ];
+
+// Merge all courses from different data files
+export const courses: Course[] = [...baseCourses, ...additionalCourses, ...extendedCourses, ...expandedCourses];
