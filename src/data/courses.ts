@@ -3288,5 +3288,38 @@ const baseCourses: Course[] = [
   }
 ];
 
-// Merge all courses from different data files
-export const courses: Course[] = [...baseCourses, ...additionalCourses, ...extendedCourses, ...expandedCourses];
+// Helper function to merge courses, keeping the one with more content for duplicate IDs
+const mergeCourses = (...courseLists: Course[][]): Course[] => {
+  const courseMap = new Map<string, Course>();
+  
+  for (const courses of courseLists) {
+    for (const course of courses) {
+      const existing = courseMap.get(course.id);
+      if (!existing) {
+        courseMap.set(course.id, course);
+      } else {
+        // Keep the one with more lessons
+        const existingLessons = existing.chapters.reduce((acc, ch) => 
+          acc + ch.topics.reduce((a, t) => a + t.lessons.length, 0), 0);
+        const newLessons = course.chapters.reduce((acc, ch) => 
+          acc + ch.topics.reduce((a, t) => a + t.lessons.length, 0), 0);
+        
+        if (newLessons > existingLessons) {
+          courseMap.set(course.id, course);
+        }
+      }
+    }
+  }
+  
+  return Array.from(courseMap.values());
+};
+
+// Merge all courses from different data files, removing duplicates
+export const courses: Course[] = mergeCourses(baseCourses, additionalCourses, extendedCourses, expandedCourses);
+
+// Export helper functions
+export const getCoursesBySubject = (subjectId: string) => 
+  courses.filter(course => course.subject === subjectId);
+
+export const getCourseById = (courseId: string) => 
+  courses.find(course => course.id === courseId);
