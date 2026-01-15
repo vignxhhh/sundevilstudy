@@ -698,6 +698,1142 @@ export const practiceTests: PracticeTest[] = [
         topic: 'Gene Expression'
       }
     ]
+  },
+
+  // ==================== CSE 205 - Object-Oriented Programming ====================
+  {
+    id: 'cse205-midterm',
+    title: 'CSE 205 Midterm: OOP Fundamentals',
+    courseId: 'cse205',
+    duration: '60',
+    passingScore: 7,
+    questions: [
+      {
+        id: 'cse205-m-q1',
+        question: 'What is encapsulation in OOP?',
+        options: [
+          'Creating new classes from existing ones',
+          'Bundling data and methods while hiding internal details',
+          'Using one interface for different implementations',
+          'Storing objects in memory'
+        ],
+        correctAnswer: 1,
+        explanation: 'Encapsulation bundles data (fields) and methods together while hiding internal implementation details using access modifiers.',
+        difficulty: 'easy',
+        topic: 'OOP Fundamentals'
+      },
+      {
+        id: 'cse205-m-q2',
+        question: 'Which access modifier allows access only within the same class?',
+        options: ['public', 'protected', 'default', 'private'],
+        correctAnswer: 3,
+        explanation: 'private restricts access to the same class only. public allows access everywhere, protected allows subclasses.',
+        difficulty: 'easy',
+        topic: 'Access Modifiers'
+      },
+      {
+        id: 'cse205-m-q3',
+        question: 'What is the output of: ArrayList<Integer> list = new ArrayList<>(); list.add(5); list.add(3); System.out.println(list.size());',
+        options: ['0', '1', '2', '8'],
+        correctAnswer: 2,
+        explanation: 'Two elements were added to the list, so size() returns 2.',
+        difficulty: 'easy',
+        topic: 'ArrayList'
+      },
+      {
+        id: 'cse205-m-q4',
+        question: 'In a singly linked list, what is the time complexity of inserting at the head?',
+        options: ['O(1)', 'O(n)', 'O(log n)', 'O(n²)'],
+        correctAnswer: 0,
+        explanation: 'Inserting at the head only requires updating the head pointer - constant time O(1).',
+        difficulty: 'medium',
+        topic: 'LinkedList'
+      },
+      {
+        id: 'cse205-m-q5',
+        question: 'Which data structure follows Last-In-First-Out (LIFO)?',
+        options: ['Queue', 'Stack', 'LinkedList', 'ArrayList'],
+        correctAnswer: 1,
+        explanation: 'Stack is LIFO - the last element pushed is the first one popped. Queue is FIFO.',
+        difficulty: 'easy',
+        topic: 'Stack'
+      },
+      {
+        id: 'cse205-m-q6',
+        question: 'What keyword is used to inherit from a parent class in Java?',
+        options: ['inherits', 'implements', 'extends', 'super'],
+        correctAnswer: 2,
+        explanation: 'The extends keyword establishes inheritance. implements is for interfaces.',
+        difficulty: 'easy',
+        topic: 'Inheritance'
+      },
+      {
+        id: 'cse205-m-q7',
+        question: 'What is polymorphism?',
+        options: [
+          'Having multiple constructors',
+          'Objects of different classes responding differently to the same method call',
+          'Hiding implementation details',
+          'Creating objects from classes'
+        ],
+        correctAnswer: 1,
+        explanation: 'Polymorphism means "many forms" - same method call can behave differently based on the object type.',
+        difficulty: 'medium',
+        topic: 'Polymorphism'
+      },
+      {
+        id: 'cse205-m-q8',
+        question: 'In a Queue, elements are removed from the:',
+        options: ['Front (head)', 'Back (tail)', 'Middle', 'Random position'],
+        correctAnswer: 0,
+        explanation: 'Queue is FIFO - elements are added at the back (enqueue) and removed from the front (dequeue).',
+        difficulty: 'easy',
+        topic: 'Queue'
+      },
+      {
+        id: 'cse205-m-q9',
+        question: 'What is the base case in recursion?',
+        options: [
+          'The recursive call itself',
+          'The condition that stops recursion',
+          'The return type of the function',
+          'The first parameter'
+        ],
+        correctAnswer: 1,
+        explanation: 'The base case is the condition that stops recursion to prevent infinite calls.',
+        difficulty: 'medium',
+        topic: 'Recursion'
+      },
+      {
+        id: 'cse205-m-q10',
+        question: 'Binary Search Tree property states:',
+        options: [
+          'Left child < parent < right child',
+          'All children > parent',
+          'All children < parent',
+          'Random ordering'
+        ],
+        correctAnswer: 0,
+        explanation: 'In a BST, all left subtree values are less than the parent, and all right subtree values are greater.',
+        difficulty: 'medium',
+        topic: 'Binary Search Tree'
+      }
+    ]
+  },
+
+  // ==================== CSE 310 - Data Structures and Algorithms ====================
+  {
+    id: 'cse310-midterm',
+    title: 'CSE 310 Midterm: Algorithm Analysis',
+    courseId: 'cse310',
+    duration: '75',
+    passingScore: 8,
+    questions: [
+      {
+        id: 'cse310-m-q1',
+        question: 'What is the time complexity of binary search?',
+        options: ['O(1)', 'O(n)', 'O(log n)', 'O(n log n)'],
+        correctAnswer: 2,
+        explanation: 'Binary search halves the search space each iteration, giving O(log n) time complexity.',
+        difficulty: 'easy',
+        topic: 'Algorithm Analysis'
+      },
+      {
+        id: 'cse310-m-q2',
+        question: 'Which sorting algorithm has worst-case O(n²) but average-case O(n log n)?',
+        options: ['Merge Sort', 'Quick Sort', 'Heap Sort', 'Bubble Sort'],
+        correctAnswer: 1,
+        explanation: 'Quick Sort has O(n log n) average case but degrades to O(n²) when pivot selection is poor.',
+        difficulty: 'medium',
+        topic: 'Sorting'
+      },
+      {
+        id: 'cse310-m-q3',
+        question: 'In the Master Theorem for T(n) = 2T(n/2) + n, what is T(n)?',
+        options: ['O(n)', 'O(n log n)', 'O(n²)', 'O(log n)'],
+        correctAnswer: 1,
+        explanation: 'This is Case 2: f(n) = Θ(n^log_b(a)) = Θ(n), so T(n) = Θ(n log n). This is Merge Sort.',
+        difficulty: 'hard',
+        topic: 'Recurrences'
+      },
+      {
+        id: 'cse310-m-q4',
+        question: 'What data structure is used in BFS (Breadth-First Search)?',
+        options: ['Stack', 'Queue', 'Heap', 'Hash Table'],
+        correctAnswer: 1,
+        explanation: 'BFS uses a Queue to explore nodes level by level. DFS uses a Stack.',
+        difficulty: 'medium',
+        topic: 'Graph Algorithms'
+      },
+      {
+        id: 'cse310-m-q5',
+        question: 'Hash table average case lookup time is:',
+        options: ['O(n)', 'O(log n)', 'O(1)', 'O(n²)'],
+        correctAnswer: 2,
+        explanation: 'With a good hash function and low load factor, hash table operations are O(1) on average.',
+        difficulty: 'easy',
+        topic: 'Hash Tables'
+      },
+      {
+        id: 'cse310-m-q6',
+        question: 'Which algorithm finds shortest paths from a single source in a weighted graph?',
+        options: ['DFS', 'BFS', 'Dijkstra\'s', 'Prim\'s'],
+        correctAnswer: 2,
+        explanation: 'Dijkstra\'s algorithm finds shortest paths from one source to all other vertices.',
+        difficulty: 'medium',
+        topic: 'Graph Algorithms'
+      },
+      {
+        id: 'cse310-m-q7',
+        question: 'The height of a balanced BST with n nodes is:',
+        options: ['O(n)', 'O(log n)', 'O(n²)', 'O(1)'],
+        correctAnswer: 1,
+        explanation: 'A balanced BST maintains height O(log n), ensuring efficient operations.',
+        difficulty: 'medium',
+        topic: 'Trees'
+      },
+      {
+        id: 'cse310-m-q8',
+        question: 'Dynamic programming is best suited for problems with:',
+        options: [
+          'No overlapping subproblems',
+          'Overlapping subproblems and optimal substructure',
+          'Random inputs only',
+          'Fixed-size arrays only'
+        ],
+        correctAnswer: 1,
+        explanation: 'DP works when subproblems overlap (solved multiple times) and optimal solutions contain optimal sub-solutions.',
+        difficulty: 'medium',
+        topic: 'Dynamic Programming'
+      },
+      {
+        id: 'cse310-m-q9',
+        question: 'Time complexity of heapify operation:',
+        options: ['O(1)', 'O(log n)', 'O(n)', 'O(n log n)'],
+        correctAnswer: 1,
+        explanation: 'Heapify (sift down) traverses at most the height of the tree, which is O(log n).',
+        difficulty: 'medium',
+        topic: 'Heaps'
+      },
+      {
+        id: 'cse310-m-q10',
+        question: 'What is the lower bound for comparison-based sorting?',
+        options: ['O(n)', 'O(n log n)', 'O(n²)', 'O(log n)'],
+        correctAnswer: 1,
+        explanation: 'Any comparison-based sort must make Ω(n log n) comparisons in the worst case.',
+        difficulty: 'hard',
+        topic: 'Sorting'
+      }
+    ]
+  },
+
+  // ==================== MAT 266 - Calculus II ====================
+  {
+    id: 'mat266-midterm',
+    title: 'MAT 266 Midterm: Integration Techniques',
+    courseId: 'mat266',
+    duration: '60',
+    passingScore: 7,
+    questions: [
+      {
+        id: 'mat266-m-q1',
+        question: 'Evaluate ∫x·e^x dx',
+        options: ['xe^x - e^x + C', 'xe^x + e^x + C', 'e^x + C', 'x²e^x/2 + C'],
+        correctAnswer: 0,
+        explanation: 'Integration by parts: u = x, dv = e^x dx. ∫x·e^x dx = xe^x - ∫e^x dx = xe^x - e^x + C',
+        difficulty: 'medium',
+        topic: 'Integration by Parts'
+      },
+      {
+        id: 'mat266-m-q2',
+        question: 'What substitution works for ∫sin³x·cos²x dx?',
+        options: ['u = sin x', 'u = cos x', 'u = tan x', 'u = x'],
+        correctAnswer: 1,
+        explanation: 'When you have odd power of sin, save one sin and convert rest to cos, then u = cos x.',
+        difficulty: 'medium',
+        topic: 'Trigonometric Integrals'
+      },
+      {
+        id: 'mat266-m-q3',
+        question: 'For ∫1/(x² + 4) dx, use substitution:',
+        options: ['x = 2tan(θ)', 'x = 2sin(θ)', 'x = 2sec(θ)', 'u = x² + 4'],
+        correctAnswer: 0,
+        explanation: 'For a² + x², use x = a·tan(θ). Here a = 2, so x = 2tan(θ).',
+        difficulty: 'medium',
+        topic: 'Trigonometric Substitution'
+      },
+      {
+        id: 'mat266-m-q4',
+        question: 'The partial fraction decomposition of 1/[x(x+1)] is:',
+        options: ['1/x - 1/(x+1)', '1/x + 1/(x+1)', '2/x - 1/(x+1)', 'x/(x+1)'],
+        correctAnswer: 0,
+        explanation: '1/[x(x+1)] = A/x + B/(x+1). Solving: A = 1, B = -1.',
+        difficulty: 'medium',
+        topic: 'Partial Fractions'
+      },
+      {
+        id: 'mat266-m-q5',
+        question: 'The improper integral ∫₁^∞ 1/x² dx equals:',
+        options: ['Diverges', '0', '1', '∞'],
+        correctAnswer: 2,
+        explanation: '∫₁^∞ x⁻² dx = [-x⁻¹]₁^∞ = 0 - (-1) = 1. Converges since p = 2 > 1.',
+        difficulty: 'medium',
+        topic: 'Improper Integrals'
+      },
+      {
+        id: 'mat266-m-q6',
+        question: 'Does the series Σ(1/n) converge?',
+        options: ['Yes, to 1', 'Yes, to e', 'No, diverges', 'Yes, to ln(2)'],
+        correctAnswer: 2,
+        explanation: 'The harmonic series Σ(1/n) diverges. This is a p-series with p = 1 ≤ 1.',
+        difficulty: 'easy',
+        topic: 'Series'
+      },
+      {
+        id: 'mat266-m-q7',
+        question: 'The ratio test for Σaₙ: if lim|aₙ₊₁/aₙ| = L, the series converges if:',
+        options: ['L > 1', 'L < 1', 'L = 1', 'L = 0 only'],
+        correctAnswer: 1,
+        explanation: 'Ratio test: L < 1 converges absolutely, L > 1 diverges, L = 1 is inconclusive.',
+        difficulty: 'medium',
+        topic: 'Convergence Tests'
+      },
+      {
+        id: 'mat266-m-q8',
+        question: 'Taylor series for e^x centered at 0 is:',
+        options: ['Σxⁿ/n!', 'Σxⁿ', 'Σnxⁿ', 'Σx²ⁿ/(2n)!'],
+        correctAnswer: 0,
+        explanation: 'e^x = 1 + x + x²/2! + x³/3! + ... = Σxⁿ/n! for n = 0 to ∞.',
+        difficulty: 'easy',
+        topic: 'Taylor Series'
+      },
+      {
+        id: 'mat266-m-q9',
+        question: 'The arc length formula for y = f(x) from a to b is:',
+        options: ['∫√(1 + (dy/dx)²) dx', '∫(dy/dx) dx', '∫y dx', '∫√(y) dx'],
+        correctAnswer: 0,
+        explanation: 'Arc length L = ∫ₐᵇ √(1 + (f\'(x))²) dx',
+        difficulty: 'medium',
+        topic: 'Applications'
+      },
+      {
+        id: 'mat266-m-q10',
+        question: 'What is the interval of convergence for Σxⁿ/n?',
+        options: ['(-1, 1)', '[-1, 1)', '(-1, 1]', '[-1, 1]'],
+        correctAnswer: 1,
+        explanation: 'Radius is 1. At x = 1: harmonic series diverges. At x = -1: alternating harmonic converges. So [-1, 1).',
+        difficulty: 'hard',
+        topic: 'Power Series'
+      }
+    ]
+  },
+
+  // ==================== BIO 181 - General Biology ====================
+  {
+    id: 'bio181-midterm',
+    title: 'BIO 181 Midterm: Cell Biology',
+    courseId: 'bio181',
+    duration: '60',
+    passingScore: 7,
+    questions: [
+      {
+        id: 'bio181-m-q1',
+        question: 'Which property of water allows insects to walk on its surface?',
+        options: ['High specific heat', 'Surface tension (cohesion)', 'Universal solvent', 'High heat of vaporization'],
+        correctAnswer: 1,
+        explanation: 'Surface tension from cohesion (hydrogen bonding between water molecules) creates a "skin" on water.',
+        difficulty: 'easy',
+        topic: 'Water Properties'
+      },
+      {
+        id: 'bio181-m-q2',
+        question: 'The monomer of proteins is:',
+        options: ['Nucleotide', 'Monosaccharide', 'Amino acid', 'Fatty acid'],
+        correctAnswer: 2,
+        explanation: 'Proteins are polymers made of amino acids linked by peptide bonds.',
+        difficulty: 'easy',
+        topic: 'Macromolecules'
+      },
+      {
+        id: 'bio181-m-q3',
+        question: 'Which organelle is the "powerhouse" of the cell?',
+        options: ['Nucleus', 'Ribosome', 'Mitochondrion', 'Golgi apparatus'],
+        correctAnswer: 2,
+        explanation: 'Mitochondria produce ATP through cellular respiration.',
+        difficulty: 'easy',
+        topic: 'Cell Structure'
+      },
+      {
+        id: 'bio181-m-q4',
+        question: 'Enzymes lower the:',
+        options: ['Activation energy', 'ΔG of reaction', 'Products', 'Reactants'],
+        correctAnswer: 0,
+        explanation: 'Enzymes are biological catalysts that lower activation energy, speeding up reactions without changing ΔG.',
+        difficulty: 'medium',
+        topic: 'Enzymes'
+      },
+      {
+        id: 'bio181-m-q5',
+        question: 'In photosynthesis, where does the light reaction occur?',
+        options: ['Stroma', 'Thylakoid membrane', 'Cytoplasm', 'Nucleus'],
+        correctAnswer: 1,
+        explanation: 'Light reactions occur in thylakoid membranes; Calvin cycle occurs in the stroma.',
+        difficulty: 'medium',
+        topic: 'Photosynthesis'
+      },
+      {
+        id: 'bio181-m-q6',
+        question: 'DNA replication is described as:',
+        options: ['Conservative', 'Semi-conservative', 'Dispersive', 'Random'],
+        correctAnswer: 1,
+        explanation: 'Each new DNA molecule has one original strand and one newly synthesized strand.',
+        difficulty: 'medium',
+        topic: 'DNA Replication'
+      },
+      {
+        id: 'bio181-m-q7',
+        question: 'The fluid mosaic model describes:',
+        options: ['DNA structure', 'Cell membrane structure', 'Protein folding', 'ATP synthesis'],
+        correctAnswer: 1,
+        explanation: 'The fluid mosaic model shows the cell membrane as a phospholipid bilayer with embedded proteins.',
+        difficulty: 'easy',
+        topic: 'Cell Membrane'
+      },
+      {
+        id: 'bio181-m-q8',
+        question: 'During which phase of mitosis do chromosomes align at the cell equator?',
+        options: ['Prophase', 'Metaphase', 'Anaphase', 'Telophase'],
+        correctAnswer: 1,
+        explanation: 'Metaphase: chromosomes align at the metaphase plate (cell equator) before separation.',
+        difficulty: 'medium',
+        topic: 'Cell Division'
+      },
+      {
+        id: 'bio181-m-q9',
+        question: 'ATP is produced during glycolysis in the:',
+        options: ['Mitochondria', 'Cytoplasm', 'Nucleus', 'Chloroplast'],
+        correctAnswer: 1,
+        explanation: 'Glycolysis occurs in the cytoplasm and produces 2 ATP per glucose.',
+        difficulty: 'medium',
+        topic: 'Cellular Respiration'
+      },
+      {
+        id: 'bio181-m-q10',
+        question: 'A hypertonic solution causes a cell to:',
+        options: ['Swell', 'Shrink', 'Stay the same', 'Divide'],
+        correctAnswer: 1,
+        explanation: 'In hypertonic solution, water leaves the cell by osmosis, causing it to shrink (crenation).',
+        difficulty: 'medium',
+        topic: 'Osmosis'
+      }
+    ]
+  },
+
+  // ==================== CHM 116 - General Chemistry II ====================
+  {
+    id: 'chm116-midterm',
+    title: 'CHM 116 Midterm: Equilibrium & Kinetics',
+    courseId: 'chm116',
+    duration: '60',
+    passingScore: 7,
+    questions: [
+      {
+        id: 'chm116-m-q1',
+        question: 'For the reaction 2A + B ⇌ C, if [A] doubles, the reaction rate:',
+        options: ['Doubles', 'Quadruples', 'Stays same', 'Halves'],
+        correctAnswer: 1,
+        explanation: 'Rate = k[A]²[B]. Doubling [A] means (2)² = 4 times faster.',
+        difficulty: 'medium',
+        topic: 'Chemical Kinetics'
+      },
+      {
+        id: 'chm116-m-q2',
+        question: 'What is the expression for Kc for: N₂ + 3H₂ ⇌ 2NH₃?',
+        options: ['[NH₃]²/([N₂][H₂]³)', '[N₂][H₂]³/[NH₃]²', '[NH₃]/[N₂][H₂]', '2[NH₃]/[N₂]3[H₂]'],
+        correctAnswer: 0,
+        explanation: 'Kc = products/reactants with stoichiometric coefficients as exponents.',
+        difficulty: 'easy',
+        topic: 'Equilibrium'
+      },
+      {
+        id: 'chm116-m-q3',
+        question: 'Adding more reactant to a system at equilibrium will:',
+        options: ['Shift toward products', 'Shift toward reactants', 'No effect', 'Stop the reaction'],
+        correctAnswer: 0,
+        explanation: 'Le Chatelier\'s principle: the system shifts to consume added reactant (toward products).',
+        difficulty: 'easy',
+        topic: 'Le Chatelier\'s Principle'
+      },
+      {
+        id: 'chm116-m-q4',
+        question: 'A buffer solution resists pH changes because it contains:',
+        options: ['Strong acid only', 'Strong base only', 'Weak acid and its conjugate base', 'Pure water'],
+        correctAnswer: 2,
+        explanation: 'Buffers contain a weak acid/base pair that can absorb added H⁺ or OH⁻.',
+        difficulty: 'medium',
+        topic: 'Buffers'
+      },
+      {
+        id: 'chm116-m-q5',
+        question: 'The pH of a 0.001 M HCl solution is:',
+        options: ['1', '2', '3', '4'],
+        correctAnswer: 2,
+        explanation: 'HCl is strong acid: [H⁺] = 0.001 = 10⁻³. pH = -log(10⁻³) = 3.',
+        difficulty: 'easy',
+        topic: 'Acids and Bases'
+      },
+      {
+        id: 'chm116-m-q6',
+        question: 'Which has the highest entropy?',
+        options: ['Ice at 0°C', 'Water at 25°C', 'Steam at 100°C', 'All equal'],
+        correctAnswer: 2,
+        explanation: 'Gases have highest entropy (most disorder), then liquids, then solids.',
+        difficulty: 'easy',
+        topic: 'Thermodynamics'
+      },
+      {
+        id: 'chm116-m-q7',
+        question: 'A reaction is spontaneous when:',
+        options: ['ΔG > 0', 'ΔG < 0', 'ΔG = 0', 'ΔH > 0'],
+        correctAnswer: 1,
+        explanation: 'Negative Gibbs free energy (ΔG < 0) indicates a spontaneous process.',
+        difficulty: 'medium',
+        topic: 'Thermodynamics'
+      },
+      {
+        id: 'chm116-m-q8',
+        question: 'Half-life of a first-order reaction:',
+        options: ['Depends on initial concentration', 'Is constant', 'Increases with concentration', 'Is zero'],
+        correctAnswer: 1,
+        explanation: 't₁/₂ = 0.693/k for first-order reactions - independent of concentration.',
+        difficulty: 'medium',
+        topic: 'Kinetics'
+      },
+      {
+        id: 'chm116-m-q9',
+        question: 'At the equivalence point of a strong acid-strong base titration, pH is:',
+        options: ['< 7', '= 7', '> 7', 'Undefined'],
+        correctAnswer: 1,
+        explanation: 'Strong acid + strong base produces neutral salt + water. pH = 7.',
+        difficulty: 'medium',
+        topic: 'Titration'
+      },
+      {
+        id: 'chm116-m-q10',
+        question: 'If Q > K for a reaction:',
+        options: ['Reaction proceeds forward', 'Reaction proceeds backward', 'At equilibrium', 'Reaction stops'],
+        correctAnswer: 1,
+        explanation: 'When Q > K, there are too many products; reaction shifts left toward reactants.',
+        difficulty: 'medium',
+        topic: 'Equilibrium'
+      }
+    ]
+  },
+
+  // ==================== PHY 131 - University Physics II ====================
+  {
+    id: 'phy131-midterm',
+    title: 'PHY 131 Midterm: Electromagnetism',
+    courseId: 'phy131',
+    duration: '60',
+    passingScore: 7,
+    questions: [
+      {
+        id: 'phy131-m-q1',
+        question: 'Coulomb\'s law states that electrostatic force is proportional to:',
+        options: ['q₁q₂/r', 'q₁q₂/r²', 'q₁q₂·r', 'q₁q₂·r²'],
+        correctAnswer: 1,
+        explanation: 'F = kq₁q₂/r². Force is proportional to product of charges, inversely to distance squared.',
+        difficulty: 'easy',
+        topic: 'Electrostatics'
+      },
+      {
+        id: 'phy131-m-q2',
+        question: 'Electric field points:',
+        options: ['Away from positive charges', 'Toward positive charges', 'Parallel to charges', 'Has no direction'],
+        correctAnswer: 0,
+        explanation: 'Electric field points away from positive charges and toward negative charges.',
+        difficulty: 'easy',
+        topic: 'Electric Field'
+      },
+      {
+        id: 'phy131-m-q3',
+        question: 'The unit of electric potential is:',
+        options: ['Newton', 'Coulomb', 'Volt', 'Ampere'],
+        correctAnswer: 2,
+        explanation: 'Electric potential (voltage) is measured in Volts. 1 V = 1 J/C.',
+        difficulty: 'easy',
+        topic: 'Electric Potential'
+      },
+      {
+        id: 'phy131-m-q4',
+        question: 'Capacitance of a parallel plate capacitor increases when:',
+        options: ['Plate area decreases', 'Distance between plates increases', 'Dielectric constant increases', 'Charge decreases'],
+        correctAnswer: 2,
+        explanation: 'C = κε₀A/d. Capacitance increases with area (A), dielectric (κ), and decreases with distance (d).',
+        difficulty: 'medium',
+        topic: 'Capacitors'
+      },
+      {
+        id: 'phy131-m-q5',
+        question: 'Ohm\'s law relates:',
+        options: ['V = IR', 'P = IV', 'E = mc²', 'F = ma'],
+        correctAnswer: 0,
+        explanation: 'Ohm\'s law: V = IR. Voltage equals current times resistance.',
+        difficulty: 'easy',
+        topic: 'Circuits'
+      },
+      {
+        id: 'phy131-m-q6',
+        question: 'In a series circuit, total resistance:',
+        options: ['R = R₁ + R₂ + ...', '1/R = 1/R₁ + 1/R₂ + ...', 'R = R₁ × R₂', 'R = R₁/R₂'],
+        correctAnswer: 0,
+        explanation: 'Series: R_total = R₁ + R₂ + ... Parallel: 1/R_total = 1/R₁ + 1/R₂ + ...',
+        difficulty: 'easy',
+        topic: 'Circuits'
+      },
+      {
+        id: 'phy131-m-q7',
+        question: 'The magnetic force on a moving charge is:',
+        options: ['F = qE', 'F = qvB sin θ', 'F = kq₁q₂/r²', 'F = mg'],
+        correctAnswer: 1,
+        explanation: 'Magnetic force: F = qvB sin θ, where θ is the angle between v and B.',
+        difficulty: 'medium',
+        topic: 'Magnetism'
+      },
+      {
+        id: 'phy131-m-q8',
+        question: 'Faraday\'s law states that induced EMF depends on:',
+        options: ['Static magnetic field', 'Rate of change of magnetic flux', 'Electric field only', 'Temperature'],
+        correctAnswer: 1,
+        explanation: 'EMF = -dΦ/dt. Induced voltage is proportional to the rate of change of magnetic flux.',
+        difficulty: 'medium',
+        topic: 'Electromagnetic Induction'
+      },
+      {
+        id: 'phy131-m-q9',
+        question: 'Power dissipated in a resistor:',
+        options: ['P = V²/R', 'P = IR', 'P = V/I', 'P = R/V²'],
+        correctAnswer: 0,
+        explanation: 'P = IV = I²R = V²/R. All are equivalent forms.',
+        difficulty: 'medium',
+        topic: 'Power'
+      },
+      {
+        id: 'phy131-m-q10',
+        question: 'An LC circuit oscillates at frequency:',
+        options: ['f = 1/(2π√LC)', 'f = 2π√LC', 'f = LC', 'f = 1/LC'],
+        correctAnswer: 0,
+        explanation: 'LC oscillation frequency: f = 1/(2π√LC), or ω = 1/√LC.',
+        difficulty: 'hard',
+        topic: 'AC Circuits'
+      }
+    ]
+  },
+
+  // ==================== MAT 243 - Discrete Math ====================
+  {
+    id: 'mat243-midterm',
+    title: 'MAT 243 Midterm: Logic & Proofs',
+    courseId: 'mat243',
+    duration: '60',
+    passingScore: 7,
+    questions: [
+      {
+        id: 'mat243-m-q1',
+        question: 'The negation of "All students passed" is:',
+        options: ['All students failed', 'Some students passed', 'Some students failed', 'No students passed'],
+        correctAnswer: 2,
+        explanation: '¬(∀x P(x)) ≡ ∃x ¬P(x). "Not all passed" = "At least one failed".',
+        difficulty: 'medium',
+        topic: 'Logic'
+      },
+      {
+        id: 'mat243-m-q2',
+        question: 'p → q is logically equivalent to:',
+        options: ['q → p', '¬p ∨ q', 'p ∧ q', '¬p → ¬q'],
+        correctAnswer: 1,
+        explanation: 'p → q ≡ ¬p ∨ q. "If p then q" = "Not p or q".',
+        difficulty: 'medium',
+        topic: 'Logic'
+      },
+      {
+        id: 'mat243-m-q3',
+        question: 'How many subsets does a set with 5 elements have?',
+        options: ['5', '10', '25', '32'],
+        correctAnswer: 3,
+        explanation: 'A set with n elements has 2ⁿ subsets. 2⁵ = 32.',
+        difficulty: 'easy',
+        topic: 'Set Theory'
+      },
+      {
+        id: 'mat243-m-q4',
+        question: 'In proof by contradiction, we assume:',
+        options: ['The statement is true', 'The negation is true', 'Both true and false', 'Nothing'],
+        correctAnswer: 1,
+        explanation: 'Assume the negation, derive a contradiction, conclude the original statement is true.',
+        difficulty: 'medium',
+        topic: 'Proof Techniques'
+      },
+      {
+        id: 'mat243-m-q5',
+        question: 'The number of ways to arrange n distinct objects is:',
+        options: ['n', 'n²', 'n!', '2ⁿ'],
+        correctAnswer: 2,
+        explanation: 'n! (n factorial) = n × (n-1) × ... × 2 × 1 permutations.',
+        difficulty: 'easy',
+        topic: 'Combinatorics'
+      },
+      {
+        id: 'mat243-m-q6',
+        question: 'C(n, r) = n!/[r!(n-r)!] gives the number of:',
+        options: ['Permutations', 'Combinations', 'Functions', 'Relations'],
+        correctAnswer: 1,
+        explanation: 'C(n, r) counts combinations (selections where order doesn\'t matter).',
+        difficulty: 'easy',
+        topic: 'Combinatorics'
+      },
+      {
+        id: 'mat243-m-q7',
+        question: 'A relation R is an equivalence relation if it is:',
+        options: ['Reflexive only', 'Symmetric only', 'Reflexive, symmetric, and transitive', 'Antisymmetric'],
+        correctAnswer: 2,
+        explanation: 'Equivalence relation requires all three: reflexive, symmetric, transitive.',
+        difficulty: 'medium',
+        topic: 'Relations'
+      },
+      {
+        id: 'mat243-m-q8',
+        question: 'In strong induction, we assume P(k) holds for:',
+        options: ['k only', 'All values ≤ k', 'k+1 only', 'No values'],
+        correctAnswer: 1,
+        explanation: 'Strong induction assumes P(1), P(2), ..., P(k) are all true to prove P(k+1).',
+        difficulty: 'medium',
+        topic: 'Induction'
+      },
+      {
+        id: 'mat243-m-q9',
+        question: 'A function f: A → B is bijective if it is:',
+        options: ['Injective only', 'Surjective only', 'Both injective and surjective', 'Neither'],
+        correctAnswer: 2,
+        explanation: 'Bijective = one-to-one (injective) AND onto (surjective).',
+        difficulty: 'medium',
+        topic: 'Functions'
+      },
+      {
+        id: 'mat243-m-q10',
+        question: 'The recurrence aₙ = aₙ₋₁ + aₙ₋₂ with a₁=a₂=1 defines:',
+        options: ['Powers of 2', 'Fibonacci sequence', 'Factorial', 'Arithmetic sequence'],
+        correctAnswer: 1,
+        explanation: 'Fibonacci: each term is the sum of the two preceding terms, starting with 1, 1.',
+        difficulty: 'easy',
+        topic: 'Recurrences'
+      }
+    ]
+  },
+
+  // ==================== CSE 330 - Operating Systems ====================
+  {
+    id: 'cse330-midterm',
+    title: 'CSE 330 Midterm: OS Concepts',
+    courseId: 'cse330',
+    duration: '75',
+    passingScore: 7,
+    questions: [
+      {
+        id: 'cse330-m-q1',
+        question: 'The OS component that decides which process runs next is the:',
+        options: ['Memory manager', 'Scheduler', 'File system', 'Device driver'],
+        correctAnswer: 1,
+        explanation: 'The scheduler (part of the kernel) decides CPU allocation among processes.',
+        difficulty: 'easy',
+        topic: 'Process Management'
+      },
+      {
+        id: 'cse330-m-q2',
+        question: 'A process in the blocked state is waiting for:',
+        options: ['CPU time', 'An I/O event or resource', 'Memory', 'User input only'],
+        correctAnswer: 1,
+        explanation: 'Blocked processes wait for I/O completion or a resource to become available.',
+        difficulty: 'easy',
+        topic: 'Process States'
+      },
+      {
+        id: 'cse330-m-q3',
+        question: 'Threads within the same process share:',
+        options: ['Stack', 'Registers', 'Address space and open files', 'Nothing'],
+        correctAnswer: 2,
+        explanation: 'Threads share the process\'s address space, open files, and global variables. Each has its own stack and registers.',
+        difficulty: 'medium',
+        topic: 'Threads'
+      },
+      {
+        id: 'cse330-m-q4',
+        question: 'Deadlock requires all four conditions: mutual exclusion, hold and wait, no preemption, and:',
+        options: ['Starvation', 'Circular wait', 'Priority inversion', 'Race condition'],
+        correctAnswer: 1,
+        explanation: 'All four Coffman conditions are needed: mutual exclusion, hold and wait, no preemption, circular wait.',
+        difficulty: 'medium',
+        topic: 'Deadlock'
+      },
+      {
+        id: 'cse330-m-q5',
+        question: 'Virtual memory allows processes to use more memory than physically available using:',
+        options: ['CPU registers', 'Paging/swapping to disk', 'Network storage', 'Cache only'],
+        correctAnswer: 1,
+        explanation: 'Virtual memory uses disk as an extension of RAM, swapping pages between memory and disk.',
+        difficulty: 'medium',
+        topic: 'Virtual Memory'
+      },
+      {
+        id: 'cse330-m-q6',
+        question: 'A page fault occurs when:',
+        options: ['Memory is full', 'The requested page is not in physical memory', 'CPU overheats', 'Disk fails'],
+        correctAnswer: 1,
+        explanation: 'Page fault: the required page is not in RAM and must be fetched from disk.',
+        difficulty: 'medium',
+        topic: 'Virtual Memory'
+      },
+      {
+        id: 'cse330-m-q7',
+        question: 'FIFO page replacement evicts:',
+        options: ['Most recently used page', 'Oldest page in memory', 'Random page', 'Least frequently used'],
+        correctAnswer: 1,
+        explanation: 'FIFO (First-In-First-Out) removes the page that has been in memory the longest.',
+        difficulty: 'easy',
+        topic: 'Page Replacement'
+      },
+      {
+        id: 'cse330-m-q8',
+        question: 'A semaphore initialized to 1 acts like a:',
+        options: ['Counter', 'Mutex (mutual exclusion lock)', 'Barrier', 'Condition variable'],
+        correctAnswer: 1,
+        explanation: 'Binary semaphore (value 0 or 1) functions as a mutex for critical section protection.',
+        difficulty: 'medium',
+        topic: 'Synchronization'
+      },
+      {
+        id: 'cse330-m-q9',
+        question: 'Round-robin scheduling gives each process:',
+        options: ['Infinite time', 'A fixed time quantum', 'Priority-based time', 'No CPU time'],
+        correctAnswer: 1,
+        explanation: 'Round-robin assigns a time quantum (slice) to each process in turn.',
+        difficulty: 'easy',
+        topic: 'Scheduling'
+      },
+      {
+        id: 'cse330-m-q10',
+        question: 'Internal fragmentation occurs when:',
+        options: ['Allocated memory blocks are larger than needed', 'Free memory is split into small pieces', 'Disk is full', 'CPU is overloaded'],
+        correctAnswer: 0,
+        explanation: 'Internal fragmentation: wasted space inside allocated blocks. External: free space split into unusable pieces.',
+        difficulty: 'medium',
+        topic: 'Memory Management'
+      }
+    ]
+  },
+
+  // ==================== MAT 267 - Calculus III ====================
+  {
+    id: 'mat267-midterm',
+    title: 'MAT 267 Midterm: Multivariable Calculus',
+    courseId: 'mat267',
+    duration: '60',
+    passingScore: 7,
+    questions: [
+      {
+        id: 'mat267-m-q1',
+        question: 'The partial derivative ∂f/∂x treats which variable as constant?',
+        options: ['x', 'y', 'Both', 'Neither'],
+        correctAnswer: 1,
+        explanation: 'When taking ∂f/∂x, treat y (and other variables) as constants.',
+        difficulty: 'easy',
+        topic: 'Partial Derivatives'
+      },
+      {
+        id: 'mat267-m-q2',
+        question: 'The gradient ∇f points in the direction of:',
+        options: ['Minimum decrease', 'Maximum increase', 'No change', 'Random direction'],
+        correctAnswer: 1,
+        explanation: 'The gradient points in the direction of steepest ascent (maximum rate of increase).',
+        difficulty: 'medium',
+        topic: 'Gradient'
+      },
+      {
+        id: 'mat267-m-q3',
+        question: 'To find local extrema of f(x,y), we set:',
+        options: ['f = 0', '∇f = 0 (critical points)', 'f > 0', 'f < 0'],
+        correctAnswer: 1,
+        explanation: 'Critical points occur where ∇f = 0 (both partial derivatives equal zero).',
+        difficulty: 'medium',
+        topic: 'Optimization'
+      },
+      {
+        id: 'mat267-m-q4',
+        question: 'The double integral ∬R dA gives:',
+        options: ['Volume under surface', 'Area of region R', 'Perimeter', 'None'],
+        correctAnswer: 1,
+        explanation: '∬R 1 dA = Area of R. ∬R f(x,y) dA gives volume under z = f(x,y) over R.',
+        difficulty: 'medium',
+        topic: 'Double Integrals'
+      },
+      {
+        id: 'mat267-m-q5',
+        question: 'In cylindrical coordinates, the Jacobian for dV is:',
+        options: ['1', 'r', 'r²', 'ρ² sin φ'],
+        correctAnswer: 1,
+        explanation: 'Cylindrical: dV = r dr dθ dz. The Jacobian is r.',
+        difficulty: 'medium',
+        topic: 'Triple Integrals'
+      },
+      {
+        id: 'mat267-m-q6',
+        question: 'A line integral ∫C F·dr is path independent if F is:',
+        options: ['Zero', 'Conservative (F = ∇φ)', 'Constant', 'Perpendicular to path'],
+        correctAnswer: 1,
+        explanation: 'Conservative fields have path-independent line integrals and are gradients of potential functions.',
+        difficulty: 'hard',
+        topic: 'Line Integrals'
+      },
+      {
+        id: 'mat267-m-q7',
+        question: 'Green\'s theorem relates:',
+        options: ['Volume to surface integral', 'Line integral to double integral', 'Triple to double integral', 'None'],
+        correctAnswer: 1,
+        explanation: 'Green\'s theorem: ∮C (P dx + Q dy) = ∬R (∂Q/∂x - ∂P/∂y) dA',
+        difficulty: 'hard',
+        topic: 'Vector Calculus'
+      },
+      {
+        id: 'mat267-m-q8',
+        question: 'The divergence of a vector field F measures:',
+        options: ['Rotation', 'Expansion/contraction (source/sink)', 'Direction', 'Magnitude only'],
+        correctAnswer: 1,
+        explanation: 'div F = ∇·F measures how much the field expands (positive) or contracts (negative) at a point.',
+        difficulty: 'medium',
+        topic: 'Divergence'
+      },
+      {
+        id: 'mat267-m-q9',
+        question: 'The curl of a vector field measures:',
+        options: ['Stretching', 'Rotation', 'Compression', 'Speed'],
+        correctAnswer: 1,
+        explanation: 'curl F = ∇×F measures the rotation or circulation of the field around a point.',
+        difficulty: 'medium',
+        topic: 'Curl'
+      },
+      {
+        id: 'mat267-m-q10',
+        question: 'To change the order of integration in a double integral:',
+        options: ['Just swap dx and dy', 'Redraw the region and find new limits', 'Multiply by -1', 'Not possible'],
+        correctAnswer: 1,
+        explanation: 'Changing order requires re-analyzing the region to determine new limits of integration.',
+        difficulty: 'medium',
+        topic: 'Double Integrals'
+      }
+    ]
+  },
+
+  // ==================== PHY 241 - University Physics III ====================
+  {
+    id: 'phy241-midterm',
+    title: 'PHY 241 Midterm: Waves & Optics',
+    courseId: 'phy241',
+    duration: '60',
+    passingScore: 7,
+    questions: [
+      {
+        id: 'phy241-m-q1',
+        question: 'The speed of light in vacuum is approximately:',
+        options: ['3 × 10⁶ m/s', '3 × 10⁸ m/s', '3 × 10¹⁰ m/s', '3 × 10⁵ m/s'],
+        correctAnswer: 1,
+        explanation: 'c = 3 × 10⁸ m/s ≈ 300,000 km/s in vacuum.',
+        difficulty: 'easy',
+        topic: 'Light'
+      },
+      {
+        id: 'phy241-m-q2',
+        question: 'In the double-slit experiment, bright fringes occur when path difference is:',
+        options: ['mλ (m = 0, 1, 2...)', '(m + ½)λ', 'Random', '0 only'],
+        correctAnswer: 0,
+        explanation: 'Constructive interference (bright) when path difference = mλ. Destructive (dark) when = (m + ½)λ.',
+        difficulty: 'medium',
+        topic: 'Interference'
+      },
+      {
+        id: 'phy241-m-q3',
+        question: 'Snell\'s law relates:',
+        options: ['n₁ sin θ₁ = n₂ sin θ₂', 'n₁ cos θ₁ = n₂ cos θ₂', 'n₁ = n₂', 'θ₁ = θ₂'],
+        correctAnswer: 0,
+        explanation: 'Snell\'s law: n₁ sin θ₁ = n₂ sin θ₂ for light passing between media.',
+        difficulty: 'easy',
+        topic: 'Refraction'
+      },
+      {
+        id: 'phy241-m-q4',
+        question: 'Total internal reflection occurs when:',
+        options: ['Light goes from less to more dense medium', 'Angle exceeds critical angle in denser medium', 'Light is absorbed', 'At all angles'],
+        correctAnswer: 1,
+        explanation: 'TIR occurs when light in a denser medium hits the boundary at an angle greater than the critical angle.',
+        difficulty: 'medium',
+        topic: 'Refraction'
+      },
+      {
+        id: 'phy241-m-q5',
+        question: 'For a converging lens, a real image is formed when the object is:',
+        options: ['Inside the focal point', 'At the focal point', 'Beyond the focal point', 'At infinity only'],
+        correctAnswer: 2,
+        explanation: 'Real, inverted images form when object is beyond the focal point of a converging lens.',
+        difficulty: 'medium',
+        topic: 'Lenses'
+      },
+      {
+        id: 'phy241-m-q6',
+        question: 'The thin lens equation is:',
+        options: ['1/f = 1/do + 1/di', 'f = do + di', 'f = do × di', 'f = do - di'],
+        correctAnswer: 0,
+        explanation: '1/f = 1/do + 1/di, where f = focal length, do = object distance, di = image distance.',
+        difficulty: 'easy',
+        topic: 'Lenses'
+      },
+      {
+        id: 'phy241-m-q7',
+        question: 'Single-slit diffraction produces a central maximum that is:',
+        options: ['Same width as others', 'Twice as wide as secondary maxima', 'Narrower than others', 'Absent'],
+        correctAnswer: 1,
+        explanation: 'The central maximum is twice as wide as the secondary maxima in single-slit diffraction.',
+        difficulty: 'medium',
+        topic: 'Diffraction'
+      },
+      {
+        id: 'phy241-m-q8',
+        question: 'Polarized light has electric field oscillating in:',
+        options: ['All directions', 'One plane', 'Circular pattern only', 'No oscillation'],
+        correctAnswer: 1,
+        explanation: 'Polarized light has E-field confined to one plane. Unpolarized has random orientations.',
+        difficulty: 'easy',
+        topic: 'Polarization'
+      },
+      {
+        id: 'phy241-m-q9',
+        question: 'The Doppler effect for light causes:',
+        options: ['Redshift when source approaches', 'Blueshift when source recedes', 'Redshift when source recedes', 'No color change'],
+        correctAnswer: 2,
+        explanation: 'Receding source → longer wavelength (redshift). Approaching → shorter wavelength (blueshift).',
+        difficulty: 'medium',
+        topic: 'Doppler Effect'
+      },
+      {
+        id: 'phy241-m-q10',
+        question: 'Resolution of optical instruments is limited by:',
+        options: ['Diffraction', 'Lens material only', 'Temperature', 'Humidity'],
+        correctAnswer: 0,
+        explanation: 'Diffraction limits resolution. Smaller apertures cause more diffraction, reducing sharpness.',
+        difficulty: 'medium',
+        topic: 'Resolution'
+      }
+    ]
+  },
+
+  // ==================== MAT 275 - Differential Equations ====================
+  {
+    id: 'mat275-midterm',
+    title: 'MAT 275 Midterm: Differential Equations',
+    courseId: 'mat275',
+    duration: '60',
+    passingScore: 7,
+    questions: [
+      {
+        id: 'mat275-m-q1',
+        question: 'A first-order ODE is separable if it can be written as:',
+        options: ['dy/dx = f(x) + g(y)', 'dy/dx = f(x)g(y)', 'dy/dx = f(x)/g(y) where g≠0', 'Both B and C'],
+        correctAnswer: 3,
+        explanation: 'Separable: dy/g(y) = f(x)dx. Variables can be separated to opposite sides.',
+        difficulty: 'medium',
+        topic: 'First-Order ODEs'
+      },
+      {
+        id: 'mat275-m-q2',
+        question: 'The integrating factor for y\' + P(x)y = Q(x) is:',
+        options: ['e^∫P(x)dx', 'e^∫Q(x)dx', 'P(x)', '∫P(x)dx'],
+        correctAnswer: 0,
+        explanation: 'Integrating factor μ(x) = e^∫P(x)dx makes the left side a perfect derivative.',
+        difficulty: 'medium',
+        topic: 'Linear ODEs'
+      },
+      {
+        id: 'mat275-m-q3',
+        question: 'The general solution to y\'\' + y = 0 is:',
+        options: ['y = Ae^x + Be^-x', 'y = A cos x + B sin x', 'y = Ax + B', 'y = Ae^x'],
+        correctAnswer: 1,
+        explanation: 'Characteristic equation r² + 1 = 0 → r = ±i. Complex roots give sin and cos solutions.',
+        difficulty: 'medium',
+        topic: 'Second-Order ODEs'
+      },
+      {
+        id: 'mat275-m-q4',
+        question: 'For y\'\' - 4y = 0, the characteristic roots are:',
+        options: ['r = ±1', 'r = ±2', 'r = ±2i', 'r = 0, 4'],
+        correctAnswer: 1,
+        explanation: 'r² - 4 = 0 → r² = 4 → r = ±2. Solution: y = Ae^2x + Be^-2x.',
+        difficulty: 'easy',
+        topic: 'Second-Order ODEs'
+      },
+      {
+        id: 'mat275-m-q5',
+        question: 'Undetermined coefficients is used for equations with:',
+        options: ['Variable coefficients', 'Constant coefficients and specific forcing functions', 'Nonlinear terms', 'Any ODE'],
+        correctAnswer: 1,
+        explanation: 'Undetermined coefficients works for constant-coefficient ODEs with forcing functions like polynomials, exponentials, sin, cos.',
+        difficulty: 'medium',
+        topic: 'Nonhomogeneous ODEs'
+      },
+      {
+        id: 'mat275-m-q6',
+        question: 'The Laplace transform of f\'(t) is:',
+        options: ['sF(s)', 'sF(s) - f(0)', 'F(s)/s', 'f(0)'],
+        correctAnswer: 1,
+        explanation: 'L{f\'(t)} = sF(s) - f(0). Derivatives become algebraic operations.',
+        difficulty: 'medium',
+        topic: 'Laplace Transforms'
+      },
+      {
+        id: 'mat275-m-q7',
+        question: 'L{e^at} equals:',
+        options: ['1/(s-a)', '1/(s+a)', 's/(s-a)', 'a/s'],
+        correctAnswer: 0,
+        explanation: 'L{e^at} = 1/(s-a) for s > a. This is a fundamental Laplace transform.',
+        difficulty: 'easy',
+        topic: 'Laplace Transforms'
+      },
+      {
+        id: 'mat275-m-q8',
+        question: 'A system of ODEs dx/dt = Ax has solutions involving:',
+        options: ['Eigenvalues and eigenvectors of A', 'Determinant only', 'Trace only', 'Random vectors'],
+        correctAnswer: 0,
+        explanation: 'Solutions are x(t) = Σ cᵢe^λᵢt vᵢ where λᵢ are eigenvalues and vᵢ eigenvectors.',
+        difficulty: 'hard',
+        topic: 'Systems of ODEs'
+      },
+      {
+        id: 'mat275-m-q9',
+        question: 'The equilibrium of y\' = f(y) is stable if:',
+        options: ['f\'(y*) > 0', 'f\'(y*) < 0', 'f\'(y*) = 0', 'f(y*) > 0'],
+        correctAnswer: 1,
+        explanation: 'At equilibrium y*, stability requires f\'(y*) < 0 (perturbations decay back to equilibrium).',
+        difficulty: 'medium',
+        topic: 'Stability'
+      },
+      {
+        id: 'mat275-m-q10',
+        question: 'The Wronskian of two solutions y₁, y₂ is used to check:',
+        options: ['Stability', 'Linear independence', 'Convergence', 'Boundedness'],
+        correctAnswer: 1,
+        explanation: 'W(y₁, y₂) ≠ 0 confirms the solutions are linearly independent (form a fundamental set).',
+        difficulty: 'medium',
+        topic: 'Second-Order ODEs'
+      }
+    ]
   }
 ];
 
