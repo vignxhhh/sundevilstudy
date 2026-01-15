@@ -6,6 +6,8 @@ import { BookOpen, Lightbulb, Volume2, ChevronRight, PlayCircle, Users, Award, Z
 import { ThemeToggle } from '@/components/ThemeToggle';
 import CourseSearch from '@/components/CourseSearch';
 import DevilLogo from '@/components/DevilLogo';
+import StudyStreakBanner from '@/components/StudyStreakBanner';
+import AnimatedCounter from '@/components/AnimatedCounter';
 
 const Index = () => {
   const navigate = useNavigate();
@@ -111,15 +113,21 @@ const Index = () => {
             {/* Stats */}
             <div className="grid grid-cols-4 gap-6 mt-16 max-w-2xl mx-auto">
               <div className="text-center">
-                <div className="text-3xl font-bold text-primary">{courses.length}</div>
+                <div className="text-3xl font-bold text-primary">
+                  <AnimatedCounter end={courses.length} duration={1500} />
+                </div>
                 <div className="text-sm text-muted-foreground">Courses</div>
               </div>
               <div className="text-center">
-                <div className="text-3xl font-bold text-primary">{totalLessons}+</div>
+                <div className="text-3xl font-bold text-primary">
+                  <AnimatedCounter end={totalLessons} duration={2000} suffix="+" />
+                </div>
                 <div className="text-sm text-muted-foreground">Lessons</div>
               </div>
               <div className="text-center">
-                <div className="text-3xl font-bold text-primary">500+</div>
+                <div className="text-3xl font-bold text-primary">
+                  <AnimatedCounter end={500} duration={1800} suffix="+" />
+                </div>
                 <div className="text-sm text-muted-foreground">Flashcards</div>
               </div>
               <div className="text-center">
@@ -128,6 +136,13 @@ const Index = () => {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Study Streak Banner */}
+      <section className="py-4">
+        <div className="container mx-auto px-4">
+          <StudyStreakBanner className="max-w-4xl mx-auto" />
         </div>
       </section>
 
