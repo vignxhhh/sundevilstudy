@@ -38,6 +38,20 @@ export const subjects: Subject[] = [
     color: 'from-amber-500 to-orange-600',
     icon: '{ }',
     description: 'Programming and computer science fundamentals'
+  },
+  {
+    id: 'mae',
+    name: 'Mechanical & Aerospace',
+    color: 'from-slate-500 to-zinc-600',
+    icon: '⚙',
+    description: 'Mechanical and aerospace engineering fundamentals'
+  },
+  {
+    id: 'iee',
+    name: 'Industrial Engineering',
+    color: 'from-cyan-500 to-teal-600',
+    icon: '📊',
+    description: 'Industrial systems and operations engineering'
   }
 ];
 
@@ -3288,7 +3302,7 @@ const baseCourses: Course[] = [
   }
 ];
 
-// Helper function to merge courses, keeping the one with more content for duplicate IDs
+// Helper function to merge courses, combining content from duplicates
 const mergeCourses = (...courseLists: Course[][]): Course[] => {
   const courseMap = new Map<string, Course>();
   
@@ -3298,15 +3312,41 @@ const mergeCourses = (...courseLists: Course[][]): Course[] => {
       if (!existing) {
         courseMap.set(course.id, course);
       } else {
-        // Keep the one with more lessons
-        const existingLessons = existing.chapters.reduce((acc, ch) => 
-          acc + ch.topics.reduce((a, t) => a + t.lessons.length, 0), 0);
-        const newLessons = course.chapters.reduce((acc, ch) => 
-          acc + ch.topics.reduce((a, t) => a + t.lessons.length, 0), 0);
+        // Merge chapters from both courses
+        const existingChapterIds = new Set(existing.chapters.map(ch => ch.id));
+        const mergedChapters = [...existing.chapters];
         
-        if (newLessons > existingLessons) {
-          courseMap.set(course.id, course);
+        for (const chapter of course.chapters) {
+          if (!existingChapterIds.has(chapter.id)) {
+            mergedChapters.push(chapter);
+          } else {
+            // Merge topics within the same chapter
+            const existingChapter = mergedChapters.find(ch => ch.id === chapter.id);
+            if (existingChapter) {
+              const existingTopicIds = new Set(existingChapter.topics.map(t => t.id));
+              for (const topic of chapter.topics) {
+                if (!existingTopicIds.has(topic.id)) {
+                  existingChapter.topics.push(topic);
+                } else {
+                  // Merge lessons within the same topic
+                  const existingTopic = existingChapter.topics.find(t => t.id === topic.id);
+                  if (existingTopic) {
+                    const existingLessonIds = new Set(existingTopic.lessons.map(l => l.id));
+                    for (const lesson of topic.lessons) {
+                      if (!existingLessonIds.has(lesson.id)) {
+                        existingTopic.lessons.push(lesson);
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
+        
+        // Sort chapters by number
+        mergedChapters.sort((a, b) => a.number - b.number);
+        courseMap.set(course.id, { ...existing, chapters: mergedChapters });
       }
     }
   }
@@ -3314,7 +3354,7 @@ const mergeCourses = (...courseLists: Course[][]): Course[] => {
   return Array.from(courseMap.values());
 };
 
-// Merge all courses from different data files, removing duplicates
+// Merge all courses from different data files, combining duplicates
 export const courses: Course[] = mergeCourses(baseCourses, additionalCourses, extendedCourses, expandedCourses);
 
 // Export helper functions
