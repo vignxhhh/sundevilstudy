@@ -2,6 +2,7 @@ import { Course, Subject } from '@/types/course';
 import { additionalCourses } from './additionalCourses';
 import { extendedCourses } from './moreCourses';
 import { expandedCourses } from './expandedCourses';
+import { engineeringCourses } from './engineeringCourses';
 
 export const subjects: Subject[] = [
   {
@@ -3355,7 +3356,7 @@ const mergeCourses = (...courseLists: Course[][]): Course[] => {
 };
 
 // Merge all courses from different data files, combining duplicates
-export const courses: Course[] = mergeCourses(baseCourses, additionalCourses, extendedCourses, expandedCourses);
+export const courses: Course[] = mergeCourses(baseCourses, additionalCourses, extendedCourses, expandedCourses, engineeringCourses);
 
 // Export helper functions
 export const getCoursesBySubject = (subjectId: string) => 

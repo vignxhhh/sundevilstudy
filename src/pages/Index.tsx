@@ -156,7 +156,7 @@ const Index = () => {
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-3 lg:grid-cols-5 max-w-6xl mx-auto">
+          <div className="grid gap-6 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 max-w-7xl mx-auto">
             {subjects.map(subject => {
               const subjectCourses = courses.filter(c => c.subject === subject.id);
               const totalSubjectLessons = subjectCourses.reduce((acc, course) => 

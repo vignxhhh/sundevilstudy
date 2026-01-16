@@ -423,7 +423,7 @@ export const engineeringCourses: Course[] = [
                     formulaBoxes: [
                       { formula: 'P(A∩B) = P(A|B)P(B)', description: 'Multiplication rule', highlight: true },
                       { formula: 'P(A|B) = P(A∩B)/P(B)', description: 'Conditional probability', highlight: true },
-                      { formula: 'P(A\'') = 1 - P(A)', description: 'Complement rule', highlight: false }
+                      { formula: "P(A') = 1 - P(A)", description: 'Complement rule', highlight: false }
                     ],
                     explanation: 'Master these fundamental rules to solve complex probability problems.'
                   }

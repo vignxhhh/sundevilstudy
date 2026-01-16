@@ -23,6 +23,8 @@ import heroPhysics from '@/assets/hero-physics.jpg';
 import heroChemistry from '@/assets/hero-chemistry.jpg';
 import heroBiology from '@/assets/hero-biology.jpg';
 import heroCse from '@/assets/hero-cse.jpg';
+import heroMae from '@/assets/hero-mae.jpg';
+import heroIee from '@/assets/hero-iee.jpg';
 
 // Subject-specific images mapping
 const subjectImages: Record<string, string> = {
@@ -30,7 +32,9 @@ const subjectImages: Record<string, string> = {
   physics: heroPhysics,
   chemistry: heroChemistry,
   biology: heroBiology,
-  cse: heroCse
+  cse: heroCse,
+  mae: heroMae,
+  iee: heroIee
 };
 
 // Study modes
@@ -75,7 +79,9 @@ const syllabusLinks: Record<string, string> = {
   'physics': 'https://physics.asu.edu/academics/courses',
   'chemistry': 'https://chemistry.biochem.asu.edu/academics/courses',
   'biology': 'https://sols.asu.edu/academics/courses',
-  'cse': 'https://cidse.engineering.asu.edu/academics/undergraduate/courses'
+  'cse': 'https://cidse.engineering.asu.edu/academics/undergraduate/courses',
+  'mae': 'https://semte.engineering.asu.edu/mechanical-engineering/',
+  'iee': 'https://scai.engineering.asu.edu/industrial-engineering/'
 };
 
 const Subject = () => {
