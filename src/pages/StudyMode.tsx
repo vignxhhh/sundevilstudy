@@ -509,6 +509,7 @@ const StudyMode = () => {
                         size="icon"
                         className="text-white hover:bg-white/20"
                         onClick={stopSpeaking}
+                        title="Stop"
                       >
                         <Square className="h-5 w-5" />
                       </Button>
@@ -517,13 +518,15 @@ const StudyMode = () => {
                         size="icon"
                         className="text-white hover:bg-white/20"
                         onClick={() => {
-                          stopSpeaking();
-                          if (currentAudioLesson !== null) {
-                            setTimeout(() => speakLesson(currentAudioLesson), 100);
+                          if (currentAudioLesson !== null && currentAudioLesson > 0) {
+                            stopSpeaking();
+                            setTimeout(() => speakLesson(currentAudioLesson - 1), 100);
                           }
                         }}
+                        disabled={currentAudioLesson === null || currentAudioLesson === 0}
+                        title="Previous"
                       >
-                        <RotateCcw className="h-5 w-5" />
+                        <SkipBack className="h-5 w-5" />
                       </Button>
                     </div>
                     
@@ -539,8 +542,43 @@ const StudyMode = () => {
                       )}
                     </Button>
                     
-                    {/* Volume Control */}
                     <div className="flex items-center gap-2">
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="text-white hover:bg-white/20"
+                        onClick={() => {
+                          if (currentAudioLesson !== null && currentAudioLesson < allLessons.length - 1) {
+                            stopSpeaking();
+                            setTimeout(() => speakLesson(currentAudioLesson + 1), 100);
+                          }
+                        }}
+                        disabled={currentAudioLesson === null || currentAudioLesson >= allLessons.length - 1}
+                        title="Next"
+                      >
+                        <SkipForward className="h-5 w-5" />
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="text-white hover:bg-white/20"
+                        onClick={() => {
+                          stopSpeaking();
+                          if (currentAudioLesson !== null) {
+                            setTimeout(() => speakLesson(currentAudioLesson), 100);
+                          }
+                        }}
+                        title="Restart"
+                      >
+                        <RotateCcw className="h-5 w-5" />
+                      </Button>
+                    </div>
+                  </div>
+                  
+                  {/* Volume & Speed Controls */}
+                  <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4 p-4 bg-white/5 rounded-xl">
+                    {/* Volume Control */}
+                    <div className="flex items-center gap-3">
                       <button 
                         className="p-2 hover:bg-white/10 rounded-lg transition-colors"
                         onClick={() => setVolume(v => v === 0 ? 0.8 : 0)}
@@ -558,32 +596,32 @@ const StudyMode = () => {
                         step="0.05"
                         value={volume}
                         onChange={(e) => setVolume(parseFloat(e.target.value))}
-                        className="w-20 h-1 bg-white/20 rounded-lg appearance-none cursor-pointer accent-primary"
+                        className="w-24 h-2 bg-white/20 rounded-lg appearance-none cursor-pointer"
                         style={{
                           background: `linear-gradient(to right, hsl(var(--primary)) 0%, hsl(var(--primary)) ${volume * 100}%, rgba(255,255,255,0.2) ${volume * 100}%, rgba(255,255,255,0.2) 100%)`
                         }}
                       />
-                      <span className="text-white/60 text-xs w-8">{Math.round(volume * 100)}%</span>
+                      <span className="text-white/60 text-sm w-10">{Math.round(volume * 100)}%</span>
                     </div>
-                  </div>
-                  
-                  {/* Speed Control */}
-                  <div className="mt-4 flex items-center justify-center gap-4">
-                    <span className="text-white/50 text-xs">Speed:</span>
-                    {[0.75, 1, 1.25, 1.5, 2].map((rate) => (
-                      <button
-                        key={rate}
-                        className={cn(
-                          "px-3 py-1 rounded-full text-xs font-medium transition-all",
-                          speechRate === rate 
-                            ? "bg-primary text-white" 
-                            : "bg-white/10 text-white/70 hover:bg-white/20"
-                        )}
-                        onClick={() => handleRateChange(rate)}
-                      >
-                        {rate}x
-                      </button>
-                    ))}
+                    
+                    {/* Speed Control */}
+                    <div className="flex items-center gap-2">
+                      <span className="text-white/50 text-sm mr-2">Speed:</span>
+                      {[0.75, 1, 1.25, 1.5, 2].map((rate) => (
+                        <button
+                          key={rate}
+                          className={cn(
+                            "px-3 py-1.5 rounded-full text-sm font-medium transition-all",
+                            speechRate === rate 
+                              ? "bg-primary text-white shadow-lg" 
+                              : "bg-white/10 text-white/70 hover:bg-white/20"
+                          )}
+                          onClick={() => handleRateChange(rate)}
+                        >
+                          {rate}x
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 </CardContent>
               </Card>

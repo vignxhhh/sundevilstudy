@@ -80,7 +80,7 @@ export interface Course {
   id: string;
   title: string;
   code: string;
-  subject: 'math' | 'physics' | 'chemistry' | 'biology' | 'cse';
+  subject: 'math' | 'physics' | 'chemistry' | 'biology' | 'cse' | 'mae' | 'iee';
   description: string;
   chapters: Chapter[];
   practiceTests?: PracticeTest[];
