@@ -1,4 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom';
+import { useMemo, useState } from 'react';
 import { subjects, courses } from '@/data/courses';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -8,21 +9,20 @@ import CourseSearch from '@/components/CourseSearch';
 import DevilLogo from '@/components/DevilLogo';
 import StudyStreakBanner from '@/components/StudyStreakBanner';
 import AnimatedCounter from '@/components/AnimatedCounter';
+import SubjectPickerDialog from '@/components/SubjectPickerDialog';
 
 const Index = () => {
   const navigate = useNavigate();
-  
+  const [subjectPickerOpen, setSubjectPickerOpen] = useState(false);
+
   const handleGetStarted = () => {
     navigate(`/subject/${subjects[0]?.id || 'math'}`);
   };
-  
+
   const handleStartLearning = () => {
-    const firstCourse = courses[0];
-    if (firstCourse) {
-      navigate(`/course/${firstCourse.id}`);
-    }
+    setSubjectPickerOpen(true);
   };
-  
+
   const scrollToSubjects = () => {
     document.getElementById('subjects-section')?.scrollIntoView({
       behavior: 'smooth'
@@ -36,6 +36,7 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background transition-theme">
+      <SubjectPickerDialog open={subjectPickerOpen} onOpenChange={setSubjectPickerOpen} />
       {/* Navigation */}
       <nav className="bg-card/80 backdrop-blur-xl border-b sticky top-0 z-50">
         <div className="container mx-auto px-4">
@@ -47,17 +48,47 @@ const Index = () => {
                 <span className="text-[10px] text-muted-foreground -mt-1">For ASU Students</span>
               </div>
             </div>
-            
-            <div className="hidden md:flex items-center gap-6">
-              {subjects.map(subject => (
-                <Link 
-                  key={subject.id} 
-                  to={`/subject/${subject.id}`} 
-                  className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
-                >
-                  {subject.name}
-                </Link>
-              ))}
+
+            {/* Draggable / scrollable subject nav */}
+            <div className="hidden md:block flex-1 px-6">
+              <div
+                className="relative scroll-fade-x"
+                onPointerDown={(e) => {
+                  const el = e.currentTarget.firstElementChild as HTMLDivElement | null;
+                  if (!el) return;
+                  el.setPointerCapture(e.pointerId);
+                  (el as any).dataset.dragging = '1';
+                  (el as any).dataset.startX = String(e.clientX);
+                  (el as any).dataset.startScroll = String(el.scrollLeft);
+                }}
+                onPointerMove={(e) => {
+                  const el = e.currentTarget.firstElementChild as HTMLDivElement | null;
+                  if (!el) return;
+                  if ((el as any).dataset.dragging !== '1') return;
+                  const startX = Number((el as any).dataset.startX || 0);
+                  const startScroll = Number((el as any).dataset.startScroll || 0);
+                  el.scrollLeft = startScroll - (e.clientX - startX);
+                }}
+                onPointerUp={(e) => {
+                  const el = e.currentTarget.firstElementChild as HTMLDivElement | null;
+                  if (!el) return;
+                  (el as any).dataset.dragging = '0';
+                  el.releasePointerCapture(e.pointerId);
+                }}
+              >
+                <div className="flex items-center gap-6 overflow-x-auto hide-scrollbar cursor-grab active:cursor-grabbing select-none py-2">
+                  {subjects.map(subject => (
+                    <Link
+                      key={subject.id}
+                      to={`/subject/${subject.id}`}
+                      className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors whitespace-nowrap"
+                      draggable={false}
+                    >
+                      {subject.name}
+                    </Link>
+                  ))}
+                </div>
+              </div>
             </div>
 
             <div className="flex items-center gap-3">
@@ -85,7 +116,7 @@ const Index = () => {
               <span>Arizona State University • Forks Up! 🔱</span>
             </div>
             
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight tracking-tight">
+            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-[1.05] tracking-tight text-balance">
               Study Smarter,
               <br />
               <span className="gradient-text">Ace Your Classes</span>
