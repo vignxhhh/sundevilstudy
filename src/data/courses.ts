@@ -3304,54 +3304,77 @@ const baseCourses: Course[] = [
 ];
 
 // Helper function to merge courses, combining content from duplicates
+// Dedupe key is subject + course code (because some sources may use different ids).
+const normalizeCourseKey = (course: Course) => {
+  const code = course.code.toLowerCase().replace(/\s+/g, ' ').trim();
+  return `${course.subject}:${code}`;
+};
+
+export const courseIdAliases: Record<string, string> = {};
+
 const mergeCourses = (...courseLists: Course[][]): Course[] => {
+  // Map by normalized (subject+code)
   const courseMap = new Map<string, Course>();
-  
-  for (const courses of courseLists) {
-    for (const course of courses) {
-      const existing = courseMap.get(course.id);
-      if (!existing) {
-        courseMap.set(course.id, course);
-      } else {
-        // Merge chapters from both courses
-        const existingChapterIds = new Set(existing.chapters.map(ch => ch.id));
-        const mergedChapters = [...existing.chapters];
-        
-        for (const chapter of course.chapters) {
-          if (!existingChapterIds.has(chapter.id)) {
-            mergedChapters.push(chapter);
-          } else {
-            // Merge topics within the same chapter
-            const existingChapter = mergedChapters.find(ch => ch.id === chapter.id);
-            if (existingChapter) {
-              const existingTopicIds = new Set(existingChapter.topics.map(t => t.id));
-              for (const topic of chapter.topics) {
-                if (!existingTopicIds.has(topic.id)) {
-                  existingChapter.topics.push(topic);
-                } else {
-                  // Merge lessons within the same topic
-                  const existingTopic = existingChapter.topics.find(t => t.id === topic.id);
-                  if (existingTopic) {
-                    const existingLessonIds = new Set(existingTopic.lessons.map(l => l.id));
-                    for (const lesson of topic.lessons) {
-                      if (!existingLessonIds.has(lesson.id)) {
-                        existingTopic.lessons.push(lesson);
-                      }
-                    }
-                  }
-                }
-              }
-            }
+  const canonicalIdByKey = new Map<string, string>();
+
+  const mergeInto = (target: Course, incoming: Course): Course => {
+    // Merge chapters/topics/lessons by id
+    const existingChapterIds = new Set(target.chapters.map((ch) => ch.id));
+    const mergedChapters = [...target.chapters];
+
+    for (const chapter of incoming.chapters) {
+      if (!existingChapterIds.has(chapter.id)) {
+        mergedChapters.push(chapter);
+        continue;
+      }
+
+      const existingChapter = mergedChapters.find((ch) => ch.id === chapter.id);
+      if (!existingChapter) continue;
+
+      const existingTopicIds = new Set(existingChapter.topics.map((t) => t.id));
+      for (const topic of chapter.topics) {
+        if (!existingTopicIds.has(topic.id)) {
+          existingChapter.topics.push(topic);
+          continue;
+        }
+
+        const existingTopic = existingChapter.topics.find((t) => t.id === topic.id);
+        if (!existingTopic) continue;
+
+        const existingLessonIds = new Set(existingTopic.lessons.map((l) => l.id));
+        for (const lesson of topic.lessons) {
+          if (!existingLessonIds.has(lesson.id)) {
+            existingTopic.lessons.push(lesson);
           }
         }
-        
-        // Sort chapters by number
-        mergedChapters.sort((a, b) => a.number - b.number);
-        courseMap.set(course.id, { ...existing, chapters: mergedChapters });
       }
     }
+
+    mergedChapters.sort((a, b) => a.number - b.number);
+    return { ...target, chapters: mergedChapters };
+  };
+
+  for (const list of courseLists) {
+    for (const course of list) {
+      const key = normalizeCourseKey(course);
+      const existing = courseMap.get(key);
+
+      if (!existing) {
+        courseMap.set(key, course);
+        canonicalIdByKey.set(key, course.id);
+        continue;
+      }
+
+      const canonicalId = canonicalIdByKey.get(key) || existing.id;
+      // If incoming uses a different id, alias it to the canonical so routes keep working.
+      if (course.id !== canonicalId) {
+        courseIdAliases[course.id] = canonicalId;
+      }
+
+      courseMap.set(key, mergeInto(existing, course));
+    }
   }
-  
+
   return Array.from(courseMap.values());
 };
 
@@ -3359,8 +3382,10 @@ const mergeCourses = (...courseLists: Course[][]): Course[] => {
 export const courses: Course[] = mergeCourses(baseCourses, additionalCourses, extendedCourses, expandedCourses, engineeringCourses);
 
 // Export helper functions
-export const getCoursesBySubject = (subjectId: string) => 
+export const getCoursesBySubject = (subjectId: string) =>
   courses.filter(course => course.subject === subjectId);
 
-export const getCourseById = (courseId: string) => 
-  courses.find(course => course.id === courseId);
+export const getCourseById = (courseId: string) => {
+  const canonicalId = courseIdAliases[courseId] || courseId;
+  return courses.find(course => course.id === canonicalId);
+};
