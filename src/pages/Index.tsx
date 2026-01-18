@@ -49,46 +49,17 @@ const Index = () => {
               </div>
             </div>
 
-            {/* Draggable / scrollable subject nav */}
-            <div className="hidden md:block flex-1 px-6">
-              <div
-                className="relative scroll-fade-x"
-                onPointerDown={(e) => {
-                  const el = e.currentTarget.firstElementChild as HTMLDivElement | null;
-                  if (!el) return;
-                  el.setPointerCapture(e.pointerId);
-                  (el as any).dataset.dragging = '1';
-                  (el as any).dataset.startX = String(e.clientX);
-                  (el as any).dataset.startScroll = String(el.scrollLeft);
-                }}
-                onPointerMove={(e) => {
-                  const el = e.currentTarget.firstElementChild as HTMLDivElement | null;
-                  if (!el) return;
-                  if ((el as any).dataset.dragging !== '1') return;
-                  const startX = Number((el as any).dataset.startX || 0);
-                  const startScroll = Number((el as any).dataset.startScroll || 0);
-                  el.scrollLeft = startScroll - (e.clientX - startX);
-                }}
-                onPointerUp={(e) => {
-                  const el = e.currentTarget.firstElementChild as HTMLDivElement | null;
-                  if (!el) return;
-                  (el as any).dataset.dragging = '0';
-                  el.releasePointerCapture(e.pointerId);
-                }}
-              >
-                <div className="flex items-center gap-6 overflow-x-auto hide-scrollbar cursor-grab active:cursor-grabbing select-none py-2">
-                  {subjects.map(subject => (
-                    <Link
-                      key={subject.id}
-                      to={`/subject/${subject.id}`}
-                      className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors whitespace-nowrap"
-                      draggable={false}
-                    >
-                      {subject.name}
-                    </Link>
-                  ))}
-                </div>
-              </div>
+            {/* Horizontally scrollable subject nav with visible subjects */}
+            <div className="hidden lg:flex items-center gap-1 overflow-x-auto hide-scrollbar max-w-xl xl:max-w-2xl">
+              {subjects.map(subject => (
+                <Link
+                  key={subject.id}
+                  to={`/subject/${subject.id}`}
+                  className="px-3 py-1.5 text-sm font-medium text-muted-foreground hover:text-primary hover:bg-primary/5 rounded-full transition-colors whitespace-nowrap shrink-0"
+                >
+                  {subject.name}
+                </Link>
+              ))}
             </div>
 
             <div className="flex items-center gap-3">
