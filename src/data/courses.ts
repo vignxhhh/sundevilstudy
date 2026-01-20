@@ -4,6 +4,9 @@ import { extendedCourses } from './moreCourses';
 import { expandedCourses } from './expandedCourses';
 import { engineeringCourses } from './engineeringCourses';
 import { foundationCourses } from './foundationCourses';
+import { mathCourses } from './mathCourses';
+import { scienceCourses } from './scienceCourses';
+import { cseCourses } from './cseCourses';
 
 export const subjects: Subject[] = [
   {
