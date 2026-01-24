@@ -3,16 +3,17 @@ import { PlayCircle, ChevronRight, GraduationCap, Sparkles } from 'lucide-react'
 import AnimatedCounter from '@/components/AnimatedCounter';
 import CourseSearch from '@/components/CourseSearch';
 import { courses } from '@/data/courses';
-
 interface HeroSectionProps {
   onStartLearning: () => void;
   onExploreCourses: () => void;
   totalLessons: number;
 }
-
-export default function HeroSection({ onStartLearning, onExploreCourses, totalLessons }: HeroSectionProps) {
-  return (
-    <section className="relative overflow-hidden py-16 lg:py-28">
+export default function HeroSection({
+  onStartLearning,
+  onExploreCourses,
+  totalLessons
+}: HeroSectionProps) {
+  return <section className="relative overflow-hidden py-16 lg:py-28">
       {/* Background gradient orbs - ASU Maroon & Gold */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="hero-gradient-orb top-0 left-1/4 w-[500px] h-[500px] bg-primary/15 -translate-y-1/2" />
@@ -32,7 +33,7 @@ export default function HeroSection({ onStartLearning, onExploreCourses, totalLe
           <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-[1.1] tracking-tight text-balance animate-fade-in-up animate-delay-100">
             Study smarter for
             <br />
-            <span className="gradient-text">ASU Engineering</span>
+            <span className="gradient-text text-destructive">ASU Engineering</span>
           </h1>
           
           {/* Subheadline */}
@@ -47,20 +48,11 @@ export default function HeroSection({ onStartLearning, onExploreCourses, totalLe
           
           {/* CTAs */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12 animate-fade-in-up animate-delay-400">
-            <Button 
-              size="lg" 
-              onClick={onStartLearning} 
-              className="rounded-full gradient-bg hover:opacity-90 transition-all text-lg px-8 py-6 gap-2 shadow-lg hover:shadow-xl"
-            >
+            <Button size="lg" onClick={onStartLearning} className="rounded-full gradient-bg hover:opacity-90 transition-all text-lg px-8 py-6 gap-2 shadow-lg hover:shadow-xl">
               <PlayCircle className="h-5 w-5" />
               Browse Courses
             </Button>
-            <Button 
-              size="lg" 
-              variant="outline" 
-              onClick={onExploreCourses} 
-              className="rounded-full text-lg px-8 py-6 gap-2 hover:bg-secondary"
-            >
+            <Button size="lg" variant="outline" onClick={onExploreCourses} className="rounded-full text-lg px-8 py-6 gap-2 hover:bg-secondary">
               Try a Practice Quiz
               <ChevronRight className="h-5 w-5" />
             </Button>
@@ -95,6 +87,5 @@ export default function HeroSection({ onStartLearning, onExploreCourses, totalLe
           </div>
         </div>
       </div>
-    </section>
-  );
+    </section>;
 }
