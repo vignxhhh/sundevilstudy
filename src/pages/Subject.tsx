@@ -33,7 +33,9 @@ const subjectImages: Record<string, string> = {
   chemistry: heroChemistry,
   biology: heroBiology,
   cse: heroCse,
+  eee: heroPhysics, // Reuse physics hero for EEE
   mae: heroMae,
+  cee: heroMae, // Reuse mae hero for CEE
   iee: heroIee
 };
 
@@ -80,7 +82,9 @@ const syllabusLinks: Record<string, string> = {
   'chemistry': 'https://chemistry.biochem.asu.edu/academics/courses',
   'biology': 'https://sols.asu.edu/academics/courses',
   'cse': 'https://cidse.engineering.asu.edu/academics/undergraduate/courses',
+  'eee': 'https://ecee.engineering.asu.edu/',
   'mae': 'https://semte.engineering.asu.edu/mechanical-engineering/',
+  'cee': 'https://ssebe.engineering.asu.edu/civil-environmental-engineering/',
   'iee': 'https://scai.engineering.asu.edu/industrial-engineering/'
 };
 

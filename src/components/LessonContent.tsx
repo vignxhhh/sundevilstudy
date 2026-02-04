@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { Lesson, Topic, Chapter } from '@/types/course';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -32,6 +32,9 @@ import { KeyboardShortcutsHelp } from './KeyboardShortcutsHelp';
 import { useKeyboardShortcuts } from '@/hooks/useKeyboardShortcuts';
 import MobileBottomNav from './MobileBottomNav';
 import { celebratePracticeComplete } from '@/lib/celebrations';
+import EnhancedNotesRenderer from './EnhancedNotesRenderer';
+import ExplainStyleSelector, { ExplanationStyle, transformContentByStyle } from './ExplainStyleSelector';
+import RealWorldApplications from './RealWorldApplications';
 
 interface LessonContentProps {
   lesson: Lesson;
@@ -154,6 +157,7 @@ const LessonContent = ({
   const [currentUtterance, setCurrentUtterance] = useState<SpeechSynthesisUtterance | null>(null);
   const [mode, setMode] = useState<'video' | 'notes' | 'flashcards' | 'practice'>('video');
   const [progress, setProgress] = useState(0);
+  const [explanationStyle, setExplanationStyle] = useState<ExplanationStyle>('beginner');
   
   // Practice mode state
   const [practiceQuestions] = useState(() => generatePracticeQuestions(lesson));
@@ -680,6 +684,7 @@ ${lesson.visualExamples?.map(v => `- ${v.title}: ${v.mainFormula || 'N/A'}`).joi
 
             {mode === 'notes' && (
               <div className="max-w-4xl mx-auto space-y-8">
+                {/* Header with title and actions */}
                 <div className="flex items-start justify-between">
                   <div>
                     <div className="flex items-center gap-2 text-sm text-muted-foreground mb-2">
@@ -696,15 +701,23 @@ ${lesson.visualExamples?.map(v => `- ${v.title}: ${v.mainFormula || 'N/A'}`).joi
                   </Button>
                 </div>
 
-                <div className="prose prose-lg dark:prose-invert max-w-none">
-                  {lesson.content.split('\n\n').map((paragraph, index) => (
-                    <p key={index} className="text-foreground leading-relaxed">{paragraph}</p>
-                  ))}
+                {/* Explain Style Selector */}
+                <ExplainStyleSelector 
+                  currentStyle={explanationStyle} 
+                  onStyleChange={setExplanationStyle} 
+                />
+
+                {/* Enhanced Notes Content */}
+                <div className="bg-card rounded-xl border p-6 md:p-8">
+                  <EnhancedNotesRenderer 
+                    content={transformContentByStyle(lesson.content, explanationStyle)} 
+                  />
                 </div>
 
+                {/* Key Points */}
                 {lesson.keyPoints && lesson.keyPoints.length > 0 && (
                   <div className="bg-primary/5 rounded-xl p-6 border border-primary/20">
-                    <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
+                    <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
                       <Info className="h-5 w-5 text-primary" />
                       Key Points
                     </h3>
@@ -712,30 +725,35 @@ ${lesson.visualExamples?.map(v => `- ${v.title}: ${v.mainFormula || 'N/A'}`).joi
                       {lesson.keyPoints.map((point, index) => (
                         <li key={index} className="flex items-start gap-3">
                           <CheckCircle className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                          <span className="text-foreground">{point}</span>
+                          <span className="text-foreground leading-relaxed">{point}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
                 )}
 
+                {/* Study Tips */}
                 {lesson.tips && lesson.tips.length > 0 && (
-                  <div className="tip-box">
-                    <div className="tip-box-header">
-                      <Lightbulb className="h-5 w-5" />
-                      Study Tips
+                  <div className="bg-amber-500/5 rounded-xl p-6 border border-amber-500/20">
+                    <div className="flex items-center gap-2 mb-4">
+                      <Lightbulb className="h-5 w-5 text-amber-500" />
+                      <h3 className="text-xl font-bold text-amber-700 dark:text-amber-400">Study Tips</h3>
                     </div>
                     <ul className="space-y-2">
                       {lesson.tips.map((tip, index) => (
-                        <li key={index} className="text-foreground">{tip}</li>
+                        <li key={index} className="flex items-start gap-2 text-foreground">
+                          <span className="text-amber-500 mt-1">•</span>
+                          <span>{tip}</span>
+                        </li>
                       ))}
                     </ul>
                   </div>
                 )}
 
+                {/* Formulas & Diagrams */}
                 {lesson.visualExamples && lesson.visualExamples.length > 0 && (
                   <div className="space-y-4">
-                    <h3 className="text-lg font-semibold flex items-center gap-2">
+                    <h3 className="text-xl font-bold flex items-center gap-2">
                       <FileText className="h-5 w-5 text-primary" />
                       Formulas & Diagrams
                     </h3>
@@ -746,6 +764,9 @@ ${lesson.visualExamples?.map(v => `- ${v.title}: ${v.mainFormula || 'N/A'}`).joi
                     </div>
                   </div>
                 )}
+
+                {/* Real World Applications */}
+                <RealWorldApplications topicTitle={topic.title} subject="engineering" />
               </div>
             )}
 
