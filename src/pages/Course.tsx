@@ -2,22 +2,28 @@ import { useState, useMemo } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { courses } from '@/data/courses';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, BookOpen, Menu, X, FileQuestion } from 'lucide-react';
+import { ArrowLeft, BookOpen, Menu, X, FileQuestion, Network, Zap, FileText } from 'lucide-react';
 import CourseSidebar from '@/components/CourseSidebar';
 import LessonContent from '@/components/LessonContent';
 import TopicChecklist from '@/components/TopicChecklist';
+import ConceptGenome from '@/components/ConceptGenome';
+import ExamCramMode from '@/components/ExamCramMode';
+import FormulaSheet from '@/components/FormulaSheet';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { Lesson, Topic, Chapter } from '@/types/course';
 import { cn } from '@/lib/utils';
 import { celebrateLessonComplete } from '@/lib/celebrations';
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 
 const Course = () => {
   const { courseId } = useParams<{ courseId: string }>();
+  const navigate = useNavigate();
   const course = courses.find(c => c.id === courseId);
   
   const [completedLessons, setCompletedLessons] = useState<Set<string>>(new Set());
   const [showSidebar, setShowSidebar] = useState(true);
   const [showChecklist, setShowChecklist] = useState(false);
+  const [rightPanelView, setRightPanelView] = useState<'checklist' | 'genome' | 'cram' | 'formulas'>('checklist');
   
   // Flatten all lessons for navigation
   const allLessons = useMemo(() => {
@@ -134,13 +140,42 @@ const Course = () => {
               Practice Tests
             </Button>
           </Link>
+          
+          {/* Quick access buttons for new features */}
+          <div className="hidden lg:flex items-center gap-1 border-l pl-2 ml-2">
+            <Button 
+              variant={rightPanelView === 'genome' && showChecklist ? 'default' : 'ghost'} 
+              size="sm"
+              onClick={() => { setShowChecklist(true); setRightPanelView('genome'); }}
+              title="Concept Genome"
+            >
+              <Network className="h-4 w-4" />
+            </Button>
+            <Button 
+              variant={rightPanelView === 'cram' && showChecklist ? 'default' : 'ghost'} 
+              size="sm"
+              onClick={() => { setShowChecklist(true); setRightPanelView('cram'); }}
+              title="Exam Cram Mode"
+            >
+              <Zap className="h-4 w-4" />
+            </Button>
+            <Button 
+              variant={rightPanelView === 'formulas' && showChecklist ? 'default' : 'ghost'} 
+              size="sm"
+              onClick={() => { setShowChecklist(true); setRightPanelView('formulas'); }}
+              title="Formula Sheet"
+            >
+              <FileText className="h-4 w-4" />
+            </Button>
+          </div>
+          
           <Button 
             variant="outline" 
             size="sm"
-            onClick={() => setShowChecklist(!showChecklist)}
+            onClick={() => { setShowChecklist(!showChecklist); setRightPanelView('checklist'); }}
             className="hidden lg:flex"
           >
-            {showChecklist ? 'Hide Checklist' : 'Topic Checklist'}
+            {showChecklist ? 'Hide Panel' : 'Topic Checklist'}
           </Button>
           <ThemeToggle />
         </div>
@@ -187,10 +222,66 @@ const Course = () => {
           )}
         </div>
 
-        {/* Topic Checklist Panel */}
+        {/* Right Panel - Enhanced with tabs */}
         {showChecklist && (
-          <div className="w-72 border-l p-4 hidden lg:block bg-card">
-            <TopicChecklist topics={allTopics} courseId={course.id} />
+          <div className="w-80 border-l hidden lg:block bg-card overflow-y-auto">
+            <Tabs value={rightPanelView} onValueChange={(v) => setRightPanelView(v as typeof rightPanelView)} className="h-full flex flex-col">
+              <TabsList className="w-full justify-start rounded-none border-b bg-transparent p-0">
+                <TabsTrigger 
+                  value="checklist" 
+                  className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary px-4"
+                >
+                  Checklist
+                </TabsTrigger>
+                <TabsTrigger 
+                  value="genome" 
+                  className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary px-4"
+                >
+                  Map
+                </TabsTrigger>
+                <TabsTrigger 
+                  value="cram" 
+                  className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary px-4"
+                >
+                  Cram
+                </TabsTrigger>
+                <TabsTrigger 
+                  value="formulas" 
+                  className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary px-4"
+                >
+                  Formulas
+                </TabsTrigger>
+              </TabsList>
+              
+              <div className="flex-1 overflow-y-auto p-4">
+                <TabsContent value="checklist" className="mt-0 h-full">
+                  <TopicChecklist topics={allTopics} courseId={course.id} />
+                </TabsContent>
+                
+                <TabsContent value="genome" className="mt-0 h-full">
+                  <ConceptGenome 
+                    course={course} 
+                    completedTopics={new Set()} 
+                    onTopicSelect={(topicId) => {
+                      // Find the topic and navigate to its first lesson
+                      const topicData = allLessons.find(l => l.topic.id === topicId);
+                      if (topicData) {
+                        const index = allLessons.findIndex(l => l.topic.id === topicId);
+                        setCurrentIndex(index);
+                      }
+                    }}
+                  />
+                </TabsContent>
+                
+                <TabsContent value="cram" className="mt-0 h-full">
+                  <ExamCramMode course={course} />
+                </TabsContent>
+                
+                <TabsContent value="formulas" className="mt-0 h-full">
+                  <FormulaSheet course={course} />
+                </TabsContent>
+              </div>
+            </Tabs>
           </div>
         )}
       </div>
