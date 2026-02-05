@@ -49,13 +49,17 @@ export default function FeaturesSection() {
 
         {/* Feature Cards */}
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 max-w-6xl mx-auto mb-16">
-          {features.map((feature) => (
-            <div key={feature.title} className="feature-card">
-              <div className={`feature-icon ${feature.color}`}>
+          {features.map((feature, index) => (
+            <div 
+              key={feature.title} 
+              className="feature-card group cursor-pointer animate-fade-in"
+              style={{ animationDelay: `${index * 0.1}s` }}
+            >
+              <div className={`feature-icon ${feature.color} transition-all duration-300 group-hover:scale-110 group-hover:rotate-3`}>
                 <feature.icon className="h-7 w-7" />
               </div>
-              <h3 className="text-xl font-semibold mb-2">{feature.title}</h3>
-              <p className="text-muted-foreground text-sm">
+              <h3 className="text-xl font-semibold mb-2 transition-colors group-hover:text-primary">{feature.title}</h3>
+              <p className="text-muted-foreground text-sm transition-colors group-hover:text-foreground">
                 {feature.description}
               </p>
             </div>
@@ -66,9 +70,13 @@ export default function FeaturesSection() {
         <div className="max-w-4xl mx-auto">
           <h3 className="text-xl font-semibold text-center mb-8">What students get</h3>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {benefits.map((benefit) => (
-              <div key={benefit} className="flex items-center gap-3 p-3 rounded-lg bg-card border">
-                <CheckCircle className="h-5 w-5 text-success shrink-0" />
+            {benefits.map((benefit, index) => (
+              <div 
+                key={benefit} 
+                className="flex items-center gap-3 p-3 rounded-lg bg-card border transition-all duration-300 hover:border-primary/50 hover:shadow-md hover:scale-[1.02] cursor-default animate-fade-in"
+                style={{ animationDelay: `${0.4 + index * 0.05}s` }}
+              >
+                <CheckCircle className="h-5 w-5 text-success shrink-0 transition-transform duration-300 hover:scale-110" />
                 <span className="text-sm font-medium">{benefit}</span>
               </div>
             ))}
