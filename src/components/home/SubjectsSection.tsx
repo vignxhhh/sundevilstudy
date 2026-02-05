@@ -15,7 +15,7 @@ export default function SubjectsSection() {
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 max-w-6xl mx-auto">
-          {subjects.map((subject) => {
+          {subjects.map((subject, index) => {
             const subjectCourses = courses.filter(c => c.subject === subject.id);
             const totalLessons = subjectCourses.reduce((acc, course) => 
               acc + course.chapters.reduce((a, ch) => 
@@ -23,13 +23,16 @@ export default function SubjectsSection() {
             
             return (
               <Link key={subject.id} to={`/subject/${subject.id}`}>
-                <Card className="h-full course-card group">
+                <Card 
+                  className="h-full course-card group animate-fade-in"
+                  style={{ animationDelay: `${index * 0.05}s` }}
+                >
                   <CardHeader className="pb-3">
                     <div className="flex items-start justify-between">
-                      <div className="text-4xl transition-transform duration-300 group-hover:scale-110">
+                      <div className="text-4xl transition-all duration-300 group-hover:scale-125 group-hover:rotate-6">
                         {subject.icon}
                       </div>
-                      <ChevronRight className="h-5 w-5 text-muted-foreground transition-transform duration-300 group-hover:translate-x-1 group-hover:text-primary" />
+                      <ChevronRight className="h-5 w-5 text-muted-foreground transition-all duration-300 group-hover:translate-x-2 group-hover:text-primary" />
                     </div>
                     <CardTitle className="text-lg group-hover:text-primary transition-colors mt-3">
                       {subject.name}
@@ -40,7 +43,7 @@ export default function SubjectsSection() {
                       {subject.description}
                     </p>
                     <div className="flex items-center gap-3 text-xs text-muted-foreground">
-                      <span className="badge-primary text-xs py-0.5 px-2">
+                      <span className="badge-primary text-xs py-0.5 px-2 transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
                         {subjectCourses.length} courses
                       </span>
                       <span>{totalLessons} lessons</span>

@@ -51,8 +51,8 @@ export default function PopularCoursesSection() {
     <section className="section">
       <div className="container mx-auto px-4">
         <div className="section-header">
-          <div className="flex items-center justify-center gap-2 mb-4">
-            <Star className="h-5 w-5 text-accent fill-accent" />
+          <div className="flex items-center justify-center gap-2 mb-4 animate-fade-in">
+            <Star className="h-5 w-5 text-accent fill-accent animate-pulse" />
             <span className="text-sm font-medium text-accent">Most Popular</span>
           </div>
           <h2 className="section-title">Top Courses</h2>
@@ -62,9 +62,14 @@ export default function PopularCoursesSection() {
         </div>
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto">
-          {popularCourses.map((course) => (
-            <Link key={course.id} to={`/course/${course.id}`}>
-              <div className="course-card h-full">
+          {popularCourses.map((course, index) => (
+            <Link 
+              key={course.id} 
+              to={`/course/${course.id}`}
+              className="animate-fade-in"
+              style={{ animationDelay: `${index * 0.1}s` }}
+            >
+              <div className="course-card h-full group">
                 {/* Course Image */}
                 <div className="course-card-image">
                   <img 
@@ -74,7 +79,7 @@ export default function PopularCoursesSection() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
                   <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
-                    <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-primary/90 text-white">
+                    <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-primary/90 text-white transition-all duration-300 group-hover:bg-primary group-hover:scale-105">
                       {getTotalLessons(course)} lessons
                     </span>
                     <span className="text-xs text-white/80 flex items-center gap-1">
@@ -86,7 +91,7 @@ export default function PopularCoursesSection() {
                 
                 {/* Course Info */}
                 <div className="p-4">
-                  <div className="font-mono text-sm text-primary font-semibold mb-1">{course.code}</div>
+                  <div className="font-mono text-sm text-primary font-semibold mb-1 transition-all duration-300 group-hover:tracking-wider">{course.code}</div>
                   <h3 className="font-bold text-lg leading-tight group-hover:text-primary transition-colors line-clamp-2 mb-2">
                     {course.title}
                   </h3>
@@ -96,9 +101,9 @@ export default function PopularCoursesSection() {
                       <span>{course.chapters.length} chapters</span>
                     </div>
                   </div>
-                  <Button className="w-full group-hover:bg-primary group-hover:text-primary-foreground" variant="outline" size="sm">
+                  <Button className="w-full transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground group-hover:scale-[1.02]" variant="outline" size="sm">
                     Start Learning
-                    <ChevronRight className="h-4 w-4 ml-1" />
+                    <ChevronRight className="h-4 w-4 ml-1 transition-transform group-hover:translate-x-1" />
                   </Button>
                 </div>
               </div>
@@ -108,9 +113,9 @@ export default function PopularCoursesSection() {
 
         <div className="text-center mt-10">
           <Link to="/#subjects-section">
-            <Button variant="outline" size="lg" className="rounded-full">
+            <Button variant="outline" size="lg" className="rounded-full group transition-all duration-300 hover:scale-105 active:scale-95">
               View All Courses
-              <ChevronRight className="h-5 w-5 ml-1" />
+              <ChevronRight className="h-5 w-5 ml-1 transition-transform group-hover:translate-x-1" />
             </Button>
           </Link>
         </div>
