@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { motion } from 'framer-motion';
 import { courses } from '@/data/courses';
 import Header from '@/components/layout/Header';
 import HeroSection from '@/components/home/HeroSection';
@@ -11,6 +12,7 @@ import CTASection from '@/components/home/CTASection';
 import Footer from '@/components/home/Footer';
 import StudyStreakBanner from '@/components/StudyStreakBanner';
 import SubjectPickerDialog from '@/components/SubjectPickerDialog';
+import ContinueStudying from '@/components/ContinueStudying';
 
 const Index = () => {
   const [subjectPickerOpen, setSubjectPickerOpen] = useState(false);
@@ -31,7 +33,12 @@ const Index = () => {
       a + ch.topics.reduce((t, topic) => t + topic.lessons.length, 0), 0), 0), []);
 
   return (
-    <div className="min-h-screen bg-background transition-theme">
+    <motion.div 
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.5 }}
+      className="min-h-screen bg-background transition-theme"
+    >
       <SubjectPickerDialog open={subjectPickerOpen} onOpenChange={setSubjectPickerOpen} />
       
       <Header />
@@ -49,6 +56,13 @@ const Index = () => {
             <StudyStreakBanner className="max-w-4xl mx-auto" />
           </div>
         </section>
+        
+        {/* Continue Studying Section */}
+        <section className="py-4">
+          <div className="container mx-auto px-4">
+            <ContinueStudying className="max-w-4xl mx-auto" />
+          </div>
+        </section>
 
         <OnboardingSection />
         <SubjectsSection />
@@ -59,7 +73,7 @@ const Index = () => {
       </main>
 
       <Footer />
-    </div>
+    </motion.div>
   );
 };
 
