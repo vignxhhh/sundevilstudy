@@ -1,5 +1,6 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
 import { courses } from '@/data/courses';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, BookOpen, Menu, X, FileQuestion, Network, Zap, FileText } from 'lucide-react';
@@ -14,17 +15,19 @@ import { Lesson, Topic, Chapter } from '@/types/course';
 import { cn } from '@/lib/utils';
 import { celebrateLessonComplete } from '@/lib/celebrations';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
+import { useCourseProgress } from '@/hooks/useSessionPersistence';
 
 const Course = () => {
   const { courseId } = useParams<{ courseId: string }>();
   const navigate = useNavigate();
   const course = courses.find(c => c.id === courseId);
+  const { updateProgress, getCourseProgress } = useCourseProgress();
   
   const [completedLessons, setCompletedLessons] = useState<Set<string>>(new Set());
   const [showSidebar, setShowSidebar] = useState(true);
   const [showChecklist, setShowChecklist] = useState(false);
   const [rightPanelView, setRightPanelView] = useState<'checklist' | 'genome' | 'cram' | 'formulas'>('checklist');
-  
+  const [isLoaded, setIsLoaded] = useState(false);
   // Flatten all lessons for navigation
   const allLessons = useMemo(() => {
     if (!course) return [];
@@ -56,6 +59,28 @@ const Course = () => {
   }, [course]);
 
   const [currentIndex, setCurrentIndex] = useState(0);
+
+  // Load session on mount
+  useEffect(() => {
+    if (courseId) {
+      const savedProgress = getCourseProgress(courseId);
+      if (savedProgress) {
+        setCurrentIndex(savedProgress.lastLessonIndex);
+        setCompletedLessons(new Set(savedProgress.completedLessons));
+      }
+      setIsLoaded(true);
+    }
+  }, [courseId, getCourseProgress]);
+
+  // Save progress when it changes
+  useEffect(() => {
+    if (courseId && isLoaded) {
+      updateProgress(courseId, {
+        lastLessonIndex: currentIndex,
+        completedLessons: Array.from(completedLessons)
+      });
+    }
+  }, [currentIndex, completedLessons, courseId, isLoaded, updateProgress]);
 
   if (!course) {
     return (

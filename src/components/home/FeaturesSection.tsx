@@ -1,4 +1,5 @@
-import { BookOpen, Brain, Volume2, Target, FileText, Timer, Sparkles, CheckCircle } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { BookOpen, Brain, Volume2, Target, CheckCircle } from 'lucide-react';
 
 const features = [
   {
@@ -36,51 +37,105 @@ const benefits = [
   'Regular content updates',
 ];
 
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+      delayChildren: 0.2
+    }
+  }
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { 
+    opacity: 1, 
+    y: 0,
+    transition: {
+      duration: 0.4,
+      ease: "easeOut" as const
+    }
+  }
+};
+
 export default function FeaturesSection() {
   return (
     <section className="section bg-secondary/30">
       <div className="container mx-auto px-4">
-        <div className="section-header">
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="section-header"
+        >
           <h2 className="section-title">Everything You Need to Succeed</h2>
           <p className="section-subtitle">
             Complete study toolkit designed for ASU Sun Devils
           </p>
-        </div>
+        </motion.div>
 
         {/* Feature Cards */}
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 max-w-6xl mx-auto mb-16">
-          {features.map((feature, index) => (
-            <div 
-              key={feature.title} 
-              className="feature-card group cursor-pointer animate-fade-in"
-              style={{ animationDelay: `${index * 0.1}s` }}
+        <motion.div 
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-50px" }}
+          className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 max-w-6xl mx-auto mb-16"
+        >
+          {features.map((feature) => (
+            <motion.div 
+              key={feature.title}
+              variants={itemVariants}
+              whileHover={{ y: -5, transition: { duration: 0.2 } }}
+              className="feature-card group cursor-pointer"
             >
-              <div className={`feature-icon ${feature.color} transition-all duration-300 group-hover:scale-110 group-hover:rotate-3`}>
+              <motion.div 
+                className={`feature-icon ${feature.color}`}
+                whileHover={{ scale: 1.1, rotate: 3 }}
+                transition={{ type: "spring", stiffness: 300 }}
+              >
                 <feature.icon className="h-7 w-7" />
-              </div>
+              </motion.div>
               <h3 className="text-xl font-semibold mb-2 transition-colors group-hover:text-primary">{feature.title}</h3>
               <p className="text-muted-foreground text-sm transition-colors group-hover:text-foreground">
                 {feature.description}
               </p>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
 
         {/* Benefits List */}
         <div className="max-w-4xl mx-auto">
-          <h3 className="text-xl font-semibold text-center mb-8">What students get</h3>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {benefits.map((benefit, index) => (
-              <div 
-                key={benefit} 
-                className="flex items-center gap-3 p-3 rounded-lg bg-card border transition-all duration-300 hover:border-primary/50 hover:shadow-md hover:scale-[1.02] cursor-default animate-fade-in"
-                style={{ animationDelay: `${0.4 + index * 0.05}s` }}
+          <motion.h3 
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            className="text-xl font-semibold text-center mb-8"
+          >
+            What students get
+          </motion.h3>
+          <motion.div 
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="grid md:grid-cols-2 lg:grid-cols-3 gap-4"
+          >
+            {benefits.map((benefit) => (
+              <motion.div 
+                key={benefit}
+                variants={itemVariants}
+                whileHover={{ scale: 1.02, x: 5 }}
+                className="flex items-center gap-3 p-3 rounded-lg bg-card border transition-all duration-300 hover:border-primary/50 hover:shadow-md cursor-default"
               >
-                <CheckCircle className="h-5 w-5 text-success shrink-0 transition-transform duration-300 hover:scale-110" />
+                <CheckCircle className="h-5 w-5 text-success shrink-0" />
                 <span className="text-sm font-medium">{benefit}</span>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

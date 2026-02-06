@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Lesson, Topic, Chapter } from '@/types/course';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -35,6 +36,7 @@ import { celebratePracticeComplete } from '@/lib/celebrations';
 import EnhancedNotesRenderer from './EnhancedNotesRenderer';
 import ExplainStyleSelector, { ExplanationStyle, transformContentByStyle } from './ExplainStyleSelector';
 import RealWorldApplications from './RealWorldApplications';
+import { ContentQualityBadge, ExamImportanceIndicator } from './ContentQualityBadge';
 
 interface LessonContentProps {
   lesson: Lesson;
@@ -499,6 +501,15 @@ ${lesson.visualExamples?.map(v => `- ${v.title}: ${v.mainFormula || 'N/A'}`).joi
               <StudyTimer />
             </div>
             
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={mode}
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                transition={{ duration: 0.2, ease: 'easeOut' }}
+              >
+            
             {mode === 'video' && (
               <div className="space-y-8">
                 {/* Video Section */}
@@ -875,6 +886,9 @@ ${lesson.visualExamples?.map(v => `- ${v.title}: ${v.mainFormula || 'N/A'}`).joi
                 </div>
               </div>
             )}
+            
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
       </div>
