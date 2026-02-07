@@ -8,6 +8,7 @@ import Index from "./pages/Index";
 import Subject from "./pages/Subject";
 import Course from "./pages/Course";
 import StudyMode from "./pages/StudyMode";
+import StudyHub from "./pages/StudyHub";
 import PracticeTests from "./pages/PracticeTests";
 import NotFound from "./pages/NotFound";
 
@@ -25,6 +26,7 @@ const App = () => (
             <Route path="/subject/:subjectId" element={<Subject />} />
             <Route path="/course/:courseId" element={<Course />} />
             <Route path="/study/:subjectId/:mode" element={<StudyMode />} />
+            <Route path="/study-hub" element={<StudyHub />} />
             <Route path="/practice-tests/:courseId" element={<PracticeTests />} />
             <Route path="/practice-tests/:courseId/:testId" element={<PracticeTests />} />
             <Route path="*" element={<NotFound />} />
