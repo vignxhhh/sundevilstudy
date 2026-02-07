@@ -17,9 +17,8 @@ import {
 const navItems = [
   { label: 'Home', href: '/', icon: BookOpen },
   { label: 'Courses', href: '/#subjects-section', icon: Layers },
-  { label: 'Practice', href: '/subject/math', icon: FileQuestion },
+  { label: 'Study Hub', href: '/study-hub', icon: BarChart3 },
   { label: 'Flashcards', href: '/study/math/cram', icon: Timer },
-  { label: 'Progress', href: '/#progress', icon: BarChart3 },
 ];
 
 interface HeaderProps {
