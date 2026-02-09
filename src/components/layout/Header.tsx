@@ -3,8 +3,8 @@ import { Link, useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import DevilLogo from '@/components/DevilLogo';
-import CourseSearch from '@/components/CourseSearch';
-import { Menu, X, Search, BookOpen, FileQuestion, Layers, BarChart3, Timer, Users, HelpCircle } from 'lucide-react';
+import GlobalSearch from '@/components/GlobalSearch';
+import { Menu, BookOpen, Layers, BarChart3, Timer } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import {
   Sheet,
@@ -26,10 +26,9 @@ interface HeaderProps {
   showSearch?: boolean;
 }
 
-export default function Header({ variant = 'default', showSearch = false }: HeaderProps) {
+export default function Header({ variant = 'default', showSearch = true }: HeaderProps) {
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
 
   const isActive = (href: string) => {
     if (href === '/') return location.pathname === '/';
@@ -65,20 +64,15 @@ export default function Header({ variant = 'default', showSearch = false }: Head
             ))}
           </nav>
 
+          {/* Global Search - Center */}
+          {showSearch && (
+            <div className="hidden md:flex flex-1 justify-center max-w-xl">
+              <GlobalSearch className="w-full" />
+            </div>
+          )}
+
           {/* Right side actions */}
           <div className="flex items-center gap-2">
-            {/* Search toggle for desktop */}
-            {showSearch && (
-              <Button
-                variant="ghost"
-                size="icon"
-                className="hidden md:flex"
-                onClick={() => setSearchOpen(!searchOpen)}
-              >
-                <Search className="h-5 w-5" />
-              </Button>
-            )}
-            
             <ThemeToggle />
             
             {variant === 'default' && (
@@ -103,7 +97,13 @@ export default function Header({ variant = 'default', showSearch = false }: Head
                     <span>SunDevilStudy</span>
                   </SheetTitle>
                 </SheetHeader>
-                <nav className="mt-8 flex flex-col gap-2">
+                
+                {/* Mobile Search */}
+                <div className="mt-6">
+                  <GlobalSearch className="w-full" />
+                </div>
+                
+                <nav className="mt-6 flex flex-col gap-2">
                   {navItems.map((item) => (
                     <Link
                       key={item.label}
@@ -134,13 +134,6 @@ export default function Header({ variant = 'default', showSearch = false }: Head
             </Sheet>
           </div>
         </div>
-
-        {/* Search bar (expandable) */}
-        {searchOpen && (
-          <div className="pb-4 animate-fade-in-up">
-            <CourseSearch className="max-w-2xl mx-auto" />
-          </div>
-        )}
       </div>
     </header>
   );
