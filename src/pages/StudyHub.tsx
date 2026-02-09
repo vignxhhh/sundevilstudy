@@ -8,9 +8,12 @@ import Header from '@/components/layout/Header';
 import SimulatorHub from '@/components/simulators/SimulatorHub';
 import GamificationDashboard from '@/components/GamificationDashboard';
 import PersonalizedLearningPaths from '@/components/PersonalizedLearningPaths';
+import MistakeLibrary from '@/components/MistakeLibrary';
+import ConceptContrast from '@/components/ConceptContrast';
+import BookmarksPanel from '@/components/BookmarksPanel';
 import { 
   BookOpen, Route, Trophy, Cpu, GraduationCap, 
-  Sparkles, ChevronRight, Zap, Target
+  ChevronRight, Zap, Target, AlertTriangle, GitCompare, Bookmark
 } from 'lucide-react';
 
 const StudyHub = () => {
@@ -20,6 +23,9 @@ const StudyHub = () => {
     { id: 'dashboard', label: 'Dashboard', icon: Trophy, description: 'Track your progress' },
     { id: 'paths', label: 'Learning Paths', icon: Route, description: 'Guided course sequences' },
     { id: 'simulators', label: 'Simulators', icon: Cpu, description: 'Interactive tools' },
+    { id: 'mistakes', label: 'Mistakes', icon: AlertTriangle, description: 'Common errors' },
+    { id: 'compare', label: 'Compare', icon: GitCompare, description: 'Concept contrast' },
+    { id: 'bookmarks', label: 'Saved', icon: Bookmark, description: 'Your bookmarks' },
   ];
 
   return (
@@ -95,18 +101,20 @@ const StudyHub = () => {
 
         {/* Main Tabs */}
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="grid w-full grid-cols-3 h-auto p-1">
-            {tabs.map((tab) => (
-              <TabsTrigger
-                key={tab.id}
-                value={tab.id}
-                className="flex flex-col sm:flex-row items-center gap-2 py-3 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
-              >
-                <tab.icon className="h-4 w-4" />
-                <span className="text-xs sm:text-sm">{tab.label}</span>
-              </TabsTrigger>
-            ))}
-          </TabsList>
+          <div className="overflow-x-auto -mx-4 px-4">
+            <TabsList className="inline-flex w-auto min-w-full md:grid md:w-full md:grid-cols-6 h-auto p-1">
+              {tabs.map((tab) => (
+                <TabsTrigger
+                  key={tab.id}
+                  value={tab.id}
+                  className="flex flex-col sm:flex-row items-center gap-2 py-3 px-4 whitespace-nowrap data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
+                >
+                  <tab.icon className="h-4 w-4" />
+                  <span className="text-xs sm:text-sm">{tab.label}</span>
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </div>
 
           <AnimatePresence mode="wait">
             <motion.div
@@ -126,6 +134,18 @@ const StudyHub = () => {
 
               <TabsContent value="simulators" className="mt-0">
                 <SimulatorHub />
+              </TabsContent>
+
+              <TabsContent value="mistakes" className="mt-0">
+                <MistakeLibrary />
+              </TabsContent>
+
+              <TabsContent value="compare" className="mt-0">
+                <ConceptContrast />
+              </TabsContent>
+
+              <TabsContent value="bookmarks" className="mt-0">
+                <BookmarksPanel />
               </TabsContent>
             </motion.div>
           </AnimatePresence>
