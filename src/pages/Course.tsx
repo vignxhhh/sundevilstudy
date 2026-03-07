@@ -161,51 +161,52 @@ const Course = () => {
             {course.title}
           </div>
 
-        <div className="flex items-center gap-2">
-          <Link to={`/practice-tests/${course.id}`}>
-            <Button variant="outline" size="sm" className="gap-2 hidden sm:flex">
-              <FileQuestion className="h-4 w-4" />
-              Practice Tests
-            </Button>
-          </Link>
-          
-          {/* Quick access buttons for new features */}
-          <div className="hidden lg:flex items-center gap-1 border-l pl-2 ml-2">
+          <div className="flex items-center gap-2">
+            <Link to={`/practice-tests/${course.id}`}>
+              <Button variant="outline" size="sm" className="gap-2 hidden sm:flex">
+                <FileQuestion className="h-4 w-4" />
+                Practice Tests
+              </Button>
+            </Link>
+            
+            {/* Quick access buttons for new features */}
+            <div className="hidden lg:flex items-center gap-1 border-l pl-2 ml-2">
+              <Button 
+                variant={rightPanelView === 'genome' && showChecklist ? 'default' : 'ghost'} 
+                size="sm"
+                onClick={() => { setShowChecklist(true); setRightPanelView('genome'); }}
+                title="Concept Genome"
+              >
+                <Network className="h-4 w-4" />
+              </Button>
+              <Button 
+                variant={rightPanelView === 'cram' && showChecklist ? 'default' : 'ghost'} 
+                size="sm"
+                onClick={() => { setShowChecklist(true); setRightPanelView('cram'); }}
+                title="Exam Cram Mode"
+              >
+                <Zap className="h-4 w-4" />
+              </Button>
+              <Button 
+                variant={rightPanelView === 'formulas' && showChecklist ? 'default' : 'ghost'} 
+                size="sm"
+                onClick={() => { setShowChecklist(true); setRightPanelView('formulas'); }}
+                title="Formula Sheet"
+              >
+                <FileText className="h-4 w-4" />
+              </Button>
+            </div>
+            
             <Button 
-              variant={rightPanelView === 'genome' && showChecklist ? 'default' : 'ghost'} 
+              variant="outline" 
               size="sm"
-              onClick={() => { setShowChecklist(true); setRightPanelView('genome'); }}
-              title="Concept Genome"
+              onClick={() => { setShowChecklist(!showChecklist); setRightPanelView('checklist'); }}
+              className="hidden lg:flex"
             >
-              <Network className="h-4 w-4" />
+              {showChecklist ? 'Hide Panel' : 'Topic Checklist'}
             </Button>
-            <Button 
-              variant={rightPanelView === 'cram' && showChecklist ? 'default' : 'ghost'} 
-              size="sm"
-              onClick={() => { setShowChecklist(true); setRightPanelView('cram'); }}
-              title="Exam Cram Mode"
-            >
-              <Zap className="h-4 w-4" />
-            </Button>
-            <Button 
-              variant={rightPanelView === 'formulas' && showChecklist ? 'default' : 'ghost'} 
-              size="sm"
-              onClick={() => { setShowChecklist(true); setRightPanelView('formulas'); }}
-              title="Formula Sheet"
-            >
-              <FileText className="h-4 w-4" />
-            </Button>
+            <ThemeToggle />
           </div>
-          
-          <Button 
-            variant="outline" 
-            size="sm"
-            onClick={() => { setShowChecklist(!showChecklist); setRightPanelView('checklist'); }}
-            className="hidden lg:flex"
-          >
-            {showChecklist ? 'Hide Panel' : 'Topic Checklist'}
-          </Button>
-          <ThemeToggle />
         </div>
         {/* Breadcrumbs */}
         <div className="px-4 py-1.5 border-t bg-secondary/30">
