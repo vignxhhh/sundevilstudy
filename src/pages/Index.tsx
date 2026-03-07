@@ -13,6 +13,8 @@ import Footer from '@/components/home/Footer';
 import StudyStreakBanner from '@/components/StudyStreakBanner';
 import SubjectPickerDialog from '@/components/SubjectPickerDialog';
 import ContinueStudying from '@/components/ContinueStudying';
+import BackToTop from '@/components/BackToTop';
+import WelcomeModal from '@/components/WelcomeModal';
 
 const Index = () => {
   const [subjectPickerOpen, setSubjectPickerOpen] = useState(false);
@@ -27,7 +29,6 @@ const Index = () => {
     });
   };
 
-  // Calculate total lessons
   const totalLessons = useMemo(() => courses.reduce((acc, course) => 
     acc + course.chapters.reduce((a, ch) => 
       a + ch.topics.reduce((t, topic) => t + topic.lessons.length, 0), 0), 0), []);
@@ -39,6 +40,7 @@ const Index = () => {
       transition={{ duration: 0.5 }}
       className="min-h-screen bg-background transition-theme"
     >
+      <WelcomeModal />
       <SubjectPickerDialog open={subjectPickerOpen} onOpenChange={setSubjectPickerOpen} />
       
       <Header />
@@ -50,14 +52,12 @@ const Index = () => {
           totalLessons={totalLessons}
         />
         
-        {/* Study Streak Banner */}
         <section className="py-4">
           <div className="container mx-auto px-4">
             <StudyStreakBanner className="max-w-4xl mx-auto" />
           </div>
         </section>
         
-        {/* Continue Studying Section */}
         <section className="py-4">
           <div className="container mx-auto px-4">
             <ContinueStudying className="max-w-4xl mx-auto" />
@@ -73,6 +73,7 @@ const Index = () => {
       </main>
 
       <Footer />
+      <BackToTop />
     </motion.div>
   );
 };

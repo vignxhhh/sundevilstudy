@@ -10,6 +10,8 @@ import TopicChecklist from '@/components/TopicChecklist';
 import ConceptGenome from '@/components/ConceptGenome';
 import ExamCramMode from '@/components/ExamCramMode';
 import FormulaSheet from '@/components/FormulaSheet';
+import Breadcrumbs from '@/components/Breadcrumbs';
+import BackToTop from '@/components/BackToTop';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { Lesson, Topic, Chapter } from '@/types/course';
 import { cn } from '@/lib/utils';
@@ -132,31 +134,32 @@ const Course = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       {/* Top Header */}
-      <header className="h-14 border-b bg-card/80 backdrop-blur-xl flex items-center justify-between px-4 sticky top-0 z-50">
-        <div className="flex items-center gap-4">
-          <Button 
-            variant="ghost" 
-            size="icon"
-            className="lg:hidden"
-            onClick={() => setShowSidebar(!showSidebar)}
-          >
-            {showSidebar ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </Button>
-          <Link to={`/subject/${course.subject}`}>
-            <Button variant="ghost" size="sm" className="gap-2">
-              <ArrowLeft className="h-4 w-4" />
-              <span className="hidden sm:inline">Back</span>
+      <header className="h-auto border-b bg-card/80 backdrop-blur-xl sticky top-0 z-50">
+        <div className="flex h-14 items-center justify-between px-4">
+          <div className="flex items-center gap-4">
+            <Button 
+              variant="ghost" 
+              size="icon"
+              className="lg:hidden"
+              onClick={() => setShowSidebar(!showSidebar)}
+            >
+              {showSidebar ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </Button>
-          </Link>
-          <div className="flex items-center gap-2">
-            <BookOpen className="h-5 w-5 text-primary" />
-            <span className="font-semibold">{course.code}</span>
+            <Link to={`/subject/${course.subject}`}>
+              <Button variant="ghost" size="sm" className="gap-2">
+                <ArrowLeft className="h-4 w-4" />
+                <span className="hidden sm:inline">Back</span>
+              </Button>
+            </Link>
+            <div className="flex items-center gap-2">
+              <BookOpen className="h-5 w-5 text-primary" />
+              <span className="font-semibold">{course.code}</span>
+            </div>
           </div>
-        </div>
-        
-        <div className="text-sm text-muted-foreground hidden md:block">
-          {course.title}
-        </div>
+          
+          <div className="text-sm text-muted-foreground hidden md:block">
+            {course.title}
+          </div>
 
         <div className="flex items-center gap-2">
           <Link to={`/practice-tests/${course.id}`}>
@@ -203,6 +206,14 @@ const Course = () => {
             {showChecklist ? 'Hide Panel' : 'Topic Checklist'}
           </Button>
           <ThemeToggle />
+        </div>
+        {/* Breadcrumbs */}
+        <div className="px-4 py-1.5 border-t bg-secondary/30">
+          <Breadcrumbs items={[
+            { label: course.subject.charAt(0).toUpperCase() + course.subject.slice(1), href: `/subject/${course.subject}` },
+            { label: course.code, href: `/course/${course.id}` },
+            ...(activeLesson ? [{ label: activeLesson.title }] : []),
+          ]} />
         </div>
       </header>
 
@@ -310,6 +321,7 @@ const Course = () => {
           </div>
         )}
       </div>
+      <BackToTop />
     </div>
   );
 };
