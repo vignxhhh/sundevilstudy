@@ -13,12 +13,13 @@ const footerLinks = {
   resources: [
     { label: 'Practice Tests', href: '/practice-tests/mat-265' },
     { label: 'Flashcards', href: '/study/math/cram' },
-    { label: 'Study Timer', href: '/study/math/deep-dive' },
+    { label: 'Study Hub', href: '/study-hub' },
     { label: 'Audio Notes', href: '/study/math/audio-notes' },
   ],
   asuLinks: [
     { label: 'ASU Course Catalog', href: 'https://catalog.asu.edu/', external: true },
     { label: 'ASU Engineering', href: 'https://engineering.asu.edu/', external: true },
+    { label: 'ASU Tutoring Services', href: 'https://tutoring.asu.edu/', external: true },
     { label: 'ASU Math Department', href: 'https://math.asu.edu/', external: true },
   ],
 };
@@ -39,6 +40,9 @@ export default function Footer() {
             </Link>
             <p className="text-sm text-muted-foreground mb-4">
               Your complete study companion for ASU Engineering courses. Notes, flashcards, practice tests—all in one place.
+            </p>
+            <p className="text-sm text-muted-foreground italic">
+              Made for Sun Devils, by Sun Devils 😈
             </p>
           </div>
 
@@ -99,10 +103,10 @@ export default function Footer() {
 
         <div className="border-t mt-10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-sm text-muted-foreground text-center md:text-left">
-            © 2025 SunDevilStudy. Made for ASU Engineering Students. Go Devils! 🔱
+            © 2025 SunDevilStudy. Fear the Fork! 🔱
           </p>
           <p className="text-xs text-muted-foreground/60 text-center md:text-right">
-            Not officially affiliated with Arizona State University
+            Unofficial study resource — not affiliated with Arizona State University
           </p>
         </div>
       </div>

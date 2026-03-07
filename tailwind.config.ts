@@ -14,7 +14,7 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['Space Grotesk', 'Inter', 'system-ui', 'sans-serif'],
+        sans: ['Helvetica Neue', 'Arial', 'Nimbus Sans', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",
