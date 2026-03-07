@@ -8,6 +8,7 @@ import { mathCourses } from './mathCourses';
 import { scienceCourses } from './scienceCourses';
 import { cseCourses } from './cseCourses';
 import { eeeCourses } from './eeeCourses';
+import { newCourses } from './newCourses';
 
 export const subjects: Subject[] = [
   {

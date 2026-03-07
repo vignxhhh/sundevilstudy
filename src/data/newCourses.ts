@@ -82,8 +82,8 @@ export const newCourses: Course[] = [
                 content: 'An eigenvector of A is a nonzero vector v such that Av = λv for some scalar λ (the eigenvalue). Geometrically, A stretches v by the factor λ without changing its direction.\n\nTo find eigenvalues, solve det(A − λI) = 0. This characteristic equation is a polynomial of degree n in λ. Once eigenvalues are found, substitute each back into (A − λI)v = 0 and solve for the eigenvectors.\n\nEigenvalues are fundamental in stability analysis, vibrations, quantum mechanics, Google\'s PageRank algorithm, and principal component analysis (PCA) in data science.',
                 keyPoints: ['Av = λv defines eigenvalues and eigenvectors', 'Characteristic equation: det(A − λI) = 0', 'Applications: stability, PCA, PageRank'],
                 flashcards: [
-                  { front: 'What equation defines eigenvalues?', back: 'det(A − λI) = 0 (the characteristic equation)' },
-                  { front: 'What is the geometric meaning of an eigenvector?', back: 'A direction that is only scaled (not rotated) by the transformation A' }
+                  { id: 'mat342-fc1', front: 'What equation defines eigenvalues?', back: 'det(A − λI) = 0 (the characteristic equation)' },
+                  { id: 'mat342-fc2', front: 'What is the geometric meaning of an eigenvector?', back: 'A direction that is only scaled (not rotated) by the transformation A' }
                 ] }
             ]
           },
