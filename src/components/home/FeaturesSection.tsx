@@ -1,30 +1,42 @@
 import { motion } from 'framer-motion';
-import { BookOpen, Brain, Volume2, Target, CheckCircle } from 'lucide-react';
+import { BookOpen, Brain, Volume2, Target, CheckCircle, Cpu, LineChart, Shield } from 'lucide-react';
 
 const features = [
   {
     icon: BookOpen,
     title: 'Detailed Notes',
-    description: 'Comprehensive course notes with visual diagrams aligned to ASU syllabi',
+    description: 'Comprehensive course notes with visual diagrams, formulas, and exam tips aligned to ASU syllabi',
     color: 'bg-primary/10 text-primary',
   },
   {
     icon: Brain,
     title: 'Smart Flashcards',
-    description: 'Interactive flashcards with spaced repetition and mastery tracking',
+    description: 'SM-2 spaced repetition algorithm adapts to your mastery level for optimal retention',
     color: 'bg-accent/20 text-accent-foreground',
   },
   {
     icon: Volume2,
     title: 'Audio Revision',
-    description: 'AI-powered voice lectures for studying on the go',
+    description: 'AI-powered voice lectures for studying while commuting, exercising, or relaxing',
     color: 'bg-success/10 text-success',
   },
   {
     icon: Target,
     title: 'Practice Tests',
-    description: 'Exam-style questions with instant feedback and explanations',
+    description: 'Exam-style questions with instant feedback, explanations, and score tracking',
     color: 'bg-warning/10 text-warning',
+  },
+  {
+    icon: Cpu,
+    title: 'Interactive Simulators',
+    description: 'Physics, circuit, and math visualizers to build deep conceptual understanding',
+    color: 'bg-primary/10 text-primary',
+  },
+  {
+    icon: LineChart,
+    title: 'Progress Tracking',
+    description: 'XP, streaks, achievements, and study analytics to keep you motivated',
+    color: 'bg-success/10 text-success',
   },
 ];
 
@@ -42,19 +54,20 @@ const containerVariants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.1,
-      delayChildren: 0.2
+      staggerChildren: 0.08,
+      delayChildren: 0.1
     }
   }
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, y: 25, scale: 0.95 },
   visible: { 
     opacity: 1, 
     y: 0,
+    scale: 1,
     transition: {
-      duration: 0.4,
+      duration: 0.5,
       ease: "easeOut" as const
     }
   }
@@ -71,9 +84,13 @@ export default function FeaturesSection() {
           transition={{ duration: 0.5 }}
           className="section-header"
         >
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
+            <Shield className="h-4 w-4" />
+            Built for Sun Devils
+          </div>
           <h2 className="section-title">Everything You Need to Succeed</h2>
           <p className="section-subtitle">
-            Complete study toolkit designed for ASU Sun Devils
+            A complete study toolkit designed specifically for ASU engineering students
           </p>
         </motion.div>
 
@@ -83,24 +100,24 @@ export default function FeaturesSection() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
-          className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 max-w-6xl mx-auto mb-16"
+          className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto mb-16"
         >
           {features.map((feature) => (
             <motion.div 
               key={feature.title}
               variants={itemVariants}
-              whileHover={{ y: -5, transition: { duration: 0.2 } }}
-              className="feature-card group cursor-pointer"
+              whileHover={{ y: -8, transition: { duration: 0.25 } }}
+              className="feature-card group cursor-default"
             >
               <motion.div 
                 className={`feature-icon ${feature.color}`}
-                whileHover={{ scale: 1.1, rotate: 3 }}
+                whileHover={{ scale: 1.15, rotate: 5 }}
                 transition={{ type: "spring", stiffness: 300 }}
               >
                 <feature.icon className="h-7 w-7" />
               </motion.div>
-              <h3 className="text-xl font-semibold mb-2 transition-colors group-hover:text-primary">{feature.title}</h3>
-              <p className="text-muted-foreground text-sm transition-colors group-hover:text-foreground">
+              <h3 className="text-xl font-bold mb-2 transition-colors group-hover:text-primary">{feature.title}</h3>
+              <p className="text-muted-foreground text-sm leading-relaxed transition-colors group-hover:text-foreground">
                 {feature.description}
               </p>
             </motion.div>
@@ -113,7 +130,7 @@ export default function FeaturesSection() {
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            className="text-xl font-semibold text-center mb-8"
+            className="text-xl font-bold text-center mb-8"
           >
             What students get
           </motion.h3>
@@ -128,8 +145,8 @@ export default function FeaturesSection() {
               <motion.div 
                 key={benefit}
                 variants={itemVariants}
-                whileHover={{ scale: 1.02, x: 5 }}
-                className="flex items-center gap-3 p-3 rounded-lg bg-card border transition-all duration-300 hover:border-primary/50 hover:shadow-md cursor-default"
+                whileHover={{ scale: 1.03, x: 5 }}
+                className="flex items-center gap-3 p-4 rounded-xl bg-card border transition-all duration-300 hover:border-primary/50 hover:shadow-md cursor-default"
               >
                 <CheckCircle className="h-5 w-5 text-success shrink-0" />
                 <span className="text-sm font-medium">{benefit}</span>
