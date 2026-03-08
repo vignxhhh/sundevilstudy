@@ -82,6 +82,7 @@ const Index = () => {
 
       <Footer />
       <BackToTop />
+      <AttentionMonitor />
     </motion.div>
   );
 };
