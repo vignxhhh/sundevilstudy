@@ -15,6 +15,8 @@ import SubjectPickerDialog from '@/components/SubjectPickerDialog';
 import ContinueStudying from '@/components/ContinueStudying';
 import BackToTop from '@/components/BackToTop';
 import WelcomeModal from '@/components/WelcomeModal';
+import AttentionMonitor from '@/components/AttentionMonitor';
+import KnowledgeGarden from '@/components/KnowledgeGarden';
 
 const Index = () => {
   const [subjectPickerOpen, setSubjectPickerOpen] = useState(false);
