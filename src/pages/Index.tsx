@@ -66,6 +66,12 @@ const Index = () => {
           </div>
         </section>
 
+        <section className="py-4">
+          <div className="container mx-auto px-4 max-w-4xl">
+            <KnowledgeGarden />
+          </div>
+        </section>
+
         <OnboardingSection />
         <SubjectsSection />
         <PopularCoursesSection />
