@@ -3400,7 +3400,7 @@ const mergeCourses = (...courseLists: Course[][]): Course[] => {
 };
 
 // Merge all courses from different data files, combining duplicates
-export const courses: Course[] = mergeCourses(baseCourses, additionalCourses, extendedCourses, expandedCourses, engineeringCourses, foundationCourses, mathCourses, scienceCourses, cseCourses, eeeCourses, newCourses);
+export const courses: Course[] = mergeCourses(baseCourses, additionalCourses, extendedCourses, expandedCourses, engineeringCourses, foundationCourses, mathCourses, scienceCourses, cseCourses, eeeCourses, newCourses, moreMathScienceCourses);
 
 // Export helper functions
 export const getCoursesBySubject = (subjectId: string) =>
