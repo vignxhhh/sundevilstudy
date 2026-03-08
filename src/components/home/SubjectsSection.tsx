@@ -2,27 +2,27 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { subjects, courses } from '@/data/courses';
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight, Compass } from 'lucide-react';
 
 const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.08,
-      delayChildren: 0.2
+      staggerChildren: 0.06,
+      delayChildren: 0.1
     }
   }
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 20, scale: 0.95 },
+  hidden: { opacity: 0, y: 25, scale: 0.92 },
   visible: { 
     opacity: 1, 
     y: 0, 
     scale: 1,
     transition: {
-      duration: 0.4,
+      duration: 0.45,
       ease: "easeOut" as const
     }
   }
@@ -39,9 +39,13 @@ export default function SubjectsSection() {
           transition={{ duration: 0.5 }}
           className="section-header"
         >
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent/20 text-accent-foreground text-sm font-medium mb-4">
+            <Compass className="h-4 w-4" />
+            Explore
+          </div>
           <h2 className="section-title">Browse by Subject</h2>
           <p className="section-subtitle">
-            Select a discipline to explore available courses and study materials
+            Select a discipline to explore courses, notes, and study materials
           </p>
         </motion.div>
 
@@ -66,7 +70,7 @@ export default function SubjectsSection() {
                       <div className="flex items-start justify-between">
                         <motion.div 
                           className="text-4xl"
-                          whileHover={{ scale: 1.2, rotate: 6 }}
+                          whileHover={{ scale: 1.3, rotate: 10 }}
                           transition={{ type: "spring", stiffness: 300 }}
                         >
                           {subject.icon}
@@ -78,14 +82,14 @@ export default function SubjectsSection() {
                       </CardTitle>
                     </CardHeader>
                     <CardContent className="pt-0">
-                      <p className="text-sm text-muted-foreground mb-3 line-clamp-2">
+                      <p className="text-sm text-muted-foreground mb-4 line-clamp-2 leading-relaxed">
                         {subject.description}
                       </p>
                       <div className="flex items-center gap-3 text-xs text-muted-foreground">
-                        <span className="badge-primary text-xs py-0.5 px-2 transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
+                        <span className="badge-primary text-xs py-0.5 px-2.5 transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
                           {subjectCourses.length} courses
                         </span>
-                        <span>{totalLessons} lessons</span>
+                        <span className="font-medium">{totalLessons} lessons</span>
                       </div>
                     </CardContent>
                   </Card>

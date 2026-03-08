@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Zap, BookOpen, FileText, Volume2, Timer, Brain } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Brain, BookOpen, FileText, Volume2 } from 'lucide-react';
 
 const studyModes = [
   {
@@ -8,8 +9,9 @@ const studyModes = [
     subtitle: 'Quick Review',
     icon: Brain,
     gradient: 'from-orange-400 to-rose-500',
-    description: 'Rapid-fire flashcard review before exams',
+    description: 'SM-2 powered spaced repetition flashcards that adapt to your learning pace',
     href: '/study/math/cram',
+    stat: '500+ cards',
   },
   {
     id: 'deep-dive',
@@ -17,8 +19,9 @@ const studyModes = [
     subtitle: 'Deep Dive',
     icon: BookOpen,
     gradient: 'from-blue-400 to-indigo-500',
-    description: 'In-depth chapter exploration with visual diagrams',
+    description: 'In-depth lessons with visual diagrams, formulas, and worked examples',
     href: '/subject/math',
+    stat: '30+ courses',
   },
   {
     id: 'exam-review',
@@ -26,8 +29,9 @@ const studyModes = [
     subtitle: 'Quizzes',
     icon: FileText,
     gradient: 'from-emerald-400 to-teal-500',
-    description: 'Timed practice tests with detailed explanations',
+    description: 'Timed practice tests with detailed step-by-step explanations',
     href: '/practice-tests/mat-265',
+    stat: 'Instant feedback',
   },
   {
     id: 'audio-notes',
@@ -35,41 +39,77 @@ const studyModes = [
     subtitle: 'Listen & Learn',
     icon: Volume2,
     gradient: 'from-purple-400 to-violet-500',
-    description: 'AI-powered voice revision for on-the-go study',
+    description: 'AI-powered voice revision lectures for studying on the go',
     href: '/study/math/audio-notes',
+    stat: 'Any lesson',
   },
 ];
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.1, delayChildren: 0.1 }
+  }
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 25, scale: 0.95 },
+  visible: { 
+    opacity: 1, y: 0, scale: 1,
+    transition: { duration: 0.5, ease: "easeOut" as const }
+  }
+};
 
 export default function StudyModesSection() {
   return (
     <section className="section">
       <div className="container mx-auto px-4">
-        <div className="section-header">
-          <h2 className="section-title">Study Modes</h2>
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="section-header"
+        >
+          <h2 className="section-title">Study Your Way</h2>
           <p className="section-subtitle">
-            Choose how you want to learn based on your goals
+            Choose how you want to learn — visual, audio, or test-based
           </p>
-        </div>
+        </motion.div>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 max-w-5xl mx-auto">
+        <motion.div 
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-50px" }}
+          className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 max-w-6xl mx-auto"
+        >
           {studyModes.map((mode) => (
-            <Link
-              key={mode.id}
-              to={mode.href}
-              className="group relative overflow-hidden rounded-2xl border bg-card p-6 transition-all duration-300 hover:border-primary/30 hover:shadow-lg focus-ring"
-            >
-              <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${mode.gradient} flex items-center justify-center mb-4 transition-transform duration-300 group-hover:scale-110`}>
-                <mode.icon className="h-7 w-7 text-white" />
-              </div>
-              <h3 className="font-bold text-lg mb-1">{mode.title}</h3>
-              <p className="text-sm text-primary font-medium mb-2">{mode.subtitle}</p>
-              <p className="text-sm text-muted-foreground">{mode.description}</p>
-              
-              {/* Hover gradient overlay */}
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
-            </Link>
+            <motion.div key={mode.id} variants={itemVariants}>
+              <Link
+                to={mode.href}
+                className="group relative overflow-hidden rounded-2xl border bg-card p-6 transition-all duration-300 hover:border-primary/30 hover:shadow-xl focus-ring block h-full"
+              >
+                <motion.div 
+                  className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${mode.gradient} flex items-center justify-center mb-5 shadow-lg`}
+                  whileHover={{ scale: 1.15, rotate: 5 }}
+                  transition={{ type: "spring", stiffness: 200 }}
+                >
+                  <mode.icon className="h-8 w-8 text-white" />
+                </motion.div>
+                <h3 className="font-bold text-xl mb-1 group-hover:text-primary transition-colors">{mode.title}</h3>
+                <p className="text-sm text-primary font-semibold mb-3">{mode.subtitle}</p>
+                <p className="text-sm text-muted-foreground mb-4 leading-relaxed">{mode.description}</p>
+                <span className="inline-flex items-center text-xs font-medium px-3 py-1 rounded-full bg-secondary text-muted-foreground">
+                  {mode.stat}
+                </span>
+                
+                {/* Hover gradient overlay */}
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
+              </Link>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

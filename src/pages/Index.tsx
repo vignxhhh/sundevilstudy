@@ -15,6 +15,8 @@ import SubjectPickerDialog from '@/components/SubjectPickerDialog';
 import ContinueStudying from '@/components/ContinueStudying';
 import BackToTop from '@/components/BackToTop';
 import WelcomeModal from '@/components/WelcomeModal';
+import AttentionMonitor from '@/components/AttentionMonitor';
+import KnowledgeGarden from '@/components/KnowledgeGarden';
 
 const Index = () => {
   const [subjectPickerOpen, setSubjectPickerOpen] = useState(false);
@@ -64,6 +66,12 @@ const Index = () => {
           </div>
         </section>
 
+        <section className="py-4">
+          <div className="container mx-auto px-4 max-w-4xl">
+            <KnowledgeGarden />
+          </div>
+        </section>
+
         <OnboardingSection />
         <SubjectsSection />
         <PopularCoursesSection />
@@ -74,6 +82,7 @@ const Index = () => {
 
       <Footer />
       <BackToTop />
+      <AttentionMonitor />
     </motion.div>
   );
 };

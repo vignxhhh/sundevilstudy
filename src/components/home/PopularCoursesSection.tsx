@@ -1,23 +1,44 @@
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { courses } from '@/data/courses';
-import { Clock, BookOpen, ChevronRight, Star } from 'lucide-react';
+import { Clock, BookOpen, ChevronRight, Star, TrendingUp } from 'lucide-react';
 
 // Import hero images
 import heroMath from '@/assets/hero-math.jpg';
 import heroPhysics from '@/assets/hero-physics.jpg';
 import heroChemistry from '@/assets/hero-chemistry.jpg';
 import heroCse from '@/assets/hero-cse.jpg';
+import heroBiology from '@/assets/hero-biology.jpg';
+import heroMae from '@/assets/hero-mae.jpg';
 
 const subjectImages: Record<string, string> = {
   math: heroMath,
   physics: heroPhysics,
   chemistry: heroChemistry,
   cse: heroCse,
+  biology: heroBiology,
+  mae: heroMae,
 };
 
 // Get most popular courses (first 6)
 const popularCourses = courses.slice(0, 6);
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.1, delayChildren: 0.1 }
+  }
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 30, scale: 0.95 },
+  visible: { 
+    opacity: 1, y: 0, scale: 1,
+    transition: { duration: 0.5, ease: "easeOut" as const }
+  }
+};
 
 export default function PopularCoursesSection() {
   const getTotalLessons = (course: typeof courses[0]) => {
@@ -50,75 +71,96 @@ export default function PopularCoursesSection() {
   return (
     <section className="section">
       <div className="container mx-auto px-4">
-        <div className="section-header">
-          <div className="flex items-center justify-center gap-2 mb-4 animate-fade-in">
-            <Star className="h-5 w-5 text-accent fill-accent animate-pulse" />
-            <span className="text-sm font-medium text-accent">Most Popular</span>
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="section-header"
+        >
+          <div className="flex items-center justify-center gap-2 mb-4">
+            <TrendingUp className="h-5 w-5 text-primary" />
+            <span className="text-sm font-semibold text-primary">Most Popular</span>
           </div>
           <h2 className="section-title">Top Courses</h2>
           <p className="section-subtitle">
             Join hundreds of Sun Devils already studying with these courses
           </p>
-        </div>
+        </motion.div>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto">
-          {popularCourses.map((course, index) => (
-            <Link 
-              key={course.id} 
-              to={`/course/${course.id}`}
-              className="animate-fade-in"
-              style={{ animationDelay: `${index * 0.1}s` }}
-            >
-              <div className="course-card h-full group">
-                {/* Course Image */}
-                <div className="course-card-image">
-                  <img 
-                    src={subjectImages[course.subject] || heroMath}
-                    alt={course.title}
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
-                    <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-primary/90 text-white transition-all duration-300 group-hover:bg-primary group-hover:scale-105">
-                      {getTotalLessons(course)} lessons
-                    </span>
-                    <span className="text-xs text-white/80 flex items-center gap-1">
-                      <Clock className="h-3 w-3" />
-                      {getTotalDuration(course)}
-                    </span>
-                  </div>
-                </div>
-                
-                {/* Course Info */}
-                <div className="p-4">
-                  <div className="font-mono text-sm text-primary font-semibold mb-1 transition-all duration-300 group-hover:tracking-wider">{course.code}</div>
-                  <h3 className="font-bold text-lg leading-tight group-hover:text-primary transition-colors line-clamp-2 mb-2">
-                    {course.title}
-                  </h3>
-                  <div className="flex items-center gap-3 text-sm text-muted-foreground mb-4">
-                    <div className="flex items-center gap-1">
-                      <BookOpen className="h-3.5 w-3.5" />
-                      <span>{course.chapters.length} chapters</span>
+        <motion.div 
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-50px" }}
+          className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto"
+        >
+          {popularCourses.map((course) => (
+            <motion.div key={course.id} variants={itemVariants}>
+              <Link to={`/course/${course.id}`}>
+                <motion.div 
+                  className="course-card h-full group"
+                  whileHover={{ y: -6 }}
+                  transition={{ duration: 0.25 }}
+                >
+                  {/* Course Image */}
+                  <div className="course-card-image">
+                    <img 
+                      src={subjectImages[course.subject] || heroMath}
+                      alt={course.title}
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                    <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
+                      <span className="text-xs font-semibold px-3 py-1.5 rounded-full bg-primary/90 text-white transition-all duration-300 group-hover:bg-primary group-hover:scale-105">
+                        {getTotalLessons(course)} lessons
+                      </span>
+                      <span className="text-xs text-white/80 flex items-center gap-1 font-medium">
+                        <Clock className="h-3 w-3" />
+                        {getTotalDuration(course)}
+                      </span>
                     </div>
                   </div>
-                  <Button className="w-full transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground group-hover:scale-[1.02]" variant="outline" size="sm">
-                    Start Learning
-                    <ChevronRight className="h-4 w-4 ml-1 transition-transform group-hover:translate-x-1" />
-                  </Button>
-                </div>
-              </div>
-            </Link>
+                  
+                  {/* Course Info */}
+                  <div className="p-5">
+                    <div className="font-mono text-sm text-primary font-bold mb-1 transition-all duration-300 group-hover:tracking-wider">{course.code}</div>
+                    <h3 className="font-bold text-lg leading-tight group-hover:text-primary transition-colors line-clamp-2 mb-3">
+                      {course.title}
+                    </h3>
+                    <div className="flex items-center gap-3 text-sm text-muted-foreground mb-4">
+                      <div className="flex items-center gap-1">
+                        <BookOpen className="h-3.5 w-3.5" />
+                        <span>{course.chapters.length} chapters</span>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <Star className="h-3.5 w-3.5 fill-accent text-accent" />
+                        <span className="text-xs font-medium">Popular</span>
+                      </div>
+                    </div>
+                    <Button className="w-full transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground group-hover:scale-[1.02]" variant="outline" size="sm">
+                      Start Learning
+                      <ChevronRight className="h-4 w-4 ml-1 transition-transform group-hover:translate-x-1" />
+                    </Button>
+                  </div>
+                </motion.div>
+              </Link>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
 
-        <div className="text-center mt-10">
+        <motion.div 
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          className="text-center mt-12"
+        >
           <Link to="/#subjects-section">
-            <Button variant="outline" size="lg" className="rounded-full group transition-all duration-300 hover:scale-105 active:scale-95">
+            <Button variant="outline" size="lg" className="rounded-full group transition-all duration-300 hover:scale-105 active:scale-95 px-8 font-semibold">
               View All Courses
               <ChevronRight className="h-5 w-5 ml-1 transition-transform group-hover:translate-x-1" />
             </Button>
           </Link>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
