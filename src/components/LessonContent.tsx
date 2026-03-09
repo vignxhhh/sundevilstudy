@@ -47,6 +47,8 @@ interface LessonContentProps {
   onNext: () => void;
   hasPrevious: boolean;
   hasNext: boolean;
+  allTopics?: { topic: Topic; chapter: Chapter }[];
+  onNavigateToTopic?: (topicId: string) => void;
 }
 
 // Practice questions for each lesson type
