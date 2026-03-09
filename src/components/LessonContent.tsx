@@ -798,6 +798,15 @@ ${lesson.visualExamples?.map(v => `- ${v.title}: ${v.mainFormula || 'N/A'}`).joi
 
                 {/* Real World Applications */}
                 <RealWorldApplications topicTitle={topic.title} subject="engineering" />
+
+                {/* Related Concepts */}
+                {allTopics && (
+                  <RelatedConcepts
+                    currentTopic={topic}
+                    allTopics={allTopics}
+                    onNavigateToTopic={onNavigateToTopic}
+                  />
+                )}
               </div>
             )}
 
