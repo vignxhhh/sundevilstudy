@@ -37,6 +37,9 @@ import EnhancedNotesRenderer from './EnhancedNotesRenderer';
 import ExplainStyleSelector, { ExplanationStyle, transformContentByStyle } from './ExplainStyleSelector';
 import RealWorldApplications from './RealWorldApplications';
 import { ContentQualityBadge, ExamImportanceIndicator } from './ContentQualityBadge';
+import LearningObjectives from './LearningObjectives';
+import PrerequisitesChecklist from './PrerequisitesChecklist';
+import RelatedConcepts from './RelatedConcepts';
 
 interface LessonContentProps {
   lesson: Lesson;
@@ -47,6 +50,8 @@ interface LessonContentProps {
   onNext: () => void;
   hasPrevious: boolean;
   hasNext: boolean;
+  allTopics?: { topic: Topic; chapter: Chapter }[];
+  onNavigateToTopic?: (topicId: string) => void;
 }
 
 // Practice questions for each lesson type
@@ -150,7 +155,9 @@ const LessonContent = ({
   onPrevious, 
   onNext, 
   hasPrevious, 
-  hasNext 
+  hasNext,
+  allTopics,
+  onNavigateToTopic,
 }: LessonContentProps) => {
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
@@ -712,6 +719,19 @@ ${lesson.visualExamples?.map(v => `- ${v.title}: ${v.mainFormula || 'N/A'}`).joi
                   </Button>
                 </div>
 
+                {/* Learning Objectives */}
+                <LearningObjectives lesson={lesson} topicTitle={topic.title} />
+
+                {/* Prerequisites Checklist */}
+                {allTopics && (
+                  <PrerequisitesChecklist
+                    chapter={chapter}
+                    topic={topic}
+                    allTopics={allTopics}
+                    onNavigateToTopic={onNavigateToTopic}
+                  />
+                )}
+
                 {/* Explain Style Selector */}
                 <ExplainStyleSelector 
                   currentStyle={explanationStyle} 
@@ -778,6 +798,15 @@ ${lesson.visualExamples?.map(v => `- ${v.title}: ${v.mainFormula || 'N/A'}`).joi
 
                 {/* Real World Applications */}
                 <RealWorldApplications topicTitle={topic.title} subject="engineering" />
+
+                {/* Related Concepts */}
+                {allTopics && (
+                  <RelatedConcepts
+                    currentTopic={topic}
+                    allTopics={allTopics}
+                    onNavigateToTopic={onNavigateToTopic}
+                  />
+                )}
               </div>
             )}
 
