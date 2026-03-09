@@ -37,6 +37,9 @@ import EnhancedNotesRenderer from './EnhancedNotesRenderer';
 import ExplainStyleSelector, { ExplanationStyle, transformContentByStyle } from './ExplainStyleSelector';
 import RealWorldApplications from './RealWorldApplications';
 import { ContentQualityBadge, ExamImportanceIndicator } from './ContentQualityBadge';
+import LearningObjectives from './LearningObjectives';
+import PrerequisitesChecklist from './PrerequisitesChecklist';
+import RelatedConcepts from './RelatedConcepts';
 
 interface LessonContentProps {
   lesson: Lesson;
