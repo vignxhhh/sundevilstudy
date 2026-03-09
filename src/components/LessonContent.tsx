@@ -719,6 +719,19 @@ ${lesson.visualExamples?.map(v => `- ${v.title}: ${v.mainFormula || 'N/A'}`).joi
                   </Button>
                 </div>
 
+                {/* Learning Objectives */}
+                <LearningObjectives lesson={lesson} topicTitle={topic.title} />
+
+                {/* Prerequisites Checklist */}
+                {allTopics && (
+                  <PrerequisitesChecklist
+                    chapter={chapter}
+                    topic={topic}
+                    allTopics={allTopics}
+                    onNavigateToTopic={onNavigateToTopic}
+                  />
+                )}
+
                 {/* Explain Style Selector */}
                 <ExplainStyleSelector 
                   currentStyle={explanationStyle} 
