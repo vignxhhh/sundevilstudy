@@ -248,6 +248,11 @@ const Course = () => {
               onNext={handleNext}
               hasPrevious={currentIndex > 0}
               hasNext={currentIndex < allLessons.length - 1}
+              allTopics={allLessons.map(l => ({ topic: l.topic, chapter: l.chapter }))}
+              onNavigateToTopic={(topicId) => {
+                const idx = allLessons.findIndex(l => l.topic.id === topicId);
+                if (idx !== -1) setCurrentIndex(idx);
+              }}
             />
           ) : (
             <div className="flex-1 flex items-center justify-center">
