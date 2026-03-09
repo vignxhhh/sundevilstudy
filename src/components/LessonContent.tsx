@@ -152,7 +152,9 @@ const LessonContent = ({
   onPrevious, 
   onNext, 
   hasPrevious, 
-  hasNext 
+  hasNext,
+  allTopics,
+  onNavigateToTopic,
 }: LessonContentProps) => {
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
