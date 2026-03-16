@@ -201,7 +201,12 @@ const LessonContent = ({
     setShowResult(false);
     setScore(0);
     setQuestionsAnswered(0);
-  }, [lesson.id]);
+
+    // Track concept in brain bandwidth
+    if ((window as any).__brainBandwidth) {
+      (window as any).__brainBandwidth.addConcept(lesson.title);
+    }
+  }, [lesson.id, lesson.title]);
 
   const getMaleVoice = (): SpeechSynthesisVoice | null => {
     const voices = window.speechSynthesis.getVoices();
