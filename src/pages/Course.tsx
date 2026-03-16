@@ -332,6 +332,7 @@ const Course = () => {
           </div>
         )}
       </div>
+      <WorkingMemoryAssistant />
       <BackToTop />
     </div>
   );
