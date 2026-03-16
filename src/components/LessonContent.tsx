@@ -40,6 +40,8 @@ import { ContentQualityBadge, ExamImportanceIndicator } from './ContentQualityBa
 import LearningObjectives from './LearningObjectives';
 import PrerequisitesChecklist from './PrerequisitesChecklist';
 import RelatedConcepts from './RelatedConcepts';
+import CognitiveScaffolding from './CognitiveScaffolding';
+import { addToWorkingMemory } from './WorkingMemoryAssistant';
 
 interface LessonContentProps {
   lesson: Lesson;
