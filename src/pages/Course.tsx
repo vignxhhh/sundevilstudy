@@ -207,6 +207,9 @@ const Course = () => {
             >
               {showChecklist ? 'Hide Panel' : 'Topic Checklist'}
             </Button>
+            <div className="relative">
+              <BrainBandwidthMonitor />
+            </div>
             <ThemeToggle />
           </div>
         </div>
