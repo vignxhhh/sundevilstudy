@@ -740,6 +740,12 @@ ${lesson.visualExamples?.map(v => `- ${v.title}: ${v.mainFormula || 'N/A'}`).joi
                   onStyleChange={setExplanationStyle} 
                 />
 
+                {/* Cognitive Scaffolding */}
+                <CognitiveScaffolding 
+                  content={lesson.content} 
+                  keyPoints={lesson.keyPoints} 
+                />
+
                 {/* Enhanced Notes Content */}
                 <div className="bg-card rounded-xl border p-6 md:p-8">
                   <EnhancedNotesRenderer 
