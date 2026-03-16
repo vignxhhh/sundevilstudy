@@ -13,6 +13,8 @@ import FormulaSheet from '@/components/FormulaSheet';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import BackToTop from '@/components/BackToTop';
 import { ThemeToggle } from '@/components/ThemeToggle';
+import BrainBandwidthMonitor from '@/components/BrainBandwidthMonitor';
+import WorkingMemoryAssistant from '@/components/WorkingMemoryAssistant';
 import { Lesson, Topic, Chapter } from '@/types/course';
 import { cn } from '@/lib/utils';
 import { celebrateLessonComplete } from '@/lib/celebrations';
@@ -205,6 +207,9 @@ const Course = () => {
             >
               {showChecklist ? 'Hide Panel' : 'Topic Checklist'}
             </Button>
+            <div className="relative">
+              <BrainBandwidthMonitor />
+            </div>
             <ThemeToggle />
           </div>
         </div>
@@ -327,6 +332,7 @@ const Course = () => {
           </div>
         )}
       </div>
+      <WorkingMemoryAssistant />
       <BackToTop />
     </div>
   );

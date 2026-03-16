@@ -40,6 +40,8 @@ import { ContentQualityBadge, ExamImportanceIndicator } from './ContentQualityBa
 import LearningObjectives from './LearningObjectives';
 import PrerequisitesChecklist from './PrerequisitesChecklist';
 import RelatedConcepts from './RelatedConcepts';
+import CognitiveScaffolding from './CognitiveScaffolding';
+import { addToWorkingMemory } from './WorkingMemoryAssistant';
 
 interface LessonContentProps {
   lesson: Lesson;
@@ -199,7 +201,12 @@ const LessonContent = ({
     setShowResult(false);
     setScore(0);
     setQuestionsAnswered(0);
-  }, [lesson.id]);
+
+    // Track concept in brain bandwidth
+    if ((window as any).__brainBandwidth) {
+      (window as any).__brainBandwidth.addConcept(lesson.title);
+    }
+  }, [lesson.id, lesson.title]);
 
   const getMaleVoice = (): SpeechSynthesisVoice | null => {
     const voices = window.speechSynthesis.getVoices();
@@ -738,6 +745,12 @@ ${lesson.visualExamples?.map(v => `- ${v.title}: ${v.mainFormula || 'N/A'}`).joi
                   onStyleChange={setExplanationStyle} 
                 />
 
+                {/* Cognitive Scaffolding */}
+                <CognitiveScaffolding 
+                  content={lesson.content} 
+                  keyPoints={lesson.keyPoints} 
+                />
+
                 {/* Enhanced Notes Content */}
                 <div className="bg-card rounded-xl border p-6 md:p-8">
                   <EnhancedNotesRenderer 
@@ -754,9 +767,21 @@ ${lesson.visualExamples?.map(v => `- ${v.title}: ${v.mainFormula || 'N/A'}`).joi
                     </h3>
                     <ul className="space-y-3">
                       {lesson.keyPoints.map((point, index) => (
-                        <li key={index} className="flex items-start gap-3">
+                        <li key={index} className="flex items-start gap-3 group">
                           <CheckCircle className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                          <span className="text-foreground leading-relaxed">{point}</span>
+                          <span className="text-foreground leading-relaxed flex-1">{point}</span>
+                          <button
+                            className="opacity-0 group-hover:opacity-100 text-[10px] text-muted-foreground hover:text-primary transition-all px-1.5 py-0.5 rounded bg-secondary/50"
+                            onClick={() => addToWorkingMemory({
+                              id: `${lesson.id}-kp-${index}`,
+                              text: point,
+                              type: 'keypoint',
+                              lessonTitle: lesson.title,
+                            })}
+                            title="Pin to Working Memory"
+                          >
+                            📌
+                          </button>
                         </li>
                       ))}
                     </ul>
