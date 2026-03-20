@@ -177,7 +177,7 @@ export const PomodoroTimer = ({ className }: PomodoroTimerProps) => {
   const [sessions, setSessions] = useState(0);
 
   useEffect(() => {
-    let interval: NodeJS.Timeout;
+    let interval: ReturnType<typeof setInterval>;
 
     if (isRunning) {
       interval = setInterval(() => {

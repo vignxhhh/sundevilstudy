@@ -53,7 +53,7 @@ const VideoPlayer = ({
   const [bars, setBars] = useState<number[]>(Array(40).fill(0));
 
   useEffect(() => {
-    let interval: NodeJS.Timeout;
+    let interval: ReturnType<typeof setInterval>;
     if (isSpeaking && !isPaused) {
       interval = setInterval(() => {
         setBars(prev => prev.map(() => Math.random() * 100));
