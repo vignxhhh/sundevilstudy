@@ -54,7 +54,7 @@ const StudyMode = () => {
 
   // Audio visualization animation
   useEffect(() => {
-    let interval: NodeJS.Timeout;
+    let interval: ReturnType<typeof setInterval>;
     if (isSpeaking && !isPaused) {
       interval = setInterval(() => {
         setAudioVisualBars(prev => prev.map(() => Math.random() * 80 + 20));
