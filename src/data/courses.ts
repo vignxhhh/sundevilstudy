@@ -11,6 +11,7 @@ import { eeeCourses } from './eeeCourses';
 import { newCourses } from './newCourses';
 import { moreMathScienceCourses } from './moreMathScienceCourses';
 import { extraCourses } from './extraCourses';
+import { stemExpansionCourses } from './stemExpansionCourses';
 
 export const subjects: Subject[] = [
   {
@@ -75,6 +76,20 @@ export const subjects: Subject[] = [
     color: 'from-cyan-500 to-teal-600',
     icon: '📊',
     description: 'Industrial systems and operations engineering'
+  },
+  {
+    id: 'bme',
+    name: 'Biomedical Engineering',
+    color: 'from-pink-500 to-rose-600',
+    icon: '🫀',
+    description: 'Medical devices, biomaterials, and healthcare engineering'
+  },
+  {
+    id: 'mse',
+    name: 'Materials Science',
+    color: 'from-indigo-500 to-blue-600',
+    icon: '🔬',
+    description: 'Material properties, crystal structures, and engineering materials'
   }
 ];
 
@@ -3401,7 +3416,7 @@ const mergeCourses = (...courseLists: Course[][]): Course[] => {
 };
 
 // Merge all courses from different data files, combining duplicates
-export const courses: Course[] = mergeCourses(baseCourses, additionalCourses, extendedCourses, expandedCourses, engineeringCourses, foundationCourses, mathCourses, scienceCourses, cseCourses, eeeCourses, newCourses, moreMathScienceCourses, extraCourses);
+export const courses: Course[] = mergeCourses(baseCourses, additionalCourses, extendedCourses, expandedCourses, engineeringCourses, foundationCourses, mathCourses, scienceCourses, cseCourses, eeeCourses, newCourses, moreMathScienceCourses, extraCourses, stemExpansionCourses);
 
 // Export helper functions
 export const getCoursesBySubject = (subjectId: string) =>
