@@ -16,7 +16,7 @@ import {
   ExternalLink,
   Sparkles
 } from 'lucide-react';
-import { ThemeToggle } from '@/components/ThemeToggle';
+
 
 // Import subject-specific hero images
 import heroMath from '@/assets/hero-math.jpg';
