@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import Header from '@/components/layout/Header';
+import AppLayout from '@/components/layout/AppLayout';
 import SimulatorHub from '@/components/simulators/SimulatorHub';
 import GamificationDashboard from '@/components/GamificationDashboard';
 import PersonalizedLearningPaths from '@/components/PersonalizedLearningPaths';
@@ -29,8 +29,8 @@ const StudyHub = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-background">
-      <Header />
+    <AppLayout>
+      <div className="bg-background">
       
       <main className="container mx-auto px-4 py-8">
         {/* Hero */}
