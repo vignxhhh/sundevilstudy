@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { courses } from '@/data/courses';
-import Header from '@/components/layout/Header';
+import AppLayout from '@/components/layout/AppLayout';
 import HeroSection from '@/components/home/HeroSection';
 import FeaturesSection from '@/components/home/FeaturesSection';
 import StudyModesSection from '@/components/home/StudyModesSection';
@@ -36,18 +36,16 @@ const Index = () => {
       a + ch.topics.reduce((t, topic) => t + topic.lessons.length, 0), 0), 0), []);
 
   return (
-    <motion.div 
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.5 }}
-      className="min-h-screen bg-background transition-theme"
-    >
-      <WelcomeModal />
-      <SubjectPickerDialog open={subjectPickerOpen} onOpenChange={setSubjectPickerOpen} />
-      
-      <Header />
-      
-      <main>
+    <AppLayout>
+      <motion.div 
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.4 }}
+        className="bg-background"
+      >
+        <WelcomeModal />
+        <SubjectPickerDialog open={subjectPickerOpen} onOpenChange={setSubjectPickerOpen} />
+        
         <HeroSection 
           onStartLearning={handleStartLearning}
           onExploreCourses={scrollToSubjects}
@@ -78,12 +76,12 @@ const Index = () => {
         <FeaturesSection />
         <StudyModesSection />
         <CTASection onStartLearning={handleStartLearning} />
-      </main>
 
-      <Footer />
-      <BackToTop />
-      <AttentionMonitor />
-    </motion.div>
+        <Footer />
+        <BackToTop />
+        <AttentionMonitor />
+      </motion.div>
+    </AppLayout>
   );
 };
 

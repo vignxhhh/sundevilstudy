@@ -1,4 +1,5 @@
 import { useParams, Link, useNavigate } from 'react-router-dom';
+import AppLayout from '@/components/layout/AppLayout';
 import { courses, subjects } from '@/data/courses';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -15,7 +16,7 @@ import {
   ExternalLink,
   Sparkles
 } from 'lucide-react';
-import { ThemeToggle } from '@/components/ThemeToggle';
+
 
 // Import subject-specific hero images
 import heroMath from '@/assets/hero-math.jpg';
@@ -143,11 +144,11 @@ const Subject = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="bg-card/80 backdrop-blur-xl border-b sticky top-0 z-50">
-        <div className="container mx-auto px-4 py-3">
-          <div className="flex items-center justify-between">
+    <AppLayout>
+      <div className="bg-background">
+        {/* Subject header bar */}
+        <div className="border-b bg-card/50 px-4 py-3">
+          <div className="container mx-auto flex items-center justify-between">
             <div className="flex items-center gap-4">
               <Link to="/">
                 <Button variant="ghost" size="sm" className="gap-2">
@@ -164,23 +165,18 @@ const Subject = () => {
                 </div>
               </div>
             </div>
-            
-            <div className="flex items-center gap-3">
-              <ThemeToggle />
-              <a 
-                href={syllabusLinks[subjectId || ''] || '#'} 
-                target="_blank" 
-                rel="noopener noreferrer"
-              >
-                <Button variant="outline" size="sm" className="gap-2">
-                  <ExternalLink className="h-4 w-4" />
-                  View ASU Syllabus
-                </Button>
-              </a>
-            </div>
+            <a 
+              href={syllabusLinks[subjectId || ''] || '#'} 
+              target="_blank" 
+              rel="noopener noreferrer"
+            >
+              <Button variant="outline" size="sm" className="gap-2">
+                <ExternalLink className="h-4 w-4" />
+                <span className="hidden sm:inline">View ASU Syllabus</span>
+              </Button>
+            </a>
           </div>
         </div>
-      </header>
 
       <main className="container mx-auto px-4 py-8">
         {/* Title Section */}
@@ -287,7 +283,8 @@ const Subject = () => {
           </div>
         </Card>
       </main>
-    </div>
+      </div>
+    </AppLayout>
   );
 };
 
