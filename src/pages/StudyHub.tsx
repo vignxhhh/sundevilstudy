@@ -151,7 +151,8 @@ const StudyHub = () => {
           </AnimatePresence>
         </Tabs>
       </main>
-    </div>
+      </div>
+    </AppLayout>
   );
 };
 
