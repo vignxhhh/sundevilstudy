@@ -80,7 +80,7 @@ const GlobalSearch = ({ className }: GlobalSearchProps) => {
         id: course.id, title: course.title, type: 'course',
         category: subject?.name || 'Course', path: `/course/${course.id}`,
         icon: <BookOpen className="h-4 w-4" />, preview: course.description,
-        courseCode: course.code, difficulty: course.difficulty
+        courseCode: course.code
       });
       course.chapters.forEach(chapter => {
         chapter.topics.forEach(topic => {
