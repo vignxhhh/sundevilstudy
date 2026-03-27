@@ -17,6 +17,8 @@ import BackToTop from '@/components/BackToTop';
 import WelcomeModal from '@/components/WelcomeModal';
 import AttentionMonitor from '@/components/AttentionMonitor';
 import KnowledgeGarden from '@/components/KnowledgeGarden';
+import DailyChallenge from '@/components/DailyChallenge';
+import AchievementBadges from '@/components/AchievementBadges';
 
 const Index = () => {
   const [subjectPickerOpen, setSubjectPickerOpen] = useState(false);
@@ -66,7 +68,16 @@ const Index = () => {
 
         <section className="py-4">
           <div className="container mx-auto px-4 max-w-4xl">
-            <KnowledgeGarden />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <DailyChallenge />
+              <KnowledgeGarden />
+            </div>
+          </div>
+        </section>
+
+        <section className="py-4">
+          <div className="container mx-auto px-4 max-w-4xl">
+            <AchievementBadges />
           </div>
         </section>
 
