@@ -71,7 +71,7 @@ const formatMathText = (text: string): string => {
   return result;
 };
 
-type BlockType = 'heading' | 'subheading' | 'formula' | 'where' | 'numbered' | 'bullet' | 'tip' | 'warning' | 'example' | 'definition' | 'paragraph';
+type BlockType = 'heading' | 'subheading' | 'formula' | 'where' | 'numbered' | 'bullet' | 'tip' | 'warning' | 'example' | 'definition' | 'note' | 'paragraph';
 
 interface Block {
   type: BlockType;
