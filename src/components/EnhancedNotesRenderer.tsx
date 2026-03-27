@@ -1,217 +1,348 @@
 import { cn } from '@/lib/utils';
+import { AlertTriangle, Lightbulb, CheckCircle2, BookOpen, Calculator } from 'lucide-react';
 
 interface EnhancedNotesRendererProps {
   content: string;
   className?: string;
 }
 
-/**
- * Enhanced Notes Renderer
- * Parses structured content and renders it with proper math notation and clean formatting.
- */
+const SUPERSCRIPTS: Record<string, string> = {
+  '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴',
+  '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹',
+  'n': 'ⁿ', 'i': 'ⁱ', 'x': 'ˣ', 'y': 'ʸ',
+};
+
+const SUBSCRIPTS: Record<string, string> = {
+  '0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄',
+  '5': '₅', '6': '₆', '7': '₇', '8': '₈', '9': '₉',
+  'n': 'ₙ', 'i': 'ᵢ', 'x': 'ₓ',
+};
+
+const GREEK: Record<string, string> = {
+  alpha: 'α', beta: 'β', gamma: 'γ', delta: 'Δ', epsilon: 'ε',
+  zeta: 'ζ', eta: 'η', theta: 'θ', iota: 'ι', kappa: 'κ',
+  lambda: 'λ', mu: 'μ', nu: 'ν', xi: 'ξ', pi: 'π',
+  rho: 'ρ', sigma: 'Σ', tau: 'τ', upsilon: 'υ', phi: 'φ',
+  chi: 'χ', psi: 'ψ', omega: 'ω',
+};
+
+const formatMathText = (text: string): string => {
+  let result = text;
+
+  // Superscripts: x^2, x^{10}, x^n
+  result = result.replace(/\^{([^}]+)}/g, (_, g) =>
+    [...g].map(c => SUPERSCRIPTS[c] || c).join('')
+  );
+  result = result.replace(/\^([0-9nixya-z])/gi, (_, c) => SUPERSCRIPTS[c.toLowerCase()] || `^${c}`);
+
+  // Subscripts: x_{10}, x_n
+  result = result.replace(/_{([^}]+)}/g, (_, g) =>
+    [...g].map(c => SUBSCRIPTS[c] || c).join('')
+  );
+  result = result.replace(/_([0-9nix])/gi, (_, c) => SUBSCRIPTS[c.toLowerCase()] || `_${c}`);
+
+  // Greek letters
+  Object.entries(GREEK).forEach(([word, sym]) => {
+    result = result.replace(new RegExp(`\\b${word}\\b`, 'gi'), sym);
+  });
+
+  // Math symbols
+  result = result
+    .replace(/\bsqrt\b/gi, '√')
+    .replace(/\binfinity\b/gi, '∞')
+    .replace(/\bpartial\b/gi, '∂')
+    .replace(/\bnabla\b/gi, '∇')
+    .replace(/\bintegral\b/gi, '∫')
+    .replace(/\bprod\b/gi, '∏')
+    .replace(/\bforall\b/gi, '∀')
+    .replace(/\bexists\b/gi, '∃')
+    .replace(/\bin\b/g, '∈')
+    .replace(/->/g, '→')
+    .replace(/<-/g, '←')
+    .replace(/=>/g, '⇒')
+    .replace(/<=>/g, '⇔')
+    .replace(/!=/g, '≠')
+    .replace(/<=/g, '≤')
+    .replace(/>=/g, '≥')
+    .replace(/~=/g, '≈')
+    .replace(/\+-/g, '±')
+    .replace(/\.\.\./g, '…');
+
+  return result;
+};
+
+type BlockType = 'heading' | 'subheading' | 'formula' | 'where' | 'numbered' | 'bullet' | 'tip' | 'warning' | 'example' | 'definition' | 'note' | 'paragraph';
+
+interface Block {
+  type: BlockType;
+  content: string;
+  level?: number;
+  items?: string[];
+  num?: string;
+}
+
 const EnhancedNotesRenderer = ({ content, className }: EnhancedNotesRendererProps) => {
-  
-  const formatMathText = (text: string): string => {
-    // Properly render common math expressions
-    return text
-      // Superscripts: x^2 → x²  x^3 → x³  x^n → xⁿ
-      .replace(/\^2(?![0-9])/g, '²')
-      .replace(/\^3(?![0-9])/g, '³')
-      .replace(/\^n/g, 'ⁿ')
-      .replace(/\^0/g, '⁰')
-      .replace(/\^1(?![0-9])/g, '¹')
-      .replace(/\^4/g, '⁴')
-      .replace(/\^5/g, '⁵')
-      .replace(/\^6/g, '⁶')
-      .replace(/\^7/g, '⁷')
-      .replace(/\^8/g, '⁸')
-      .replace(/\^9/g, '⁹')
-      // Common math symbols
-      .replace(/\bsqrt\b/gi, '√')
-      .replace(/\binfinity\b/gi, '∞')
-      .replace(/\bpi\b/g, 'π')
-      .replace(/\btheta\b/gi, 'θ')
-      .replace(/\bdelta\b/gi, 'Δ')
-      .replace(/\bsigma\b/gi, 'Σ')
-      .replace(/\balpha\b/gi, 'α')
-      .replace(/\bbeta\b/gi, 'β')
-      .replace(/\bgamma\b/gi, 'γ')
-      .replace(/\blambda\b/gi, 'λ')
-      .replace(/\bmu\b/gi, 'μ')
-      .replace(/\bomega\b/gi, 'ω')
-      .replace(/\bepsilon\b/gi, 'ε')
-      // Arrows
-      .replace(/->/g, '→')
-      .replace(/<-/g, '←')
-      .replace(/=>/g, '⇒')
-      // Comparison
-      .replace(/!=/g, '≠')
-      .replace(/<=/g, '≤')
-      .replace(/>=/g, '≥')
-      .replace(/~=/g, '≈');
+
+  const renderInline = (text: string): JSX.Element => {
+    const processed = formatMathText(text);
+    const parts = processed.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+    return (
+      <>
+        {parts.map((part, i) => {
+          if (part.startsWith('**') && part.endsWith('**')) {
+            return <strong key={i} className="font-semibold text-foreground">{part.slice(2, -2)}</strong>;
+          }
+          if (part.startsWith('`') && part.endsWith('`')) {
+            return (
+              <code key={i} className="px-1.5 py-0.5 rounded-md bg-primary/8 text-primary font-mono text-[0.88em] border border-primary/10">
+                {part.slice(1, -1)}
+              </code>
+            );
+          }
+          return <span key={i}>{part}</span>;
+        })}
+      </>
+    );
   };
 
-  const parseContent = (text: string) => {
+  const parseBlocks = (text: string): Block[] => {
     const lines = text.split('\n');
-    const elements: JSX.Element[] = [];
-    let currentList: string[] = [];
-    let listKey = 0;
+    const blocks: Block[] = [];
+    let i = 0;
 
-    const flushList = () => {
-      if (currentList.length > 0) {
-        elements.push(
-          <ul key={`list-${listKey++}`} className="space-y-2.5 my-4 pl-1">
-            {currentList.map((item, i) => (
-              <li key={i} className="flex items-start gap-3 text-foreground/90">
-                <span className="inline-block w-1.5 h-1.5 rounded-full bg-primary mt-2.5 shrink-0" />
+    while (i < lines.length) {
+      const line = lines[i].trim();
+
+      if (!line) { i++; continue; }
+
+      // Callout boxes: > TIP: or > WARNING: or > NOTE: or > EXAMPLE: or > DEFINITION:
+      if (/^>\s*(TIP|WARNING|NOTE|EXAMPLE|DEFINITION):?\s*/i.test(line)) {
+        const match = line.match(/^>\s*(TIP|WARNING|NOTE|EXAMPLE|DEFINITION):?\s*(.*)/i)!;
+        const type = match[1].toLowerCase() as BlockType;
+        const items: string[] = [match[2]];
+        i++;
+        while (i < lines.length && lines[i].trim().startsWith('>')) {
+          items.push(lines[i].trim().replace(/^>\s*/, ''));
+          i++;
+        }
+        blocks.push({ type: type === 'note' ? 'tip' : type, content: items.join('\n') });
+        continue;
+      }
+
+      // Headings
+      if (line.startsWith('### ')) {
+        blocks.push({ type: 'subheading', content: line.slice(4) });
+        i++; continue;
+      }
+      if (line.startsWith('## ')) {
+        blocks.push({ type: 'heading', content: line.slice(3) });
+        i++; continue;
+      }
+
+      // Bold standalone header
+      if (line.startsWith('**') && line.endsWith('**') && !line.slice(2, -2).includes('**')) {
+        blocks.push({ type: 'subheading', content: line.slice(2, -2) });
+        i++; continue;
+      }
+
+      // Formula blocks
+      if (isFormula(line)) {
+        const formulaLines = [line];
+        i++;
+        // Gather consecutive formula/where lines
+        while (i < lines.length) {
+          const next = lines[i].trim();
+          if (!next) break;
+          if (next.toLowerCase().startsWith('where') || isFormula(next)) {
+            formulaLines.push(next);
+            i++;
+          } else break;
+        }
+        blocks.push({ type: 'formula', content: formulaLines.join('\n') });
+        continue;
+      }
+
+      // "Where" standalone
+      if (/^where\b/i.test(line)) {
+        blocks.push({ type: 'where', content: line });
+        i++; continue;
+      }
+
+      // Numbered items
+      if (/^\d+\.\s/.test(line)) {
+        const items: { num: string; text: string }[] = [];
+        while (i < lines.length && /^\d+\.\s/.test(lines[i].trim())) {
+          const l = lines[i].trim();
+          const m = l.match(/^(\d+)\.\s*(.*)/)!;
+          items.push({ num: m[1], text: m[2] });
+          i++;
+        }
+        items.forEach(item => {
+          blocks.push({ type: 'numbered', content: item.text, num: item.num });
+        });
+        continue;
+      }
+
+      // Bullet points
+      if (/^[•\-\*]\s/.test(line)) {
+        const items: string[] = [];
+        while (i < lines.length && /^[•\-\*]\s/.test(lines[i].trim())) {
+          items.push(lines[i].trim().replace(/^[•\-\*]\s*/, ''));
+          i++;
+        }
+        blocks.push({ type: 'bullet', content: '', items });
+        continue;
+      }
+
+      // Regular paragraph
+      blocks.push({ type: 'paragraph', content: line });
+      i++;
+    }
+
+    return blocks;
+  };
+
+  const isFormula = (line: string): boolean => {
+    return (
+      (line.includes('=') && (/[∫Σ→←∂∇]/.test(line) || /\b(lim|dx|dy|dt|sin|cos|tan|log|ln)\b/.test(line) ||
+        /^[A-Za-z_]\s*[=(]/.test(line) || /\w+\(\w+\)\s*=/.test(line))) ||
+      /^(lim|∫|Σ|d\/d[xyz])/.test(line) ||
+      /^[A-Z]\s*=\s*.+/.test(line)
+    );
+  };
+
+  const renderBlock = (block: Block, idx: number) => {
+    switch (block.type) {
+      case 'heading':
+        return (
+          <h2 key={idx} className="text-xl font-bold text-foreground mt-10 mb-4 first:mt-0 flex items-center gap-3 border-b border-border/50 pb-3">
+            <div className="w-1.5 h-7 rounded-full bg-gradient-to-b from-primary to-accent shrink-0" />
+            {formatMathText(block.content)}
+          </h2>
+        );
+
+      case 'subheading':
+        return (
+          <h3 key={idx} className="text-lg font-semibold text-foreground mt-8 mb-3 flex items-center gap-2.5">
+            <span className="w-1 h-5 bg-primary/60 rounded-full" />
+            {formatMathText(block.content)}
+          </h3>
+        );
+
+      case 'formula':
+        return (
+          <div key={idx} className="my-5 relative group">
+            <div className="absolute inset-0 bg-gradient-to-r from-primary/5 to-accent/5 rounded-xl blur-sm" />
+            <div className="relative px-6 py-5 bg-card rounded-xl border border-border/60 shadow-sm">
+              <div className="absolute top-3 right-3">
+                <Calculator className="h-3.5 w-3.5 text-muted-foreground/40" />
+              </div>
+              {block.content.split('\n').map((line, i) => {
+                if (/^where\b/i.test(line.trim())) {
+                  return (
+                    <p key={i} className="text-sm text-muted-foreground mt-3 pt-3 border-t border-border/40 italic">
+                      {formatMathText(line)}
+                    </p>
+                  );
+                }
+                return (
+                  <div key={i} className="font-mono text-center text-base md:text-lg tracking-wide text-foreground py-1">
+                    {formatMathText(line)}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        );
+
+      case 'where':
+        return (
+          <p key={idx} className="text-sm text-muted-foreground mt-1 mb-4 italic pl-6 border-l-2 border-primary/20">
+            {renderInline(block.content)}
+          </p>
+        );
+
+      case 'numbered':
+        return (
+          <div key={idx} className="flex items-start gap-3 my-2.5 group">
+            <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-primary/10 text-primary text-xs font-bold shrink-0 mt-0.5 group-hover:bg-primary/20 transition-colors">
+              {block.num}
+            </span>
+            <span className="leading-relaxed text-foreground/90 pt-0.5">{renderInline(block.content)}</span>
+          </div>
+        );
+
+      case 'bullet':
+        return (
+          <ul key={idx} className="space-y-2.5 my-4 pl-1">
+            {block.items!.map((item, i) => (
+              <li key={i} className="flex items-start gap-3 text-foreground/90 group">
+                <span className="inline-block w-2 h-2 rounded-full bg-primary/50 mt-2 shrink-0 group-hover:bg-primary transition-colors" />
                 <span className="leading-relaxed">{renderInline(item)}</span>
               </li>
             ))}
           </ul>
         );
-        currentList = [];
-      }
-    };
 
-    const renderInline = (text: string): JSX.Element => {
-      const processed = formatMathText(text);
-      // Split on bold markers **text**
-      const parts = processed.split(/(\*\*[^*]+\*\*)/g);
-      return (
-        <>
-          {parts.map((part, i) => {
-            if (part.startsWith('**') && part.endsWith('**')) {
-              return <strong key={i} className="font-semibold text-foreground">{part.slice(2, -2)}</strong>;
-            }
-            // Detect inline code/formulas between backticks
-            const codeParts = part.split(/(`[^`]+`)/g);
-            if (codeParts.length > 1) {
-              return (
-                <span key={i}>
-                  {codeParts.map((cp, j) => {
-                    if (cp.startsWith('`') && cp.endsWith('`')) {
-                      return (
-                        <code key={j} className="px-1.5 py-0.5 rounded bg-primary/10 text-primary font-mono text-[0.9em]">
-                          {cp.slice(1, -1)}
-                        </code>
-                      );
-                    }
-                    return <span key={j}>{cp}</span>;
-                  })}
-                </span>
-              );
-            }
-            return <span key={i}>{part}</span>;
-          })}
-        </>
-      );
-    };
-
-    for (let i = 0; i < lines.length; i++) {
-      const line = lines[i].trim();
-      
-      if (!line) {
-        flushList();
-        continue;
-      }
-
-      // Main headings ## or ###
-      if (line.startsWith('## ') || line.startsWith('### ')) {
-        flushList();
-        const level = line.startsWith('### ') ? 3 : 2;
-        const headingText = line.replace(/^#{2,3}\s+/, '');
-        elements.push(
-          <h2 
-            key={`h-${i}`} 
-            className={cn(
-              "font-bold text-foreground mt-8 mb-3 first:mt-0 border-b border-border/50 pb-2",
-              level === 2 ? "text-xl" : "text-lg"
-            )}
-          >
-            {formatMathText(headingText)}
-          </h2>
-        );
-        continue;
-      }
-
-      // Bold section headers **HEADER**
-      if (line.startsWith('**') && line.endsWith('**') && !line.slice(2, -2).includes('**')) {
-        flushList();
-        elements.push(
-          <h3 key={`sh-${i}`} className="text-lg font-bold text-foreground mt-6 mb-2 flex items-center gap-2">
-            <span className="w-1 h-5 bg-primary rounded-full" />
-            {formatMathText(line.slice(2, -2))}
-          </h3>
-        );
-        continue;
-      }
-
-      // Formula/equation blocks (lines with = and math-like content)
-      if (
-        (line.includes('=') && (line.includes('∫') || line.includes('Σ') || line.includes('→') || 
-        line.includes('lim') || line.includes('dx') || line.includes('dy') ||
-        /^[A-Z][a-z]?\s*=/.test(line) || /^[a-z]\s*=/.test(line) || /\w+\(\w+\)\s*=/.test(line))) ||
-        line.startsWith('lim(') || line.startsWith('∫') || line.startsWith('Σ') || line.startsWith('d/dx')
-      ) {
-        flushList();
-        elements.push(
-          <div key={`formula-${i}`} className="my-4 px-5 py-4 bg-muted/60 rounded-xl border border-border/60 font-mono text-center">
-            <span className="text-base text-foreground tracking-wide">{formatMathText(line)}</span>
+      case 'tip':
+        return (
+          <div key={idx} className="my-5 p-4 rounded-xl border-l-4 border-accent bg-accent/5">
+            <div className="flex items-center gap-2 font-semibold text-sm mb-2 text-accent-foreground">
+              <Lightbulb className="h-4 w-4 text-accent" />
+              Tip
+            </div>
+            <p className="text-sm text-foreground/85 leading-relaxed">{renderInline(block.content)}</p>
           </div>
         );
-        continue;
-      }
 
-      // "Where" clauses
-      if (line.toLowerCase().startsWith('where ') || line.toLowerCase() === 'where:') {
-        flushList();
-        elements.push(
-          <p key={`where-${i}`} className="text-muted-foreground text-sm mt-1 mb-3 italic pl-5 border-l-2 border-muted">
-            {formatMathText(line)}
+      case 'warning':
+        return (
+          <div key={idx} className="my-5 p-4 rounded-xl border-l-4 border-destructive bg-destructive/5">
+            <div className="flex items-center gap-2 font-semibold text-sm mb-2 text-destructive">
+              <AlertTriangle className="h-4 w-4" />
+              Common Mistake
+            </div>
+            <p className="text-sm text-foreground/85 leading-relaxed">{renderInline(block.content)}</p>
+          </div>
+        );
+
+      case 'example':
+        return (
+          <div key={idx} className="my-5 p-4 rounded-xl border border-success/30 bg-success/5">
+            <div className="flex items-center gap-2 font-semibold text-sm mb-2 text-success">
+              <CheckCircle2 className="h-4 w-4" />
+              Worked Example
+            </div>
+            <p className="text-sm text-foreground/85 leading-relaxed">{renderInline(block.content)}</p>
+          </div>
+        );
+
+      case 'definition':
+        return (
+          <div key={idx} className="my-5 p-4 rounded-xl border border-primary/20 bg-primary/5">
+            <div className="flex items-center gap-2 font-semibold text-sm mb-2 text-primary">
+              <BookOpen className="h-4 w-4" />
+              Definition
+            </div>
+            <p className="text-sm text-foreground/85 leading-relaxed">{renderInline(block.content)}</p>
+          </div>
+        );
+
+      case 'paragraph':
+      default:
+        return (
+          <p key={idx} className="text-foreground/90 leading-[1.85] my-3 text-[0.95rem]">
+            {renderInline(block.content)}
           </p>
         );
-        continue;
-      }
-
-      // Numbered items (1. 2. 3.)
-      if (/^\d+\.\s/.test(line)) {
-        flushList();
-        const itemText = line.replace(/^\d+\.\s*/, '');
-        const num = line.match(/^(\d+)\./)?.[1];
-        elements.push(
-          <div key={`num-${i}`} className="flex items-start gap-3 my-2">
-            <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary/10 text-primary text-xs font-bold shrink-0 mt-0.5">
-              {num}
-            </span>
-            <span className="leading-relaxed text-foreground/90">{renderInline(itemText)}</span>
-          </div>
-        );
-        continue;
-      }
-
-      // Bullet points
-      if (line.startsWith('•') || line.startsWith('-') || line.startsWith('*')) {
-        const itemText = line.replace(/^[•\-\*]\s*/, '');
-        currentList.push(itemText);
-        continue;
-      }
-
-      // Regular paragraphs
-      flushList();
-      elements.push(
-        <p key={`p-${i}`} className="text-foreground/90 leading-[1.8] my-3 text-[0.95rem]">
-          {renderInline(line)}
-        </p>
-      );
     }
-
-    flushList();
-    return elements;
   };
+
+  const blocks = parseBlocks(content);
 
   return (
     <div className={cn("notes-content max-w-none", className)}>
-      {parseContent(content)}
+      {blocks.map((block, idx) => renderBlock(block, idx))}
     </div>
   );
 };
