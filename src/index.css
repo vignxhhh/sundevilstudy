@@ -91,6 +91,29 @@
     --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
     --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
     --shadow-glow: 0 0 30px -5px hsl(340 77% 33% / 0.3);
+
+    /* ASU Brand Shades */
+    --maroon-50: 340 40% 96%;
+    --maroon-100: 340 45% 92%;
+    --maroon-200: 340 55% 80%;
+    --maroon-300: 340 65% 65%;
+    --maroon-400: 340 72% 48%;
+    --maroon-500: 340 77% 33%;
+    --maroon-600: 340 80% 28%;
+    --maroon-700: 340 82% 22%;
+    --maroon-800: 340 85% 16%;
+    --maroon-900: 340 88% 10%;
+
+    --gold-50: 42 100% 96%;
+    --gold-100: 42 100% 90%;
+    --gold-200: 42 100% 80%;
+    --gold-300: 42 100% 65%;
+    --gold-400: 42 100% 55%;
+    --gold-500: 42 100% 50%;
+    --gold-600: 42 90% 42%;
+    --gold-700: 42 80% 35%;
+    --gold-800: 42 70% 28%;
+    --gold-900: 42 60% 20%;
   }
 
   .dark {
@@ -296,7 +319,21 @@
 
   /* Glass morphism effects */
   .glass {
-    @apply bg-white/80 dark:bg-black/40 backdrop-blur-xl border border-white/20;
+    @apply bg-white/70 dark:bg-black/40 backdrop-blur-xl border border-white/30 dark:border-white/10;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.06);
+  }
+
+  .glass-card {
+    @apply bg-white/60 dark:bg-white/5 backdrop-blur-lg border border-white/40 dark:border-white/10 rounded-2xl;
+    box-shadow: 0 4px 24px 0 rgba(0, 0, 0, 0.04), inset 0 1px 0 0 rgba(255, 255, 255, 0.4);
+  }
+
+  .glass-card:hover {
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.08), inset 0 1px 0 0 rgba(255, 255, 255, 0.5);
+  }
+
+  .dark .glass-card {
+    box-shadow: 0 4px 24px 0 rgba(0, 0, 0, 0.2), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
   }
 
   /* Gradient text - ASU Maroon to Gold */
@@ -448,9 +485,10 @@
 }
 
 @layer utilities {
+  /* Custom scrollbar - maroon track, gold thumb */
   .scrollbar-thin {
     scrollbar-width: thin;
-    scrollbar-color: hsl(var(--border)) transparent;
+    scrollbar-color: hsl(var(--primary) / 0.3) hsl(var(--maroon-50));
   }
 
   .scrollbar-thin::-webkit-scrollbar {
@@ -458,16 +496,45 @@
   }
 
   .scrollbar-thin::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  .scrollbar-thin::-webkit-scrollbar-thumb {
-    background: hsl(var(--border));
+    background: hsl(var(--maroon-50));
     border-radius: 3px;
   }
 
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.35);
+    border-radius: 3px;
+    transition: background 0.2s;
+  }
+
   .scrollbar-thin::-webkit-scrollbar-thumb:hover {
-    background: hsl(var(--muted-foreground));
+    background: hsl(var(--primary) / 0.6);
+  }
+
+  /* Global scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.2);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.4);
+  }
+
+  .dark ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.3);
+  }
+
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.5);
   }
 
   /* Subtle fade on edges for horizontal scroll areas */
