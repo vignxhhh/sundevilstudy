@@ -228,7 +228,7 @@ const DeepWorkSanctuary = ({ onClose, children }: DeepWorkProps) => {
             <AlertDialogTitle>Leave Deep Work?</AlertDialogTitle>
             <AlertDialogDescription>
               You have {formatTime(remaining)} remaining. Leaving early will reduce your focus score.
-              {exitAttempts > 1 && ' You've already tried to exit — stay strong!'}
+              {exitAttempts > 1 && " You've already tried to exit — stay strong!"}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

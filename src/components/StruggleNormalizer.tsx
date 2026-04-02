@@ -22,8 +22,8 @@ const STRUGGLE_DATA: StruggleData[] = [
     avgTimeToMaster: '2.3 weeks',
     encouragement: 'The chain rule clicked for most students after practicing 8-10 composite function problems.',
     studentQuotes: [
-      '"I thought I'd never get this, then one day it just made sense."',
-      '"Drawing out the nested functions helped me visualize the chain."',
+      "\"I thought I'd never get this, then one day it just made sense.\"",
+      "\"Drawing out the nested functions helped me visualize the chain.\"",
     ],
   },
   {
