@@ -96,7 +96,7 @@ const GlobalSearch = ({ className }: GlobalSearchProps) => {
             results.push({
               id: lesson.id, title: lesson.title, type: 'lesson',
               category: `${course.code} > ${topic.title}`, path: `/course/${course.id}`,
-              iconEmoji: lesson.type === 'video' ? '🎥' : '📝',
+              iconEmoji: '📝',
               preview: lesson.content?.substring(0, 80), courseCode: course.code
             });
             if (lesson.video?.url) {
