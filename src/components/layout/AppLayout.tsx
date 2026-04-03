@@ -131,6 +131,7 @@ export default function AppLayout({ children, showSearch = true }: AppLayoutProp
                   </DropdownMenuContent>
                 </DropdownMenu>
 
+                <SettingsPanel />
                 <ThemeToggle />
 
                 {/* Login / Sign Up */}
