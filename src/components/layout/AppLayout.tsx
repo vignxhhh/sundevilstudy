@@ -6,6 +6,7 @@ import DevilLogo from '@/components/DevilLogo';
 import { Link, useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { BookOpen, Layers, BarChart3, Zap, LogIn, UserPlus, Bell } from 'lucide-react';
+import SettingsPanel from '@/components/SettingsPanel';
 import { cn } from '@/lib/utils';
 import {
   DropdownMenu,
