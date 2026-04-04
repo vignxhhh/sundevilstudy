@@ -56,6 +56,7 @@ const Index = () => {
         <HeroSection 
           onStartLearning={handleStartLearning}
           onExploreCourses={scrollToSubjects}
+          onPracticeQuiz={handlePracticeQuiz}
           totalLessons={totalLessons}
         />
         
