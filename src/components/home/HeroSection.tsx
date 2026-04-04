@@ -8,6 +8,7 @@ import { courses } from '@/data/courses';
 interface HeroSectionProps {
   onStartLearning: () => void;
   onExploreCourses: () => void;
+  onPracticeQuiz: () => void;
   totalLessons: number;
 }
 
