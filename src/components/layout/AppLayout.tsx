@@ -5,7 +5,7 @@ import GlobalSearch from '@/components/GlobalSearch';
 import DevilLogo from '@/components/DevilLogo';
 import { Link, useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { BookOpen, Layers, BarChart3, Zap, LogIn, UserPlus, Bell } from 'lucide-react';
+import { BookOpen, BarChart3, Zap, LogIn, UserPlus, Bell, ChevronDown, Home } from 'lucide-react';
 import SettingsPanel from '@/components/SettingsPanel';
 import { cn } from '@/lib/utils';
 import {
@@ -15,15 +15,15 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { toast } from 'sonner';
+import { courses, subjects } from '@/data/courses';
 
-const topNavItems = [
-  { label: 'Home', href: '/', icon: BookOpen },
-  { label: 'Courses', href: '/#subjects-section', icon: Layers },
-  { label: 'Study Hub', href: '/study-hub', icon: BarChart3 },
-  { label: 'Practice', href: '/practice-tests/mat-265', icon: Zap },
-];
+// Mega menu course data organized by subject
+const megaMenuData = subjects.slice(0, 5).map(subject => ({
+  ...subject,
+  courses: courses.filter(c => c.subject === subject.id).slice(0, 6),
+}));
 
 interface AppLayoutProps {
   children: React.ReactNode;
@@ -33,6 +33,8 @@ interface AppLayoutProps {
 export default function AppLayout({ children, showSearch = true }: AppLayoutProps) {
   const location = useLocation();
   const [notifOpen, setNotifOpen] = useState(false);
+  const [megaOpen, setMegaOpen] = useState(false);
+  const megaTimeout = useRef<ReturnType<typeof setTimeout>>();
 
   const isActive = (href: string) => {
     if (href === '/') return location.pathname === '/';
@@ -47,40 +49,118 @@ export default function AppLayout({ children, showSearch = true }: AppLayoutProp
     toast.info('Sign up functionality coming soon! Stay tuned.');
   };
 
+  const openMega = () => { clearTimeout(megaTimeout.current); setMegaOpen(true); };
+  const closeMega = () => { megaTimeout.current = setTimeout(() => setMegaOpen(false), 200); };
+
+  useEffect(() => () => clearTimeout(megaTimeout.current), []);
+
   return (
     <SidebarProvider>
       <div className="min-h-screen flex w-full">
         <AppSidebar />
         <div className="flex-1 flex flex-col min-w-0">
-          {/* Top Navigation Bar */}
-          <header className="sticky top-0 z-50 border-b bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60 shadow-sm">
+          {/* ASU Maroon Header */}
+          <header className="sticky top-0 z-50 shadow-md" style={{ background: 'hsl(340, 77%, 33%)' }}>
             <div className="flex h-14 items-center gap-2 px-4">
               {/* Sidebar trigger */}
-              <SidebarTrigger className="shrink-0 hover:scale-105 transition-transform" />
+              <SidebarTrigger className="shrink-0 hover:scale-105 transition-transform text-white/80 hover:text-white" />
 
-              {/* Logo - visible on mobile & when sidebar collapsed */}
-              <Link to="/" className="flex items-center gap-2 shrink-0 lg:hidden">
+              {/* Logo */}
+              <Link to="/" className="flex items-center gap-2 shrink-0">
                 <DevilLogo size="sm" />
-                <span className="font-bold text-sm tracking-tight">SunDevilStudy</span>
+                <span className="font-bold text-sm tracking-tight text-white hidden sm:inline">SunDevilStudy</span>
               </Link>
 
               {/* Desktop Nav Links */}
-              <nav className="hidden lg:flex items-center gap-1 ml-2">
-                {topNavItems.map((item) => (
-                  <Link
-                    key={item.label}
-                    to={item.href}
+              <nav className="hidden lg:flex items-center gap-1 ml-4">
+                <Link
+                  to="/"
+                  className={cn(
+                    "flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-colors",
+                    isActive('/') ? "bg-white/20 text-white" : "text-white/70 hover:text-white hover:bg-white/10"
+                  )}
+                >
+                  <Home className="h-4 w-4" />
+                  Home
+                </Link>
+
+                {/* Courses mega dropdown */}
+                <div
+                  className="relative"
+                  onMouseEnter={openMega}
+                  onMouseLeave={closeMega}
+                >
+                  <button
                     className={cn(
                       "flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-colors",
-                      isActive(item.href)
-                        ? "bg-primary/10 text-primary"
-                        : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                      megaOpen ? "bg-white/20 text-white" : "text-white/70 hover:text-white hover:bg-white/10"
                     )}
                   >
-                    <item.icon className="h-4 w-4" />
-                    {item.label}
-                  </Link>
-                ))}
+                    <BookOpen className="h-4 w-4" />
+                    Courses
+                    <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", megaOpen && "rotate-180")} />
+                  </button>
+
+                  {/* Mega Menu */}
+                  {megaOpen && (
+                    <div
+                      className="absolute top-full left-0 mt-1 w-[700px] bg-popover border rounded-xl shadow-2xl p-5 grid grid-cols-3 gap-5 z-[100]"
+                      onMouseEnter={openMega}
+                      onMouseLeave={closeMega}
+                    >
+                      {megaMenuData.map(subject => (
+                        <div key={subject.id}>
+                          <Link
+                            to={`/subject/${subject.id}`}
+                            className="flex items-center gap-2 text-sm font-semibold text-foreground hover:text-primary transition-colors mb-2"
+                          >
+                            <span className="text-base">{subject.icon}</span>
+                            {subject.name}
+                          </Link>
+                          <ul className="space-y-1">
+                            {subject.courses.map(course => (
+                              <li key={course.id}>
+                                <Link
+                                  to={`/course/${course.id}`}
+                                  className="text-xs text-muted-foreground hover:text-primary transition-colors block py-0.5 pl-6"
+                                >
+                                  {course.code} — {course.title}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                      <div className="col-span-3 pt-3 border-t mt-1">
+                        <Link to="/#subjects-section" className="text-xs font-medium text-primary hover:underline">
+                          View all subjects →
+                        </Link>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                <Link
+                  to="/study-hub"
+                  className={cn(
+                    "flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-colors",
+                    isActive('/study-hub') ? "bg-white/20 text-white" : "text-white/70 hover:text-white hover:bg-white/10"
+                  )}
+                >
+                  <BarChart3 className="h-4 w-4" />
+                  Study Hub
+                </Link>
+
+                <Link
+                  to="/practice-tests/mat-265"
+                  className={cn(
+                    "flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-colors",
+                    isActive('/practice-tests') ? "bg-white/20 text-white" : "text-white/70 hover:text-white hover:bg-white/10"
+                  )}
+                >
+                  <Zap className="h-4 w-4" />
+                  Practice
+                </Link>
               </nav>
 
               {/* Center Search */}
@@ -102,9 +182,9 @@ export default function AppLayout({ children, showSearch = true }: AppLayoutProp
                 {/* Notifications */}
                 <DropdownMenu open={notifOpen} onOpenChange={setNotifOpen}>
                   <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="icon" className="h-9 w-9 rounded-full relative">
+                    <Button variant="ghost" size="icon" className="h-9 w-9 rounded-full relative text-white/80 hover:text-white hover:bg-white/10">
                       <Bell className="h-4 w-4" />
-                      <span className="absolute -top-0.5 -right-0.5 h-3.5 w-3.5 rounded-full bg-accent text-[9px] font-bold flex items-center justify-center text-accent-foreground">
+                      <span className="absolute -top-0.5 -right-0.5 h-3.5 w-3.5 rounded-full text-[9px] font-bold flex items-center justify-center" style={{ background: 'hsl(42, 100%, 50%)', color: 'hsl(0, 0%, 12%)' }}>
                         3
                       </span>
                     </Button>
@@ -138,7 +218,7 @@ export default function AppLayout({ children, showSearch = true }: AppLayoutProp
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="hidden sm:inline-flex gap-1.5 text-muted-foreground hover:text-foreground"
+                  className="hidden sm:inline-flex gap-1.5 text-white/70 hover:text-white hover:bg-white/10"
                   onClick={handleLoginClick}
                 >
                   <LogIn className="h-4 w-4" />
@@ -146,7 +226,8 @@ export default function AppLayout({ children, showSearch = true }: AppLayoutProp
                 </Button>
                 <Button
                   size="sm"
-                  className="hidden sm:inline-flex gap-1.5 rounded-full"
+                  className="hidden sm:inline-flex gap-1.5 rounded-full font-semibold"
+                  style={{ background: 'hsl(42, 100%, 50%)', color: 'hsl(0, 0%, 12%)' }}
                   onClick={handleSignupClick}
                 >
                   <UserPlus className="h-4 w-4" />
@@ -157,7 +238,7 @@ export default function AppLayout({ children, showSearch = true }: AppLayoutProp
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="h-9 w-9 sm:hidden rounded-full"
+                  className="h-9 w-9 sm:hidden rounded-full text-white/80 hover:text-white hover:bg-white/10"
                   onClick={handleLoginClick}
                 >
                   <LogIn className="h-4 w-4" />
