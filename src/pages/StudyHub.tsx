@@ -86,9 +86,12 @@ const StudyHub = () => {
             </Card>
           </Link>
           
-          <Card className="p-4 bg-gradient-to-r from-primary/10 to-accent/10 border-primary/20">
+          <Card 
+            className="p-4 bg-gradient-to-r from-primary/10 to-accent/10 border-primary/20 hover:shadow-lg transition-all hover:-translate-y-1 cursor-pointer group"
+            onClick={() => navigate('/course/calc1')}
+          >
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center">
+              <div className="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center group-hover:bg-primary/30 transition-colors">
                 <Zap className="h-6 w-6 text-primary" />
               </div>
               <div className="flex-1">
