@@ -119,7 +119,7 @@ export default function HeroSection({
             <Button 
               size="lg" 
               variant="outline" 
-              onClick={onExploreCourses} 
+              onClick={onPracticeQuiz} 
               className="group rounded-full text-lg px-10 py-7 gap-3 hover:bg-secondary transition-all duration-300 hover:scale-105 active:scale-95 font-semibold border-2"
             >
               Try a Practice Quiz
