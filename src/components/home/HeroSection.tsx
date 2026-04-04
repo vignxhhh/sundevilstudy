@@ -15,6 +15,7 @@ interface HeroSectionProps {
 export default function HeroSection({
   onStartLearning,
   onExploreCourses,
+  onPracticeQuiz,
   totalLessons
 }: HeroSectionProps) {
   return (
