@@ -8,12 +8,14 @@ import { courses } from '@/data/courses';
 interface HeroSectionProps {
   onStartLearning: () => void;
   onExploreCourses: () => void;
+  onPracticeQuiz: () => void;
   totalLessons: number;
 }
 
 export default function HeroSection({
   onStartLearning,
   onExploreCourses,
+  onPracticeQuiz,
   totalLessons
 }: HeroSectionProps) {
   return (
@@ -117,7 +119,7 @@ export default function HeroSection({
             <Button 
               size="lg" 
               variant="outline" 
-              onClick={onExploreCourses} 
+              onClick={onPracticeQuiz} 
               className="group rounded-full text-lg px-10 py-7 gap-3 hover:bg-secondary transition-all duration-300 hover:scale-105 active:scale-95 font-semibold border-2"
             >
               Try a Practice Quiz

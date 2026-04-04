@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { courses } from '@/data/courses';
 import AppLayout from '@/components/layout/AppLayout';
@@ -22,6 +23,7 @@ import AchievementBadges from '@/components/AchievementBadges';
 
 const Index = () => {
   const [subjectPickerOpen, setSubjectPickerOpen] = useState(false);
+  const navigate = useNavigate();
 
   const handleStartLearning = () => {
     setSubjectPickerOpen(true);
@@ -31,6 +33,10 @@ const Index = () => {
     document.getElementById('subjects-section')?.scrollIntoView({
       behavior: 'smooth'
     });
+  };
+
+  const handlePracticeQuiz = () => {
+    navigate('/practice-tests/mat-265');
   };
 
   const totalLessons = useMemo(() => courses.reduce((acc, course) => 
@@ -51,6 +57,7 @@ const Index = () => {
         <HeroSection 
           onStartLearning={handleStartLearning}
           onExploreCourses={scrollToSubjects}
+          onPracticeQuiz={handlePracticeQuiz}
           totalLessons={totalLessons}
         />
         

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 
 const StudyHub = () => {
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('dashboard');
   const [deepWorkActive, setDeepWorkActive] = useState(false);
 
@@ -85,9 +86,12 @@ const StudyHub = () => {
             </Card>
           </Link>
           
-          <Card className="p-4 bg-gradient-to-r from-primary/10 to-accent/10 border-primary/20">
+          <Card 
+            className="p-4 bg-gradient-to-r from-primary/10 to-accent/10 border-primary/20 hover:shadow-lg transition-all hover:-translate-y-1 cursor-pointer group"
+            onClick={() => navigate('/course/calc1')}
+          >
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center">
+              <div className="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center group-hover:bg-primary/30 transition-colors">
                 <Zap className="h-6 w-6 text-primary" />
               </div>
               <div className="flex-1">
@@ -114,7 +118,8 @@ const StudyHub = () => {
             </div>
           </Card>
 
-          <Card className="p-4 hover:shadow-lg transition-all hover:-translate-y-1 cursor-pointer group">
+          <Link to="/practice-tests/mat-265">
+          <Card className="p-4 hover:shadow-lg transition-all hover:-translate-y-1 cursor-pointer group h-full">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center group-hover:bg-accent/20 transition-colors">
                 <Target className="h-6 w-6 text-accent" />
@@ -126,6 +131,7 @@ const StudyHub = () => {
               <ChevronRight className="h-5 w-5 text-muted-foreground group-hover:text-accent transition-colors" />
             </div>
           </Card>
+          </Link>
         </motion.div>
 
         {/* Sidebar tools row */}
