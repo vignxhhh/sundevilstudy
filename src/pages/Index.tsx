@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { courses } from '@/data/courses';
 import AppLayout from '@/components/layout/AppLayout';
+import HeroSection from '@/components/home/HeroSection';
 import FeaturesSection from '@/components/home/FeaturesSection';
 import StudyModesSection from '@/components/home/StudyModesSection';
 import SubjectsSection from '@/components/home/SubjectsSection';
