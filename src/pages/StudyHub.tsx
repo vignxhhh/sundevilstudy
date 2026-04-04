@@ -118,7 +118,8 @@ const StudyHub = () => {
             </div>
           </Card>
 
-          <Card className="p-4 hover:shadow-lg transition-all hover:-translate-y-1 cursor-pointer group">
+          <Link to="/practice-tests/mat-265">
+          <Card className="p-4 hover:shadow-lg transition-all hover:-translate-y-1 cursor-pointer group h-full">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center group-hover:bg-accent/20 transition-colors">
                 <Target className="h-6 w-6 text-accent" />
@@ -130,6 +131,7 @@ const StudyHub = () => {
               <ChevronRight className="h-5 w-5 text-muted-foreground group-hover:text-accent transition-colors" />
             </div>
           </Card>
+          </Link>
         </motion.div>
 
         {/* Sidebar tools row */}
