@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 
 const StudyHub = () => {
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('dashboard');
   const [deepWorkActive, setDeepWorkActive] = useState(false);
 
