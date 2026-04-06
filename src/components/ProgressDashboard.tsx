@@ -6,6 +6,7 @@ import { Flame, BookOpen, Clock, Trophy, Target, Star, Zap, Award, TrendingUp } 
 import { useStudyProgress } from '@/hooks/useStudyProgress';
 import { courses } from '@/data/courses';
 import { cn } from '@/lib/utils';
+import StudyHeatmap from '@/components/StudyHeatmap';
 
 interface Achievement {
   id: string;
