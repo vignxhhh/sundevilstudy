@@ -214,6 +214,7 @@ const PracticeTests = () => {
         </div>
       </div>
     </div>
+    </AppLayout>
   );
 };
 
