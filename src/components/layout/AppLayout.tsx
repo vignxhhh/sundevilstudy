@@ -57,6 +57,7 @@ export default function AppLayout({ children, showSearch = true }: AppLayoutProp
 
   return (
     <SidebarProvider>
+      <a href="#main-content" className="skip-to-main">Skip to main content</a>
       <div className="min-h-screen flex w-full">
         <AppSidebar />
         <div className="flex-1 flex flex-col min-w-0">
