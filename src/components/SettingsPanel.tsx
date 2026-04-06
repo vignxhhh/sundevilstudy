@@ -205,6 +205,57 @@ export default function SettingsPanel() {
 
           <Separator />
 
+          {/* Data Export */}
+          <section>
+            <h3 className="text-sm font-semibold mb-3 flex items-center gap-2">
+              <Shield className="h-4 w-4" /> Data & Privacy
+            </h3>
+            <div className="space-y-2">
+              <Button variant="outline" className="w-full" onClick={() => {
+                const data: Record<string, unknown> = {};
+                for (let i = 0; i < localStorage.length; i++) {
+                  const key = localStorage.key(i);
+                  if (key) {
+                    try { data[key] = JSON.parse(localStorage.getItem(key)!); }
+                    catch { data[key] = localStorage.getItem(key); }
+                  }
+                }
+                const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url; a.download = 'sundevilstudy-data.json';
+                a.click(); URL.revokeObjectURL(url);
+                toast.success('Data exported successfully');
+              }}>
+                Export All Data (JSON)
+              </Button>
+              <Button variant="outline" className="w-full" onClick={() => {
+                const input = document.createElement('input');
+                input.type = 'file'; input.accept = '.json';
+                input.onchange = (e) => {
+                  const file = (e.target as HTMLInputElement).files?.[0];
+                  if (!file) return;
+                  const reader = new FileReader();
+                  reader.onload = (ev) => {
+                    try {
+                      const data = JSON.parse(ev.target?.result as string);
+                      Object.entries(data).forEach(([k, v]) => {
+                        localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v));
+                      });
+                      toast.success('Data imported successfully. Reload to see changes.');
+                    } catch { toast.error('Invalid file format'); }
+                  };
+                  reader.readAsText(file);
+                };
+                input.click();
+              }}>
+                Import Data
+              </Button>
+            </div>
+          </section>
+
+          <Separator />
+
           <Button variant="outline" className="w-full" onClick={() => {
             setPrefs(defaults);
             localStorage.removeItem('userPreferences');
