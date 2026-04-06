@@ -4,6 +4,7 @@ import { courses, subjects } from '@/data/courses';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { ArrowLeft, Zap, BookMarked, FileText, Headphones, ChevronRight, Check, Play, Pause, Square, RotateCcw, Volume2, VolumeX, SkipBack, SkipForward } from 'lucide-react';
+import Breadcrumbs from '@/components/Breadcrumbs';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import FlashcardViewer from '@/components/FlashcardViewer';
 import { cn } from '@/lib/utils';
