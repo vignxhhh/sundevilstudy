@@ -247,6 +247,7 @@ export default function AppLayout({ children, showSearch = true }: AppLayoutProp
               </div>
             </div>
           </header>
+          <ReadingProgressBar />
 
           {/* Main content */}
           <main className="flex-1">
