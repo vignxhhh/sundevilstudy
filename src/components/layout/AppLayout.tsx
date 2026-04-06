@@ -2,6 +2,7 @@ import { SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
 import AppSidebar from './AppSidebar';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import GlobalSearch from '@/components/GlobalSearch';
+import ReadingProgressBar from '@/components/ReadingProgressBar';
 import DevilLogo from '@/components/DevilLogo';
 import { Link, useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
@@ -246,6 +247,7 @@ export default function AppLayout({ children, showSearch = true }: AppLayoutProp
               </div>
             </div>
           </header>
+          <ReadingProgressBar />
 
           {/* Main content */}
           <main className="flex-1">

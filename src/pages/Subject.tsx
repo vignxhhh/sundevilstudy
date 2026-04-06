@@ -16,6 +16,7 @@ import {
   ExternalLink,
   Sparkles
 } from 'lucide-react';
+import Breadcrumbs from '@/components/Breadcrumbs';
 
 
 // Import subject-specific hero images
@@ -146,16 +147,12 @@ const Subject = () => {
   return (
     <AppLayout>
       <div className="bg-background">
-        {/* Subject header bar */}
+        {/* Breadcrumb */}
         <div className="border-b bg-card/50 px-4 py-3">
           <div className="container mx-auto flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <Link to="/">
-                <Button variant="ghost" size="sm" className="gap-2">
-                  <ArrowLeft className="h-4 w-4" />
-                  Back
-                </Button>
-              </Link>
+              <Breadcrumbs items={[{ label: subject.name }]} className="mb-0" />
+              <div className="h-6 w-px bg-border" />
               <div className="h-6 w-px bg-border" />
               <div className="flex items-center gap-3">
                 <span className="text-3xl">{subject.icon}</span>

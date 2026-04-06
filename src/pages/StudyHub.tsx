@@ -20,6 +20,7 @@ import {
   BookOpen, Route, Trophy, Cpu, GraduationCap, 
   ChevronRight, Zap, Target, AlertTriangle, GitCompare, Bookmark, Shield
 } from 'lucide-react';
+import Breadcrumbs from '@/components/Breadcrumbs';
 
 const StudyHub = () => {
   const navigate = useNavigate();
@@ -47,6 +48,7 @@ const StudyHub = () => {
       </AnimatePresence>
 
       <main className="container mx-auto px-4 py-8">
+        <Breadcrumbs items={[{ label: 'Study Hub' }]} className="mb-4" />
         {/* Hero */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}

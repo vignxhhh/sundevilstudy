@@ -14,6 +14,8 @@ import { cn } from '@/lib/utils';
 import { getTestsByCourse, getTestById } from '@/data/practiceTests';
 import { courses } from '@/data/courses';
 import PracticeTestViewer from '@/components/PracticeTestViewer';
+import Breadcrumbs from '@/components/Breadcrumbs';
+import AppLayout from '@/components/layout/AppLayout';
 
 const PracticeTests = () => {
   const { courseId, testId } = useParams();
@@ -60,18 +62,18 @@ const PracticeTests = () => {
   }
 
   return (
+    <AppLayout>
     <div className="min-h-screen bg-background">
       {/* Header */}
       <div className="border-b bg-card">
         <div className="container mx-auto px-4 py-6">
-          <Button
-            variant="ghost"
-            onClick={() => navigate(`/course/${courseId}`)}
-            className="mb-4 gap-2"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Back to Course
-          </Button>
+          <Breadcrumbs
+            items={[
+              { label: course.title, href: `/course/${courseId}` },
+              { label: 'Practice Tests' },
+            ]}
+            className="mb-4"
+          />
           
           <div className="flex items-start justify-between">
             <div>
@@ -212,6 +214,7 @@ const PracticeTests = () => {
         </div>
       </div>
     </div>
+    </AppLayout>
   );
 };
 
