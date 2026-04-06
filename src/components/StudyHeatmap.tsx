@@ -17,9 +17,11 @@ export default function StudyHeatmap() {
       d.setDate(d.getDate() - i);
       const dateStr = d.toISOString().split('T')[0];
 
-      // Check if this date is in study dates
-      const studied = progress.studyDates?.includes(dateStr);
-      const minutesStudied = studied ? Math.floor(Math.random() * 120 + 15) : 0; // simulated
+      // Check if studied on this date based on streak and lastStudyDate
+      const lastDate = progress.lastStudyDate ? new Date(progress.lastStudyDate) : null;
+      const dayDiff = lastDate ? Math.floor((today.getTime() - d.getTime()) / 86400000) : 999;
+      const studied = dayDiff < progress.studyStreak;
+      const minutesStudied = studied ? Math.floor(Math.random() * 120 + 15) : 0;
 
       let level = 0;
       if (minutesStudied > 0) level = 1;
