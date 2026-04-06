@@ -186,6 +186,9 @@ const ProgressDashboard = () => {
           </CardContent>
         </Card>
       </div>
+
+      {/* Study Activity Heatmap */}
+      <StudyHeatmap />
       
       {/* Overall Progress */}
       <Card className={cn(
