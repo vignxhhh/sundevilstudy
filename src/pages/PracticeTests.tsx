@@ -14,6 +14,8 @@ import { cn } from '@/lib/utils';
 import { getTestsByCourse, getTestById } from '@/data/practiceTests';
 import { courses } from '@/data/courses';
 import PracticeTestViewer from '@/components/PracticeTestViewer';
+import Breadcrumbs from '@/components/Breadcrumbs';
+import AppLayout from '@/components/layout/AppLayout';
 
 const PracticeTests = () => {
   const { courseId, testId } = useParams();
