@@ -16,6 +16,7 @@ import {
   ExternalLink,
   Sparkles
 } from 'lucide-react';
+import Breadcrumbs from '@/components/Breadcrumbs';
 
 
 // Import subject-specific hero images

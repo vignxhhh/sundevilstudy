@@ -20,6 +20,7 @@ import {
   BookOpen, Route, Trophy, Cpu, GraduationCap, 
   ChevronRight, Zap, Target, AlertTriangle, GitCompare, Bookmark, Shield
 } from 'lucide-react';
+import Breadcrumbs from '@/components/Breadcrumbs';
 
 const StudyHub = () => {
   const navigate = useNavigate();
