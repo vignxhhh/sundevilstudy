@@ -36,7 +36,7 @@ export default function StudyHeatmap() {
       });
     }
     return days;
-  }, [progress.studyDates]);
+  }, [progress.lastStudyDate, progress.studyStreak]);
 
   const weeks: typeof heatmapData[] = [];
   for (let i = 0; i < heatmapData.length; i += 7) {
