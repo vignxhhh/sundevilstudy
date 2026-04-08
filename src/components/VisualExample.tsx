@@ -1,4 +1,6 @@
 import { cn } from '@/lib/utils';
+import { motion } from 'framer-motion';
+import { Zap, Eye } from 'lucide-react';
 
 interface Annotation {
   text: string;
@@ -19,7 +21,24 @@ interface VisualExampleProps {
   annotations?: Annotation[];
   explanation?: string;
   className?: string;
+  image?: string;
 }
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.12, delayChildren: 0.2 }
+  }
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, x: -20 },
+  visible: { 
+    opacity: 1, x: 0,
+    transition: { duration: 0.4, ease: "easeOut" as const }
+  }
+};
 
 const VisualExample = ({
   title,
@@ -27,113 +46,194 @@ const VisualExample = ({
   formulaBoxes = [],
   annotations = [],
   explanation,
-  className
+  className,
+  image
 }: VisualExampleProps) => {
   return (
-    <div className={cn("visual-example bg-card border-2 border-border rounded-xl p-6 my-6", className)}>
+    <motion.div 
+      initial={{ opacity: 0, y: 20, scale: 0.98 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, margin: "-30px" }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
+      className={cn(
+        "visual-example relative overflow-hidden bg-card border-2 border-border rounded-2xl p-6 my-6 group",
+        "hover:border-primary/30 hover:shadow-lg transition-all duration-500",
+        className
+      )}
+    >
+      {/* Decorative gradient corner */}
+      <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-primary/5 to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+
       {/* Title Box */}
-      <div className="visual-example-title bg-muted border-2 border-foreground px-6 py-3 inline-block rounded-lg mb-6">
-        <h3 className="text-xl font-bold text-foreground uppercase tracking-wide">{title}</h3>
-      </div>
+      <motion.div 
+        initial={{ opacity: 0, x: -15 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.4 }}
+        className="flex items-center gap-3 mb-6"
+      >
+        <motion.div 
+          whileHover={{ rotate: 15, scale: 1.1 }}
+          className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center shrink-0"
+        >
+          <Eye className="h-5 w-5 text-white" />
+        </motion.div>
+        <div>
+          <h3 className="text-lg font-bold text-foreground tracking-tight">{title}</h3>
+          <p className="text-xs text-muted-foreground">Visual Breakdown</p>
+        </div>
+      </motion.div>
+
+      {/* Optional Image */}
+      {image && (
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.95 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="relative rounded-xl overflow-hidden mb-6 aspect-video"
+        >
+          <img 
+            src={image} 
+            alt={title} 
+            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+            loading="lazy"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+        </motion.div>
+      )}
 
       {/* Main Formula */}
       {mainFormula && (
-        <div className="visual-example-formula text-center my-8">
-          <div className="text-2xl md:text-3xl font-serif text-foreground">
-            {mainFormula}
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.9 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.1, type: "spring", stiffness: 200 }}
+          className="text-center my-8 relative"
+        >
+          <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-accent/5 to-primary/5 rounded-xl blur-sm" />
+          <div className="relative px-6 py-5 bg-card/80 backdrop-blur-sm rounded-xl border border-border/60">
+            <motion.div 
+              className="text-2xl md:text-3xl font-serif text-foreground"
+              whileHover={{ scale: 1.03 }}
+              transition={{ type: "spring", stiffness: 400 }}
+            >
+              {mainFormula}
+            </motion.div>
           </div>
-        </div>
+        </motion.div>
       )}
 
-      {/* Annotations and Formula Boxes Container */}
-      <div className="visual-example-content relative mt-6">
-        {/* Formula Boxes with Annotations */}
-        {formulaBoxes.length > 0 && (
-          <div className="space-y-4">
-            {formulaBoxes.map((box, index) => (
-              <div key={index} className="flex items-start gap-4">
-                {/* Arrow indicator */}
-                <div className="flex items-center gap-2 text-muted-foreground">
-                  <svg 
-                    width="24" 
-                    height="24" 
-                    viewBox="0 0 24 24" 
-                    fill="none" 
-                    className="text-primary"
-                  >
-                    <path 
-                      d="M7 17L17 7M17 7H7M17 7V17" 
-                      stroke="currentColor" 
-                      strokeWidth="2" 
-                      strokeLinecap="round" 
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </div>
+      {/* Formula Boxes with Stagger */}
+      {formulaBoxes.length > 0 && (
+        <motion.div 
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          className="space-y-3"
+        >
+          {formulaBoxes.map((box, index) => (
+            <motion.div 
+              key={index} 
+              variants={itemVariants}
+              whileHover={{ x: 6, transition: { duration: 0.2 } }}
+              className="flex items-start gap-4 group/item"
+            >
+              {/* Animated indicator */}
+              <motion.div 
+                className="flex items-center justify-center w-8 h-8 rounded-lg bg-primary/10 text-primary shrink-0 mt-1"
+                whileHover={{ scale: 1.2, rotate: 90 }}
+                transition={{ type: "spring", stiffness: 300 }}
+              >
+                <Zap className="h-4 w-4" />
+              </motion.div>
 
-                {/* Formula box */}
-                <div 
-                  className={cn(
-                    "flex-1 rounded-lg border-2 px-4 py-3 transition-all",
-                    box.highlight 
-                      ? "border-primary bg-primary/10 shadow-md" 
-                      : "border-border bg-muted/50"
-                  )}
-                >
-                  <div className="font-mono text-lg text-foreground">
-                    {box.formula}
-                  </div>
-                  {box.description && (
-                    <div className="text-sm text-muted-foreground mt-1 italic">
-                      {box.description}
-                    </div>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {/* Standalone Annotations */}
-        {annotations.length > 0 && (
-          <div className="mt-6 space-y-3">
-            {annotations.map((annotation, index) => (
+              {/* Formula box */}
               <div 
-                key={index} 
                 className={cn(
-                  "annotation-box relative",
-                  "bg-sky-100 dark:bg-sky-900/30 border-2 border-sky-400 dark:border-sky-600",
-                  "rounded-lg px-4 py-3 shadow-sm",
-                  annotation.position === 'right' && "ml-auto max-w-[80%]",
-                  annotation.position === 'left' && "mr-auto max-w-[80%]"
+                  "flex-1 rounded-xl border-2 px-5 py-4 transition-all duration-300",
+                  box.highlight 
+                    ? "border-primary bg-primary/5 shadow-md shadow-primary/10" 
+                    : "border-border bg-muted/30 group-hover/item:border-primary/40 group-hover/item:bg-primary/5"
                 )}
               >
-                {/* Arrow connector */}
-                {annotation.arrow && (
-                  <div className="absolute -top-4 left-6">
-                    <svg width="20" height="16" viewBox="0 0 20 16" className="text-sky-400 dark:text-sky-600">
-                      <path d="M10 0 L20 16 L0 16 Z" fill="currentColor" />
-                    </svg>
-                  </div>
+                <div className="font-mono text-base md:text-lg text-foreground leading-relaxed">
+                  {box.formula}
+                </div>
+                {box.description && (
+                  <motion.div 
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    className="text-sm text-muted-foreground mt-2 italic border-t border-border/40 pt-2"
+                  >
+                    {box.description}
+                  </motion.div>
                 )}
-                <p className="text-sky-800 dark:text-sky-200 font-medium uppercase tracking-wide text-sm">
-                  {annotation.text}
-                </p>
               </div>
-            ))}
-          </div>
-        )}
-      </div>
+            </motion.div>
+          ))}
+        </motion.div>
+      )}
+
+      {/* Annotations */}
+      {annotations.length > 0 && (
+        <motion.div 
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          className="mt-6 space-y-3"
+        >
+          {annotations.map((annotation, index) => (
+            <motion.div 
+              key={index}
+              variants={itemVariants}
+              whileHover={{ scale: 1.02 }}
+              className={cn(
+                "relative rounded-xl px-5 py-4 shadow-sm transition-all duration-300",
+                "bg-sky-50 dark:bg-sky-900/20 border border-sky-200 dark:border-sky-700/50",
+                "hover:shadow-md hover:border-sky-300 dark:hover:border-sky-600",
+                annotation.position === 'right' && "ml-auto max-w-[80%]",
+                annotation.position === 'left' && "mr-auto max-w-[80%]"
+              )}
+            >
+              {annotation.arrow && (
+                <div className="absolute -top-3 left-6">
+                  <svg width="16" height="12" viewBox="0 0 16 12" className="text-sky-200 dark:text-sky-700/50">
+                    <path d="M8 0 L16 12 L0 12 Z" fill="currentColor" />
+                  </svg>
+                </div>
+              )}
+              <p className="text-sky-800 dark:text-sky-200 font-medium text-sm leading-relaxed">
+                {annotation.text}
+              </p>
+            </motion.div>
+          ))}
+        </motion.div>
+      )}
 
       {/* Explanation */}
       {explanation && (
-        <div className="mt-6 p-4 bg-amber-50 dark:bg-amber-900/20 border-l-4 border-amber-500 rounded-r-lg">
-          <p className="text-amber-800 dark:text-amber-200 text-sm leading-relaxed">
-            {explanation}
-          </p>
-        </div>
+        <motion.div 
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.4, delay: 0.3 }}
+          className="mt-6 p-5 bg-accent/5 border border-accent/20 rounded-xl"
+        >
+          <div className="flex items-start gap-3">
+            <div className="w-6 h-6 rounded-full bg-accent/20 flex items-center justify-center shrink-0 mt-0.5">
+              <span className="text-xs font-bold text-accent-foreground">💡</span>
+            </div>
+            <p className="text-sm text-foreground/85 leading-relaxed">
+              {explanation}
+            </p>
+          </div>
+        </motion.div>
       )}
-    </div>
+    </motion.div>
   );
 };
 
