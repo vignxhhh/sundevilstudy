@@ -17,7 +17,7 @@ import {
   Sparkles
 } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
-
+import SubjectHeroImage from '@/components/SubjectHeroImage';
 
 // Import subject-specific hero images
 import heroMath from '@/assets/hero-math.jpg';
@@ -176,11 +176,12 @@ const Subject = () => {
         </div>
 
       <main className="container mx-auto px-4 py-8">
-        {/* Title Section */}
-        <div className="text-center mb-10">
-          <h2 className="text-3xl font-bold mb-2">{subject.name}</h2>
-          <p className="text-muted-foreground text-lg">Today's top study guides...</p>
-        </div>
+        {/* Subject Hero Image */}
+        <SubjectHeroImage 
+          subject={subjectId || 'math'} 
+          title={subject.name} 
+          className="mb-10"
+        />
 
         {/* Study Modes Section */}
         <div className="mb-12">
