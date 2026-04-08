@@ -1,4 +1,5 @@
 import { cn } from '@/lib/utils';
+import { motion } from 'framer-motion';
 import { AlertTriangle, Lightbulb, CheckCircle2, BookOpen, Calculator } from 'lucide-react';
 
 interface EnhancedNotesRendererProps {
@@ -28,25 +29,17 @@ const GREEK: Record<string, string> = {
 
 const formatMathText = (text: string): string => {
   let result = text;
-
-  // Superscripts: x^2, x^{10}, x^n
   result = result.replace(/\^{([^}]+)}/g, (_, g) =>
     [...g].map(c => SUPERSCRIPTS[c] || c).join('')
   );
   result = result.replace(/\^([0-9nixya-z])/gi, (_, c) => SUPERSCRIPTS[c.toLowerCase()] || `^${c}`);
-
-  // Subscripts: x_{10}, x_n
   result = result.replace(/_{([^}]+)}/g, (_, g) =>
     [...g].map(c => SUBSCRIPTS[c] || c).join('')
   );
   result = result.replace(/_([0-9nix])/gi, (_, c) => SUBSCRIPTS[c.toLowerCase()] || `_${c}`);
-
-  // Greek letters
   Object.entries(GREEK).forEach(([word, sym]) => {
     result = result.replace(new RegExp(`\\b${word}\\b`, 'gi'), sym);
   });
-
-  // Math symbols
   result = result
     .replace(/\bsqrt\b/gi, '√')
     .replace(/\binfinity\b/gi, '∞')
@@ -67,7 +60,6 @@ const formatMathText = (text: string): string => {
     .replace(/~=/g, '≈')
     .replace(/\+-/g, '±')
     .replace(/\.\.\./g, '…');
-
   return result;
 };
 
@@ -80,6 +72,11 @@ interface Block {
   items?: string[];
   num?: string;
 }
+
+const blockAnimation = {
+  hidden: { opacity: 0, y: 12 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.35, ease: "easeOut" as const } }
+};
 
 const EnhancedNotesRenderer = ({ content, className }: EnhancedNotesRendererProps) => {
 
@@ -112,10 +109,8 @@ const EnhancedNotesRenderer = ({ content, className }: EnhancedNotesRendererProp
 
     while (i < lines.length) {
       const line = lines[i].trim();
-
       if (!line) { i++; continue; }
 
-      // Callout boxes: > TIP: or > WARNING: or > NOTE: or > EXAMPLE: or > DEFINITION:
       if (/^>\s*(TIP|WARNING|NOTE|EXAMPLE|DEFINITION):?\s*/i.test(line)) {
         const match = line.match(/^>\s*(TIP|WARNING|NOTE|EXAMPLE|DEFINITION):?\s*(.*)/i)!;
         const type = match[1].toLowerCase() as BlockType;
@@ -129,46 +124,27 @@ const EnhancedNotesRenderer = ({ content, className }: EnhancedNotesRendererProp
         continue;
       }
 
-      // Headings
-      if (line.startsWith('### ')) {
-        blocks.push({ type: 'subheading', content: line.slice(4) });
-        i++; continue;
-      }
-      if (line.startsWith('## ')) {
-        blocks.push({ type: 'heading', content: line.slice(3) });
-        i++; continue;
-      }
-
-      // Bold standalone header
+      if (line.startsWith('### ')) { blocks.push({ type: 'subheading', content: line.slice(4) }); i++; continue; }
+      if (line.startsWith('## ')) { blocks.push({ type: 'heading', content: line.slice(3) }); i++; continue; }
       if (line.startsWith('**') && line.endsWith('**') && !line.slice(2, -2).includes('**')) {
-        blocks.push({ type: 'subheading', content: line.slice(2, -2) });
-        i++; continue;
+        blocks.push({ type: 'subheading', content: line.slice(2, -2) }); i++; continue;
       }
 
-      // Formula blocks
       if (isFormula(line)) {
         const formulaLines = [line];
         i++;
-        // Gather consecutive formula/where lines
         while (i < lines.length) {
           const next = lines[i].trim();
           if (!next) break;
-          if (next.toLowerCase().startsWith('where') || isFormula(next)) {
-            formulaLines.push(next);
-            i++;
-          } else break;
+          if (next.toLowerCase().startsWith('where') || isFormula(next)) { formulaLines.push(next); i++; }
+          else break;
         }
         blocks.push({ type: 'formula', content: formulaLines.join('\n') });
         continue;
       }
 
-      // "Where" standalone
-      if (/^where\b/i.test(line)) {
-        blocks.push({ type: 'where', content: line });
-        i++; continue;
-      }
+      if (/^where\b/i.test(line)) { blocks.push({ type: 'where', content: line }); i++; continue; }
 
-      // Numbered items
       if (/^\d+\.\s/.test(line)) {
         const items: { num: string; text: string }[] = [];
         while (i < lines.length && /^\d+\.\s/.test(lines[i].trim())) {
@@ -177,13 +153,10 @@ const EnhancedNotesRenderer = ({ content, className }: EnhancedNotesRendererProp
           items.push({ num: m[1], text: m[2] });
           i++;
         }
-        items.forEach(item => {
-          blocks.push({ type: 'numbered', content: item.text, num: item.num });
-        });
+        items.forEach(item => blocks.push({ type: 'numbered', content: item.text, num: item.num }));
         continue;
       }
 
-      // Bullet points
       if (/^[•\-\*]\s/.test(line)) {
         const items: string[] = [];
         while (i < lines.length && /^[•\-\*]\s/.test(lines[i].trim())) {
@@ -194,11 +167,9 @@ const EnhancedNotesRenderer = ({ content, className }: EnhancedNotesRendererProp
         continue;
       }
 
-      // Regular paragraph
       blocks.push({ type: 'paragraph', content: line });
       i++;
     }
-
     return blocks;
   };
 
@@ -215,27 +186,40 @@ const EnhancedNotesRenderer = ({ content, className }: EnhancedNotesRendererProp
     switch (block.type) {
       case 'heading':
         return (
-          <h2 key={idx} className="text-xl font-bold text-foreground mt-10 mb-4 first:mt-0 flex items-center gap-3 border-b border-border/50 pb-3">
+          <motion.h2 
+            key={idx} 
+            variants={blockAnimation}
+            className="text-xl font-bold text-foreground mt-10 mb-4 first:mt-0 flex items-center gap-3 border-b border-border/50 pb-3"
+          >
             <div className="w-1.5 h-7 rounded-full bg-gradient-to-b from-primary to-accent shrink-0" />
             {formatMathText(block.content)}
-          </h2>
+          </motion.h2>
         );
 
       case 'subheading':
         return (
-          <h3 key={idx} className="text-lg font-semibold text-foreground mt-8 mb-3 flex items-center gap-2.5">
+          <motion.h3 
+            key={idx} 
+            variants={blockAnimation}
+            className="text-lg font-semibold text-foreground mt-8 mb-3 flex items-center gap-2.5"
+          >
             <span className="w-1 h-5 bg-primary/60 rounded-full" />
             {formatMathText(block.content)}
-          </h3>
+          </motion.h3>
         );
 
       case 'formula':
         return (
-          <div key={idx} className="my-5 relative group">
-            <div className="absolute inset-0 bg-gradient-to-r from-primary/5 to-accent/5 rounded-xl blur-sm" />
-            <div className="relative px-6 py-5 bg-card rounded-xl border border-border/60 shadow-sm">
+          <motion.div 
+            key={idx} 
+            variants={blockAnimation}
+            whileHover={{ scale: 1.01 }}
+            className="my-5 relative group"
+          >
+            <div className="absolute inset-0 bg-gradient-to-r from-primary/5 to-accent/5 rounded-xl blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-400" />
+            <div className="relative px-6 py-5 bg-card rounded-xl border border-border/60 shadow-sm group-hover:shadow-md group-hover:border-primary/20 transition-all duration-300">
               <div className="absolute top-3 right-3">
-                <Calculator className="h-3.5 w-3.5 text-muted-foreground/40" />
+                <Calculator className="h-3.5 w-3.5 text-muted-foreground/40 group-hover:text-primary/40 transition-colors" />
               </div>
               {block.content.split('\n').map((line, i) => {
                 if (/^where\b/i.test(line.trim())) {
@@ -252,88 +236,125 @@ const EnhancedNotesRenderer = ({ content, className }: EnhancedNotesRendererProp
                 );
               })}
             </div>
-          </div>
+          </motion.div>
         );
 
       case 'where':
         return (
-          <p key={idx} className="text-sm text-muted-foreground mt-1 mb-4 italic pl-6 border-l-2 border-primary/20">
+          <motion.p key={idx} variants={blockAnimation} className="text-sm text-muted-foreground mt-1 mb-4 italic pl-6 border-l-2 border-primary/20">
             {renderInline(block.content)}
-          </p>
+          </motion.p>
         );
 
       case 'numbered':
         return (
-          <div key={idx} className="flex items-start gap-3 my-2.5 group">
-            <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-primary/10 text-primary text-xs font-bold shrink-0 mt-0.5 group-hover:bg-primary/20 transition-colors">
+          <motion.div 
+            key={idx} 
+            variants={blockAnimation}
+            whileHover={{ x: 4 }}
+            transition={{ duration: 0.15 }}
+            className="flex items-start gap-3 my-2.5 group"
+          >
+            <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-primary/10 text-primary text-xs font-bold shrink-0 mt-0.5 group-hover:bg-primary group-hover:text-primary-foreground transition-colors duration-200">
               {block.num}
             </span>
             <span className="leading-relaxed text-foreground/90 pt-0.5">{renderInline(block.content)}</span>
-          </div>
+          </motion.div>
         );
 
       case 'bullet':
         return (
-          <ul key={idx} className="space-y-2.5 my-4 pl-1">
+          <motion.ul key={idx} variants={blockAnimation} className="space-y-2.5 my-4 pl-1">
             {block.items!.map((item, i) => (
-              <li key={i} className="flex items-start gap-3 text-foreground/90 group">
-                <span className="inline-block w-2 h-2 rounded-full bg-primary/50 mt-2 shrink-0 group-hover:bg-primary transition-colors" />
+              <motion.li 
+                key={i} 
+                initial={{ opacity: 0, x: -10 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.05, duration: 0.3 }}
+                className="flex items-start gap-3 text-foreground/90 group"
+              >
+                <span className="inline-block w-2 h-2 rounded-full bg-primary/50 mt-2 shrink-0 group-hover:bg-primary group-hover:scale-125 transition-all duration-200" />
                 <span className="leading-relaxed">{renderInline(item)}</span>
-              </li>
+              </motion.li>
             ))}
-          </ul>
+          </motion.ul>
         );
 
       case 'tip':
         return (
-          <div key={idx} className="my-5 p-4 rounded-xl border-l-4 border-accent bg-accent/5">
+          <motion.div 
+            key={idx} 
+            variants={blockAnimation}
+            whileHover={{ scale: 1.01 }}
+            className="my-5 p-5 rounded-xl border-l-4 border-accent bg-accent/5 hover:bg-accent/8 transition-colors duration-300"
+          >
             <div className="flex items-center gap-2 font-semibold text-sm mb-2 text-accent-foreground">
               <Lightbulb className="h-4 w-4 text-accent" />
               Tip
             </div>
             <p className="text-sm text-foreground/85 leading-relaxed">{renderInline(block.content)}</p>
-          </div>
+          </motion.div>
         );
 
       case 'warning':
         return (
-          <div key={idx} className="my-5 p-4 rounded-xl border-l-4 border-destructive bg-destructive/5">
+          <motion.div 
+            key={idx} 
+            variants={blockAnimation}
+            whileHover={{ scale: 1.01 }}
+            className="my-5 p-5 rounded-xl border-l-4 border-destructive bg-destructive/5 hover:bg-destructive/8 transition-colors duration-300"
+          >
             <div className="flex items-center gap-2 font-semibold text-sm mb-2 text-destructive">
               <AlertTriangle className="h-4 w-4" />
               Common Mistake
             </div>
             <p className="text-sm text-foreground/85 leading-relaxed">{renderInline(block.content)}</p>
-          </div>
+          </motion.div>
         );
 
       case 'example':
         return (
-          <div key={idx} className="my-5 p-4 rounded-xl border border-success/30 bg-success/5">
+          <motion.div 
+            key={idx} 
+            variants={blockAnimation}
+            whileHover={{ scale: 1.01 }}
+            className="my-5 p-5 rounded-xl border border-success/30 bg-success/5 hover:bg-success/8 transition-colors duration-300"
+          >
             <div className="flex items-center gap-2 font-semibold text-sm mb-2 text-success">
               <CheckCircle2 className="h-4 w-4" />
               Worked Example
             </div>
             <p className="text-sm text-foreground/85 leading-relaxed">{renderInline(block.content)}</p>
-          </div>
+          </motion.div>
         );
 
       case 'definition':
         return (
-          <div key={idx} className="my-5 p-4 rounded-xl border border-primary/20 bg-primary/5">
+          <motion.div 
+            key={idx} 
+            variants={blockAnimation}
+            whileHover={{ scale: 1.01 }}
+            className="my-5 p-5 rounded-xl border border-primary/20 bg-primary/5 hover:bg-primary/8 transition-colors duration-300"
+          >
             <div className="flex items-center gap-2 font-semibold text-sm mb-2 text-primary">
               <BookOpen className="h-4 w-4" />
               Definition
             </div>
             <p className="text-sm text-foreground/85 leading-relaxed">{renderInline(block.content)}</p>
-          </div>
+          </motion.div>
         );
 
       case 'paragraph':
       default:
         return (
-          <p key={idx} className="text-foreground/90 leading-[1.85] my-3 text-[0.95rem]">
+          <motion.p 
+            key={idx} 
+            variants={blockAnimation}
+            className="text-foreground/90 leading-[1.85] my-3 text-[0.95rem]"
+          >
             {renderInline(block.content)}
-          </p>
+          </motion.p>
         );
     }
   };
@@ -341,9 +362,18 @@ const EnhancedNotesRenderer = ({ content, className }: EnhancedNotesRendererProp
   const blocks = parseBlocks(content);
 
   return (
-    <div className={cn("notes-content max-w-none", className)}>
+    <motion.div 
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, margin: "-20px" }}
+      variants={{
+        hidden: { opacity: 0 },
+        visible: { opacity: 1, transition: { staggerChildren: 0.04 } }
+      }}
+      className={cn("notes-content max-w-none", className)}
+    >
       {blocks.map((block, idx) => renderBlock(block, idx))}
-    </div>
+    </motion.div>
   );
 };
 
