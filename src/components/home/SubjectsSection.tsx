@@ -2,29 +2,21 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { subjects, courses } from '@/data/courses';
-import { ChevronRight, Compass } from 'lucide-react';
+import { ChevronRight, Compass, ArrowRight } from 'lucide-react';
 
 const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: {
-      staggerChildren: 0.06,
-      delayChildren: 0.1
-    }
+    transition: { staggerChildren: 0.06, delayChildren: 0.1 }
   }
 };
 
 const itemVariants = {
   hidden: { opacity: 0, y: 25, scale: 0.92 },
   visible: { 
-    opacity: 1, 
-    y: 0, 
-    scale: 1,
-    transition: {
-      duration: 0.45,
-      ease: "easeOut" as const
-    }
+    opacity: 1, y: 0, scale: 1,
+    transition: { duration: 0.45, ease: "easeOut" as const }
   }
 };
 
@@ -39,7 +31,7 @@ export default function SubjectsSection() {
           transition={{ duration: 0.5 }}
           className="section-header"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent/20 text-accent-foreground text-sm font-medium mb-4">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent/20 text-accent-foreground text-sm font-medium mb-4 border border-accent/15">
             <Compass className="h-4 w-4" />
             Explore
           </div>
@@ -65,17 +57,17 @@ export default function SubjectsSection() {
             return (
               <motion.div key={subject.id} variants={itemVariants}>
                 <Link to={`/subject/${subject.id}`}>
-                  <Card className="h-full course-card group">
+                  <Card className="h-full course-card group glow-border card-shine">
                     <CardHeader className="pb-3">
                       <div className="flex items-start justify-between">
                         <motion.div 
-                          className="text-4xl"
+                          className="text-4xl p-2 rounded-xl bg-secondary/50"
                           whileHover={{ scale: 1.3, rotate: 10 }}
                           transition={{ type: "spring", stiffness: 300 }}
                         >
                           {subject.icon}
                         </motion.div>
-                        <ChevronRight className="h-5 w-5 text-muted-foreground transition-all duration-300 group-hover:translate-x-2 group-hover:text-primary" />
+                        <ArrowRight className="h-5 w-5 text-muted-foreground transition-all duration-300 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-primary" />
                       </div>
                       <CardTitle className="text-lg group-hover:text-primary transition-colors mt-3">
                         {subject.name}

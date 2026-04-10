@@ -4,7 +4,6 @@ import { Button } from '@/components/ui/button';
 import { courses } from '@/data/courses';
 import { Clock, BookOpen, ChevronRight, Star, TrendingUp } from 'lucide-react';
 
-// Import hero images
 import heroMath from '@/assets/hero-math.jpg';
 import heroPhysics from '@/assets/hero-physics.jpg';
 import heroChemistry from '@/assets/hero-chemistry.jpg';
@@ -21,7 +20,6 @@ const subjectImages: Record<string, string> = {
   mae: heroMae,
 };
 
-// Get most popular courses (first 6)
 const popularCourses = courses.slice(0, 6);
 
 const containerVariants = {
@@ -44,9 +42,7 @@ export default function PopularCoursesSection() {
   const getTotalLessons = (course: typeof courses[0]) => {
     let count = 0;
     course.chapters.forEach(chapter => {
-      chapter.topics.forEach(topic => {
-        count += topic.lessons.length;
-      });
+      chapter.topics.forEach(topic => { count += topic.lessons.length; });
     });
     return count;
   };
@@ -57,9 +53,7 @@ export default function PopularCoursesSection() {
       chapter.topics.forEach(topic => {
         topic.lessons.forEach(lesson => {
           const match = lesson.duration.match(/(\d+)/);
-          if (match) {
-            totalMinutes += parseInt(match[1]);
-          }
+          if (match) totalMinutes += parseInt(match[1]);
         });
       });
     });
@@ -77,9 +71,9 @@ export default function PopularCoursesSection() {
           viewport={{ once: true }}
           className="section-header"
         >
-          <div className="flex items-center justify-center gap-2 mb-4">
-            <TrendingUp className="h-5 w-5 text-primary" />
-            <span className="text-sm font-semibold text-primary">Most Popular</span>
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4 border border-primary/15">
+            <TrendingUp className="h-4 w-4" />
+            <span className="font-semibold">Most Popular</span>
           </div>
           <h2 className="section-title">Top Courses</h2>
           <p className="section-subtitle">
@@ -98,7 +92,7 @@ export default function PopularCoursesSection() {
             <motion.div key={course.id} variants={itemVariants}>
               <Link to={`/course/${course.id}`}>
                 <motion.div 
-                  className="course-card h-full group"
+                  className="course-card h-full group glow-border card-shine"
                   whileHover={{ y: -6 }}
                   transition={{ duration: 0.25 }}
                 >
@@ -111,10 +105,10 @@ export default function PopularCoursesSection() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
                     <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
-                      <span className="text-xs font-semibold px-3 py-1.5 rounded-full bg-primary/90 text-white transition-all duration-300 group-hover:bg-primary group-hover:scale-105">
+                      <span className="text-xs font-semibold px-3 py-1.5 rounded-full bg-primary/90 text-white backdrop-blur-sm transition-all duration-300 group-hover:bg-primary group-hover:scale-105">
                         {getTotalLessons(course)} lessons
                       </span>
-                      <span className="text-xs text-white/80 flex items-center gap-1 font-medium">
+                      <span className="text-xs text-white/80 flex items-center gap-1 font-medium backdrop-blur-sm bg-black/20 px-2 py-1 rounded-full">
                         <Clock className="h-3 w-3" />
                         {getTotalDuration(course)}
                       </span>
@@ -155,7 +149,7 @@ export default function PopularCoursesSection() {
           className="text-center mt-12"
         >
           <Link to="/#subjects-section">
-            <Button variant="outline" size="lg" className="rounded-full group transition-all duration-300 hover:scale-105 active:scale-95 px-8 font-semibold">
+            <Button variant="outline" size="lg" className="rounded-full group transition-all duration-300 hover:scale-105 active:scale-95 px-8 font-semibold border-2">
               View All Courses
               <ChevronRight className="h-5 w-5 ml-1 transition-transform group-hover:translate-x-1" />
             </Button>
