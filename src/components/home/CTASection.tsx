@@ -15,26 +15,37 @@ export default function CTASection({ onStartLearning }: CTASectionProps) {
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="max-w-4xl mx-auto text-center relative overflow-hidden rounded-3xl p-12 md:p-20 group"
+          className="max-w-4xl mx-auto text-center relative overflow-hidden rounded-3xl p-12 md:p-20 group noise-overlay"
         >
           {/* Gradient background */}
           <div className="absolute inset-0 gradient-bg opacity-95 transition-opacity duration-500 group-hover:opacity-100" />
           
-          {/* Decorative elements */}
+          {/* Animated mesh */}
           <motion.div 
-            className="absolute top-0 left-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"
-            animate={{ scale: [1, 1.3, 1], opacity: [0.1, 0.2, 0.1] }}
-            transition={{ duration: 6, repeat: Infinity }}
+            className="absolute top-0 left-0 w-96 h-96 bg-white/10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"
+            animate={{ scale: [1, 1.4, 1], opacity: [0.1, 0.2, 0.1], x: [0, 30, 0] }}
+            transition={{ duration: 8, repeat: Infinity }}
           />
           <motion.div 
-            className="absolute bottom-0 right-0 w-80 h-80 bg-black/10 rounded-full blur-3xl translate-x-1/2 translate-y-1/2"
-            animate={{ scale: [1, 1.2, 1], opacity: [0.1, 0.15, 0.1] }}
-            transition={{ duration: 8, repeat: Infinity, delay: 2 }}
+            className="absolute bottom-0 right-0 w-96 h-96 bg-black/10 rounded-full blur-3xl translate-x-1/2 translate-y-1/2"
+            animate={{ scale: [1, 1.2, 1], opacity: [0.1, 0.2, 0.1] }}
+            transition={{ duration: 10, repeat: Infinity, delay: 3 }}
+          />
+          {/* Floating geometric shapes */}
+          <motion.div
+            className="absolute top-10 right-16 w-12 h-12 border-2 border-white/15 rounded-lg"
+            animate={{ rotate: 360, scale: [1, 1.2, 1] }}
+            transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
+          />
+          <motion.div
+            className="absolute bottom-12 left-12 w-8 h-8 border-2 border-white/10 rounded-full"
+            animate={{ y: [0, -15, 0] }}
+            transition={{ duration: 4, repeat: Infinity }}
           />
           
           <div className="relative z-10">
             <motion.div 
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/20 text-white text-sm font-semibold mb-8 border border-white/20"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/20 text-white text-sm font-semibold mb-8 border border-white/20 backdrop-blur-sm"
               whileHover={{ scale: 1.05, backgroundColor: "rgba(255,255,255,0.3)" }}
             >
               <Sparkles className="h-4 w-4 animate-pulse" />
