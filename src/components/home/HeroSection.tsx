@@ -129,7 +129,7 @@ export default function HeroSection({
               <Button 
                 size="lg" 
                 onClick={onStartLearning} 
-                className="group rounded-full gradient-bg hover:opacity-90 transition-all duration-300 text-lg px-10 py-7 gap-3 shadow-lg hover:shadow-xl font-semibold glow-primary"
+                className="group rounded-full gradient-bg hover:opacity-90 transition-all duration-300 text-lg px-10 py-7 gap-3 shadow-lg hover:shadow-xl font-semibold glow-primary text-white"
               >
                 <PlayCircle className="h-5 w-5" />
                 Browse Courses
@@ -140,7 +140,7 @@ export default function HeroSection({
                 size="lg" 
                 variant="outline" 
                 onClick={onPracticeQuiz} 
-                className="group rounded-full text-lg px-10 py-7 gap-3 transition-all duration-300 font-semibold border-2 backdrop-blur-sm"
+                className="group rounded-full text-lg px-10 py-7 gap-3 transition-all duration-300 font-semibold border-2 text-foreground bg-card/80 backdrop-blur-sm hover:bg-card"
               >
                 Try a Practice Quiz
                 <ChevronRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
@@ -170,7 +170,7 @@ export default function HeroSection({
                 <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-2 transition-all duration-300 group-hover:bg-primary/20 group-hover:scale-110">
                   <stat.icon className="h-5 w-5 text-primary" />
                 </div>
-                <div className="text-2xl md:text-3xl font-bold text-primary">
+                <div className="text-2xl md:text-3xl font-bold text-primary dark:text-primary">
                   <AnimatedCounter end={stat.value} duration={1500 + i * 300} suffix={stat.suffix} />
                 </div>
                 <div className="text-xs md:text-sm text-muted-foreground mt-1 font-medium">{stat.label}</div>
