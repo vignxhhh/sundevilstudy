@@ -57,17 +57,16 @@ const CourseSidebar = ({ course, activeLesson, onLessonSelect, completedLessons 
           transition={{ duration: 2, repeat: Infinity }}
           className="lesson-indicator bg-primary text-primary-foreground"
         >
-          {lesson.type === 'video' ? <Play className="h-3 w-3" /> :
-           lesson.type === 'quiz' ? <FileQuestion className="h-3 w-3" /> :
+          {lesson.type === 'practice' ? <FileQuestion className="h-3 w-3" /> :
+           lesson.type === 'example' ? <Lightbulb className="h-3 w-3" /> :
            <BookOpen className="h-3 w-3" />}
         </motion.div>
       );
     }
     return (
       <div className="lesson-indicator bg-muted text-muted-foreground">
-        {lesson.type === 'video' ? <Play className="h-3 w-3" /> :
-         lesson.type === 'quiz' ? <FileQuestion className="h-3 w-3" /> :
-         lesson.type === 'tip' ? <Lightbulb className="h-3 w-3" /> :
+        {lesson.type === 'practice' ? <FileQuestion className="h-3 w-3" /> :
+         lesson.type === 'example' ? <Lightbulb className="h-3 w-3" /> :
          <Circle className="h-3 w-3" />}
       </div>
     );
