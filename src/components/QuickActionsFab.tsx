@@ -1,14 +1,22 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { Sparkles, Brain, FileText, Volume2, Search, X, Command } from 'lucide-react';
+import { Sparkles, Brain, FileText, Volume2, Search, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-const actions = [
+type Action = {
+  icon: typeof Brain;
+  label: string;
+  to: string;
+  color: string;
+  action?: 'search';
+};
+
+const actions: Action[] = [
   { icon: Brain, label: 'Flashcards', to: '/study/math/cram', color: 'from-fuchsia-500 to-pink-500' },
   { icon: FileText, label: 'Practice Test', to: '/practice-tests/mat-265', color: 'from-emerald-500 to-teal-500' },
   { icon: Volume2, label: 'Audio Notes', to: '/study/math/audio-notes', color: 'from-sky-500 to-blue-500' },
-  { icon: Search, label: 'Search (⌘K)', to: '#', color: 'from-violet-500 to-indigo-500', action: 'search' as const },
+  { icon: Search, label: 'Search (⌘K)', to: '#', color: 'from-violet-500 to-indigo-500', action: 'search' },
 ];
 
 export default function QuickActionsFab() {
