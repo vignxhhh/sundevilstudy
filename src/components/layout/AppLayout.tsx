@@ -8,6 +8,8 @@ import { Link, useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { BookOpen, BarChart3, Zap, LogIn, UserPlus, Bell, ChevronDown, Home } from 'lucide-react';
 import SettingsPanel from '@/components/SettingsPanel';
+import QuickActionsFab from '@/components/QuickActionsFab';
+import BackToTop from '@/components/BackToTop';
 import { cn } from '@/lib/utils';
 import {
   DropdownMenu,
@@ -254,6 +256,8 @@ export default function AppLayout({ children, showSearch = true }: AppLayoutProp
           <main id="main-content" className="flex-1">
             {children}
           </main>
+          <QuickActionsFab />
+          <BackToTop />
         </div>
       </div>
     </SidebarProvider>
