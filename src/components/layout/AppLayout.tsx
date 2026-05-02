@@ -9,7 +9,6 @@ import { Button } from '@/components/ui/button';
 import { BookOpen, BarChart3, Zap, LogIn, UserPlus, Bell, ChevronDown, Home } from 'lucide-react';
 import SettingsPanel from '@/components/SettingsPanel';
 import QuickActionsFab from '@/components/QuickActionsFab';
-import BackToTop from '@/components/BackToTop';
 import { cn } from '@/lib/utils';
 import {
   DropdownMenu,
@@ -257,7 +256,6 @@ export default function AppLayout({ children, showSearch = true }: AppLayoutProp
             {children}
           </main>
           <QuickActionsFab />
-          <BackToTop />
         </div>
       </div>
     </SidebarProvider>
