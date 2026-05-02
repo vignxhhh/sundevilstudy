@@ -1,4 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useState } from 'react';
 import {
   Sidebar,
   SidebarContent,
@@ -25,8 +27,12 @@ import {
   Compass,
   Zap,
   GraduationCap,
+  Flame,
+  ChevronDown,
+  Sparkles,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 
 const mainNav = [
   { title: 'Home', url: '/', icon: Home },
@@ -34,32 +40,86 @@ const mainNav = [
 ];
 
 const studyTools = [
-  { title: 'Flashcards', url: '/study/math/cram', icon: Brain },
-  { title: 'Practice Tests', url: '/practice-tests/mat-265', icon: FileText },
-  { title: 'Audio Notes', url: '/study/math/audio-notes', icon: Volume2 },
+  { title: 'Flashcards', url: '/study/math/cram', icon: Brain, hue: 'text-fuchsia-500' },
+  { title: 'Practice Tests', url: '/practice-tests/mat-265', icon: FileText, hue: 'text-emerald-500' },
+  { title: 'Audio Notes', url: '/study/math/audio-notes', icon: Volume2, hue: 'text-sky-500' },
 ];
-
-const subjectIcons: Record<string, string> = {};
-subjects.forEach(s => { subjectIcons[s.id] = s.icon; });
 
 export default function AppSidebar() {
   const { state } = useSidebar();
   const collapsed = state === 'collapsed';
   const location = useLocation();
+  const [subjectsOpen, setSubjectsOpen] = useState(true);
 
   const isActive = (url: string) => {
     if (url === '/') return location.pathname === '/';
     return location.pathname.startsWith(url.split('#')[0]);
   };
 
+  // Read streak from localStorage (no SSR concern in Vite)
+  const streak = (() => {
+    try { return parseInt(localStorage.getItem('study_streak') || '0', 10) || 0; } catch { return 0; }
+  })();
+
+  const renderItem = (
+    key: string,
+    url: string,
+    icon: React.ReactNode,
+    label: string,
+    accent?: string,
+  ) => {
+    const active = isActive(url);
+    return (
+      <SidebarMenuItem key={key}>
+        <SidebarMenuButton asChild isActive={active} tooltip={collapsed ? label : undefined}>
+          <Link to={url} className="relative flex items-center gap-3 group/item">
+            {active && (
+              <motion.span
+                layoutId="sidebar-active-pill"
+                className="absolute inset-0 rounded-md bg-primary/10 ring-1 ring-primary/20"
+                transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+              />
+            )}
+            {active && (
+              <motion.span
+                layoutId="sidebar-active-bar"
+                className="absolute left-0 top-1/2 -translate-y-1/2 h-5 w-[3px] rounded-r-full bg-primary"
+                transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+              />
+            )}
+            <span className={cn(
+              "relative z-10 inline-flex items-center justify-center transition-transform group-hover/item:scale-110 group-hover/item:rotate-[-4deg]",
+              accent,
+              active && "text-primary",
+            )}>
+              {icon}
+            </span>
+            {!collapsed && (
+              <span className={cn(
+                "relative z-10 truncate text-sm transition-colors",
+                active ? "font-semibold text-primary" : "group-hover/item:text-foreground"
+              )}>
+                {label}
+              </span>
+            )}
+          </Link>
+        </SidebarMenuButton>
+      </SidebarMenuItem>
+    );
+  };
+
   return (
-    <Sidebar collapsible="icon" className="border-r">
-      <SidebarHeader className="p-4">
+    <Sidebar collapsible="icon" className="border-r bg-gradient-to-b from-sidebar to-sidebar/95">
+      <SidebarHeader className="p-4 border-b bg-gradient-to-br from-primary/5 via-transparent to-accent/5">
         <Link to="/" className="flex items-center gap-3">
-          <DevilLogo size="sm" />
+          <motion.div whileHover={{ rotate: -8, scale: 1.08 }} whileTap={{ scale: 0.95 }}>
+            <DevilLogo size="sm" />
+          </motion.div>
           {!collapsed && (
             <div className="flex flex-col">
-              <span className="font-bold text-sm tracking-tight">SunDevilStudy</span>
+              <span className="font-bold text-sm tracking-tight bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
+                SunDevilStudy
+              </span>
               <span className="text-[10px] text-muted-foreground -mt-0.5">For ASU Students</span>
             </div>
           )}
@@ -69,19 +129,14 @@ export default function AppSidebar() {
       <SidebarContent className="px-2">
         {/* Main Navigation */}
         <SidebarGroup>
-          <SidebarGroupLabel>Navigate</SidebarGroupLabel>
+          <SidebarGroupLabel className="flex items-center gap-1.5">
+            <Sparkles className="h-3 w-3" /> Navigate
+          </SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {mainNav.map((item) => (
-                <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton asChild isActive={isActive(item.url)}>
-                    <Link to={item.url} className={cn("flex items-center gap-3", isActive(item.url) && "text-primary font-medium")}>
-                      <item.icon className="h-4 w-4" />
-                      {!collapsed && <span>{item.title}</span>}
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
+              {mainNav.map((item) =>
+                renderItem(item.title, item.url, <item.icon className="h-4 w-4" />, item.title)
+              )}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
@@ -90,23 +145,69 @@ export default function AppSidebar() {
 
         {/* Subjects */}
         <SidebarGroup>
-          <SidebarGroupLabel>
-            <Compass className="h-3.5 w-3.5 mr-1.5" />
-            Subjects
-          </SidebarGroupLabel>
+          <button
+            onClick={() => !collapsed && setSubjectsOpen(o => !o)}
+            className="w-full flex items-center justify-between px-2 py-1.5 text-xs font-medium text-sidebar-foreground/70 hover:text-sidebar-foreground transition-colors"
+          >
+            <span className="flex items-center gap-1.5">
+              <Compass className="h-3.5 w-3.5" />
+              {!collapsed && 'Subjects'}
+            </span>
+            {!collapsed && (
+              <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", !subjectsOpen && "-rotate-90")} />
+            )}
+          </button>
           <SidebarGroupContent>
-            <SidebarMenu>
-              {subjects.map((subject) => (
-                <SidebarMenuItem key={subject.id}>
-                  <SidebarMenuButton asChild isActive={isActive(`/subject/${subject.id}`)}>
-                    <Link to={`/subject/${subject.id}`} className={cn("flex items-center gap-3", isActive(`/subject/${subject.id}`) && "text-primary font-medium")}>
-                      <span className="text-base w-5 text-center shrink-0">{subject.icon}</span>
-                      {!collapsed && <span className="truncate text-sm">{subject.name}</span>}
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
+            <AnimatePresence initial={false}>
+              {(subjectsOpen || collapsed) && (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: 'auto', opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.22, ease: 'easeOut' }}
+                  className="overflow-hidden"
+                >
+                  <SidebarMenu>
+                    {subjects.map((subject, i) => {
+                      const active = isActive(`/subject/${subject.id}`);
+                      return (
+                        <motion.div
+                          key={subject.id}
+                          initial={{ x: -8, opacity: 0 }}
+                          animate={{ x: 0, opacity: 1 }}
+                          transition={{ delay: i * 0.025 }}
+                        >
+                          <SidebarMenuItem>
+                            <SidebarMenuButton asChild isActive={active} tooltip={collapsed ? subject.name : undefined}>
+                              <Link to={`/subject/${subject.id}`} className="relative flex items-center gap-3 group/sub">
+                                {active && (
+                                  <motion.span
+                                    layoutId="sidebar-active-pill"
+                                    className="absolute inset-0 rounded-md bg-primary/10 ring-1 ring-primary/20"
+                                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                                  />
+                                )}
+                                <span className="relative z-10 text-base w-5 text-center shrink-0 transition-transform group-hover/sub:scale-125">
+                                  {subject.icon}
+                                </span>
+                                {!collapsed && (
+                                  <span className={cn(
+                                    "relative z-10 truncate text-sm",
+                                    active && "font-semibold text-primary"
+                                  )}>
+                                    {subject.name}
+                                  </span>
+                                )}
+                              </Link>
+                            </SidebarMenuButton>
+                          </SidebarMenuItem>
+                        </motion.div>
+                      );
+                    })}
+                  </SidebarMenu>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </SidebarGroupContent>
         </SidebarGroup>
 
@@ -114,33 +215,53 @@ export default function AppSidebar() {
 
         {/* Study Tools */}
         <SidebarGroup>
-          <SidebarGroupLabel>
+          <SidebarGroupLabel className="flex items-center">
             <Zap className="h-3.5 w-3.5 mr-1.5" />
-            Study Tools
+            {!collapsed && 'Study Tools'}
           </SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {studyTools.map((tool) => (
-                <SidebarMenuItem key={tool.title}>
-                  <SidebarMenuButton asChild isActive={isActive(tool.url)}>
-                    <Link to={tool.url} className={cn("flex items-center gap-3", isActive(tool.url) && "text-primary font-medium")}>
-                      <tool.icon className="h-4 w-4" />
-                      {!collapsed && <span>{tool.title}</span>}
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
+              {studyTools.map((tool) =>
+                renderItem(tool.title, tool.url, <tool.icon className="h-4 w-4" />, tool.title, tool.hue)
+              )}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
 
-      <SidebarFooter className="p-4">
-        {!collapsed && (
-          <div className="text-[10px] text-muted-foreground text-center leading-tight">
-            <GraduationCap className="h-3 w-3 inline mr-1" />
-            Unofficial ASU study resource
+      <SidebarFooter className="p-3 border-t">
+        {!collapsed ? (
+          <div className="space-y-2">
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              className="flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 bg-gradient-to-r from-orange-500/10 to-amber-500/10 border border-orange-500/20"
+            >
+              <div className="flex items-center gap-2">
+                <motion.div
+                  animate={{ rotate: [0, -8, 8, -4, 0] }}
+                  transition={{ duration: 1.6, repeat: Infinity, repeatDelay: 2 }}
+                >
+                  <Flame className="h-4 w-4 text-orange-500" />
+                </motion.div>
+                <span className="text-xs font-semibold">{streak}-day streak</span>
+              </div>
+              <span className="text-[10px] text-muted-foreground">Keep going!</span>
+            </motion.div>
+            <div className="text-[10px] text-muted-foreground text-center leading-tight">
+              <GraduationCap className="h-3 w-3 inline mr-1" />
+              Unofficial ASU study resource
+            </div>
           </div>
+        ) : (
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <div className="flex justify-center">
+                <Flame className="h-4 w-4 text-orange-500" />
+              </div>
+            </TooltipTrigger>
+            <TooltipContent side="right">{streak}-day streak</TooltipContent>
+          </Tooltip>
         )}
       </SidebarFooter>
     </Sidebar>
