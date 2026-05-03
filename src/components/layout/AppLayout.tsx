@@ -66,7 +66,7 @@ export default function AppLayout({ children, showSearch = true }: AppLayoutProp
           <header className="sticky top-0 z-50 shadow-md" style={{ background: 'hsl(340, 77%, 33%)' }}>
             <div className="flex h-14 items-center gap-2 px-4">
               {/* Sidebar trigger */}
-              <SidebarTrigger className="shrink-0 hover:scale-105 transition-transform text-white/80 hover:text-white" />
+              <SidebarTrigger className="shrink-0 h-10 w-10 md:h-9 md:w-9 hover:scale-105 transition-transform text-white/80 hover:text-white" aria-label="Open navigation menu" />
 
               {/* Logo */}
               <Link to="/" className="flex items-center gap-2 shrink-0">
