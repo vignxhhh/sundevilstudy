@@ -93,7 +93,12 @@ export default function AppSidebar() {
     return (
       <SidebarMenuItem key={key}>
         <SidebarMenuButton asChild isActive={active} tooltip={collapsed ? label : undefined} className="md:h-8 h-11">
-          <Link to={url} className="relative flex items-center gap-3 group/item touch-manipulation">
+          <Link
+            to={url}
+            aria-current={active ? 'page' : undefined}
+            aria-label={label}
+            className="relative flex items-center gap-3 group/item touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-sidebar rounded-md"
+          >
             {active && (
               <motion.span
                 layoutId="sidebar-active-pill"
@@ -201,7 +206,18 @@ export default function AppSidebar() {
                         >
                           <SidebarMenuItem>
                             <SidebarMenuButton asChild isActive={active} tooltip={collapsed ? subject.name : undefined} className="md:h-8 h-11">
-                              <Link to={`/subject/${subject.id}`} className="relative flex items-center gap-3 group/sub touch-manipulation">
+                              <Link
+                                to={`/subject/${subject.id}`}
+                                aria-current={active ? 'page' : undefined}
+                                aria-label={
+                                  isCurrentStudy && activeCourse
+                                    ? `${subject.name} — currently studying ${activeCourse.code}`
+                                    : active
+                                      ? `${subject.name} (current section)`
+                                      : subject.name
+                                }
+                                className="relative flex items-center gap-3 group/sub touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-sidebar rounded-md"
+                              >
                                 {active && (
                                   <motion.span
                                     layoutId="sidebar-active-pill"
@@ -232,7 +248,8 @@ export default function AppSidebar() {
                                     initial={{ scale: 0 }}
                                     animate={{ scale: 1 }}
                                     className="relative z-10 h-2 w-2 rounded-full bg-accent shadow-[0_0_0_3px_hsl(var(--accent)/0.25)] animate-pulse"
-                                    aria-label="Currently studying"
+                                    role="img"
+                                    aria-label="Currently studying indicator"
                                   />
                                 )}
                               </Link>
@@ -248,13 +265,15 @@ export default function AppSidebar() {
                             >
                               <Link
                                 to={`/course/${activeCourse.id}`}
-                                className="flex items-center gap-2 rounded-md px-2 py-1.5 text-xs bg-primary/5 border border-primary/20 text-primary hover:bg-primary/10 transition-colors touch-manipulation"
+                                aria-current="page"
+                                aria-label={`Currently studying ${activeCourse.code} ${activeCourse.title}`}
+                                className="flex items-center gap-2 rounded-md px-2 py-1.5 text-xs bg-primary/5 border border-primary/20 text-primary hover:bg-primary/10 transition-colors touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-sidebar"
                               >
                                 <BookMarked className="h-3 w-3 shrink-0" />
                                 <span className="truncate font-medium">
                                   {activeCourse.code}
                                 </span>
-                                <span className="ml-auto text-[9px] uppercase tracking-wider font-bold text-accent-foreground bg-accent/80 px-1.5 py-0.5 rounded">
+                                <span aria-hidden="true" className="ml-auto text-[9px] uppercase tracking-wider font-bold text-accent-foreground bg-accent/80 px-1.5 py-0.5 rounded">
                                   Now
                                 </span>
                               </Link>
