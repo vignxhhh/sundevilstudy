@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import {
   Sidebar,
   SidebarContent,
@@ -15,7 +15,7 @@ import {
   SidebarSeparator,
   useSidebar,
 } from '@/components/ui/sidebar';
-import { subjects } from '@/data/courses';
+import { subjects, courses } from '@/data/courses';
 import DevilLogo from '@/components/DevilLogo';
 import {
   Home,
@@ -30,6 +30,7 @@ import {
   Flame,
   ChevronDown,
   Sparkles,
+  BookMarked,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
@@ -61,6 +62,20 @@ export default function AppSidebar() {
     if (url === '/') return location.pathname === '/';
     return location.pathname.startsWith(url.split('#')[0]);
   };
+
+  // Detect current course / subject from URL so the sidebar reflects what the user is studying.
+  const { activeCourse, activeSubjectId } = useMemo(() => {
+    const courseMatch = location.pathname.match(/^\/(?:course|study|practice-tests)\/([^/]+)/);
+    const subjectMatch = location.pathname.match(/^\/subject\/([^/]+)/);
+    let course = courseMatch ? courses.find(c => c.id === courseMatch[1]) : undefined;
+    const subjectId = subjectMatch?.[1] ?? course?.subject;
+    return { activeCourse: course, activeSubjectId: subjectId };
+  }, [location.pathname]);
+
+  // Auto-expand Subjects group when one is active
+  useEffect(() => {
+    if (activeSubjectId) setSubjectsOpen(true);
+  }, [activeSubjectId]);
 
   // Read streak from localStorage (no SSR concern in Vite)
   const streak = (() => {
@@ -175,7 +190,8 @@ export default function AppSidebar() {
                 >
                   <SidebarMenu>
                     {subjects.map((subject, i) => {
-                      const active = isActive(`/subject/${subject.id}`);
+                      const active = activeSubjectId === subject.id || isActive(`/subject/${subject.id}`);
+                      const isCurrentStudy = activeSubjectId === subject.id && !!activeCourse;
                       return (
                         <motion.div
                           key={subject.id}
@@ -189,7 +205,14 @@ export default function AppSidebar() {
                                 {active && (
                                   <motion.span
                                     layoutId="sidebar-active-pill"
-                                    className="absolute inset-0 rounded-md bg-primary/10 ring-1 ring-primary/20"
+                                    className="absolute inset-0 rounded-md bg-gradient-to-r from-primary/15 to-accent/10 ring-1 ring-primary/30 shadow-sm"
+                                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                                  />
+                                )}
+                                {active && (
+                                  <motion.span
+                                    layoutId="sidebar-active-bar"
+                                    className="absolute left-0 top-1/2 -translate-y-1/2 h-6 w-[3px] rounded-r-full bg-gradient-to-b from-primary to-accent"
                                     transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                                   />
                                 )}
@@ -198,15 +221,45 @@ export default function AppSidebar() {
                                 </span>
                                 {!collapsed && (
                                   <span className={cn(
-                                    "relative z-10 truncate text-base md:text-sm",
+                                    "relative z-10 truncate text-base md:text-sm flex-1",
                                     active && "font-semibold text-primary"
                                   )}>
                                     {subject.name}
                                   </span>
                                 )}
+                                {!collapsed && isCurrentStudy && (
+                                  <motion.span
+                                    initial={{ scale: 0 }}
+                                    animate={{ scale: 1 }}
+                                    className="relative z-10 h-2 w-2 rounded-full bg-accent shadow-[0_0_0_3px_hsl(var(--accent)/0.25)] animate-pulse"
+                                    aria-label="Currently studying"
+                                  />
+                                )}
                               </Link>
                             </SidebarMenuButton>
                           </SidebarMenuItem>
+                          {/* Nested active course indicator */}
+                          {!collapsed && isCurrentStudy && activeCourse && (
+                            <motion.div
+                              initial={{ opacity: 0, height: 0 }}
+                              animate={{ opacity: 1, height: 'auto' }}
+                              exit={{ opacity: 0, height: 0 }}
+                              className="ml-7 mr-1 mb-1 overflow-hidden"
+                            >
+                              <Link
+                                to={`/course/${activeCourse.id}`}
+                                className="flex items-center gap-2 rounded-md px-2 py-1.5 text-xs bg-primary/5 border border-primary/20 text-primary hover:bg-primary/10 transition-colors touch-manipulation"
+                              >
+                                <BookMarked className="h-3 w-3 shrink-0" />
+                                <span className="truncate font-medium">
+                                  {activeCourse.code}
+                                </span>
+                                <span className="ml-auto text-[9px] uppercase tracking-wider font-bold text-accent-foreground bg-accent/80 px-1.5 py-0.5 rounded">
+                                  Now
+                                </span>
+                              </Link>
+                            </motion.div>
+                          )}
                         </motion.div>
                       );
                     })}
