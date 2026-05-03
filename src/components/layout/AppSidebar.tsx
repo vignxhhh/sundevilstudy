@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {
   Sidebar,
   SidebarContent,
@@ -46,10 +46,16 @@ const studyTools = [
 ];
 
 export default function AppSidebar() {
-  const { state } = useSidebar();
+  const { state, isMobile, setOpenMobile } = useSidebar();
   const collapsed = state === 'collapsed';
   const location = useLocation();
   const [subjectsOpen, setSubjectsOpen] = useState(true);
+
+  // Auto-close mobile drawer on route change for touch-friendly nav
+  useEffect(() => {
+    if (isMobile) setOpenMobile(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.pathname]);
 
   const isActive = (url: string) => {
     if (url === '/') return location.pathname === '/';
@@ -71,8 +77,8 @@ export default function AppSidebar() {
     const active = isActive(url);
     return (
       <SidebarMenuItem key={key}>
-        <SidebarMenuButton asChild isActive={active} tooltip={collapsed ? label : undefined}>
-          <Link to={url} className="relative flex items-center gap-3 group/item">
+        <SidebarMenuButton asChild isActive={active} tooltip={collapsed ? label : undefined} className="md:h-8 h-11">
+          <Link to={url} className="relative flex items-center gap-3 group/item touch-manipulation">
             {active && (
               <motion.span
                 layoutId="sidebar-active-pill"
@@ -96,7 +102,7 @@ export default function AppSidebar() {
             </span>
             {!collapsed && (
               <span className={cn(
-                "relative z-10 truncate text-sm transition-colors",
+                "relative z-10 truncate text-sm md:text-sm text-base transition-colors",
                 active ? "font-semibold text-primary" : "group-hover/item:text-foreground"
               )}>
                 {label}
