@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { useState, useEffect, useMemo } from 'react';
 import {
   Sidebar,
@@ -51,6 +51,10 @@ export default function AppSidebar() {
   const collapsed = state === 'collapsed';
   const location = useLocation();
   const [subjectsOpen, setSubjectsOpen] = useState(true);
+  const prefersReducedMotion = useReducedMotion();
+  const spring = prefersReducedMotion
+    ? { duration: 0 }
+    : { type: 'spring' as const, stiffness: 380, damping: 32 };
 
   // Auto-close mobile drawer on route change for touch-friendly nav
   useEffect(() => {
@@ -103,18 +107,18 @@ export default function AppSidebar() {
               <motion.span
                 layoutId="sidebar-active-pill"
                 className="absolute inset-0 rounded-md bg-primary/10 ring-1 ring-primary/20"
-                transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                transition={spring}
               />
             )}
             {active && (
               <motion.span
                 layoutId="sidebar-active-bar"
                 className="absolute left-0 top-1/2 -translate-y-1/2 h-5 w-[3px] rounded-r-full bg-primary"
-                transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                transition={spring}
               />
             )}
             <span className={cn(
-              "relative z-10 inline-flex items-center justify-center transition-transform group-hover/item:scale-110 group-hover/item:rotate-[-4deg]",
+              "relative z-10 inline-flex items-center justify-center transition-transform motion-reduce:transition-none motion-reduce:group-hover/item:scale-100 motion-reduce:group-hover/item:rotate-0 group-hover/item:scale-110 group-hover/item:rotate-[-4deg]",
               accent,
               active && "text-primary",
             )}>
@@ -138,7 +142,10 @@ export default function AppSidebar() {
     <Sidebar collapsible="icon" className="border-r bg-gradient-to-b from-sidebar to-sidebar/95">
       <SidebarHeader className="p-4 border-b bg-gradient-to-br from-primary/5 via-transparent to-accent/5">
         <Link to="/" className="flex items-center gap-3">
-          <motion.div whileHover={{ rotate: -8, scale: 1.08 }} whileTap={{ scale: 0.95 }}>
+          <motion.div
+            whileHover={prefersReducedMotion ? undefined : { rotate: -8, scale: 1.08 }}
+            whileTap={prefersReducedMotion ? undefined : { scale: 0.95 }}
+          >
             <DevilLogo size="sm" />
           </motion.div>
           {!collapsed && (
@@ -183,17 +190,17 @@ export default function AppSidebar() {
               {!collapsed && 'Subjects'}
             </span>
             {!collapsed && (
-              <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", !subjectsOpen && "-rotate-90")} />
+              <ChevronDown className={cn("h-3.5 w-3.5 transition-transform motion-reduce:transition-none", !subjectsOpen && "-rotate-90")} />
             )}
           </button>
           <SidebarGroupContent id="sidebar-subjects-list">
             <AnimatePresence initial={false}>
               {(subjectsOpen || collapsed) && (
                 <motion.div
-                  initial={{ height: 0, opacity: 0 }}
+                  initial={prefersReducedMotion ? false : { height: 0, opacity: 0 }}
                   animate={{ height: 'auto', opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.22, ease: 'easeOut' }}
+                  exit={prefersReducedMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                  transition={{ duration: prefersReducedMotion ? 0 : 0.22, ease: 'easeOut' }}
                   className="overflow-hidden"
                 >
                   <SidebarMenu>
@@ -203,9 +210,9 @@ export default function AppSidebar() {
                       return (
                         <motion.div
                           key={subject.id}
-                          initial={{ x: -8, opacity: 0 }}
+                          initial={prefersReducedMotion ? false : { x: -8, opacity: 0 }}
                           animate={{ x: 0, opacity: 1 }}
-                          transition={{ delay: i * 0.025 }}
+                          transition={{ delay: prefersReducedMotion ? 0 : i * 0.025, duration: prefersReducedMotion ? 0 : undefined }}
                         >
                           <SidebarMenuItem>
                             <SidebarMenuButton asChild isActive={active} tooltip={collapsed ? subject.name : undefined} className="md:h-8 h-11">
@@ -225,17 +232,17 @@ export default function AppSidebar() {
                                   <motion.span
                                     layoutId="sidebar-active-pill"
                                     className="absolute inset-0 rounded-md bg-gradient-to-r from-primary/15 to-accent/10 ring-1 ring-primary/30 shadow-sm"
-                                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                                    transition={spring}
                                   />
                                 )}
                                 {active && (
                                   <motion.span
                                     layoutId="sidebar-active-bar"
                                     className="absolute left-0 top-1/2 -translate-y-1/2 h-6 w-[3px] rounded-r-full bg-gradient-to-b from-primary to-accent"
-                                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                                    transition={spring}
                                   />
                                 )}
-                                <span className="relative z-10 text-base w-5 text-center shrink-0 transition-transform group-hover/sub:scale-125">
+                                <span className="relative z-10 text-base w-5 text-center shrink-0 transition-transform motion-reduce:transition-none motion-reduce:group-hover/sub:scale-100 group-hover/sub:scale-125">
                                   {subject.icon}
                                 </span>
                                 {!collapsed && (
@@ -248,9 +255,9 @@ export default function AppSidebar() {
                                 )}
                                 {!collapsed && isCurrentStudy && (
                                   <motion.span
-                                    initial={{ scale: 0 }}
+                                    initial={prefersReducedMotion ? false : { scale: 0 }}
                                     animate={{ scale: 1 }}
-                                    className="relative z-10 h-2 w-2 rounded-full bg-accent shadow-[0_0_0_3px_hsl(var(--accent)/0.25)] animate-pulse"
+                                    className="relative z-10 h-2 w-2 rounded-full bg-accent shadow-[0_0_0_3px_hsl(var(--accent)/0.25)] animate-pulse motion-reduce:animate-none"
                                     role="img"
                                     aria-label="Currently studying indicator"
                                   />
@@ -261,16 +268,17 @@ export default function AppSidebar() {
                           {/* Nested active course indicator */}
                           {!collapsed && isCurrentStudy && activeCourse && (
                             <motion.div
-                              initial={{ opacity: 0, height: 0 }}
+                              initial={prefersReducedMotion ? false : { opacity: 0, height: 0 }}
                               animate={{ opacity: 1, height: 'auto' }}
-                              exit={{ opacity: 0, height: 0 }}
+                              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
+                              transition={{ duration: prefersReducedMotion ? 0 : undefined }}
                               className="ml-7 mr-1 mb-1 overflow-hidden"
                             >
                               <Link
                                 to={`/course/${activeCourse.id}`}
                                 aria-current="page"
                                 aria-label={`Currently studying ${activeCourse.code} ${activeCourse.title}`}
-                                className="flex items-center gap-2 rounded-md px-2 py-1.5 text-xs bg-primary/5 border border-primary/20 text-primary hover:bg-primary/10 transition-colors touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-sidebar"
+                                className="flex items-center gap-2 rounded-md px-2 py-1.5 text-xs bg-primary/5 border border-primary/20 text-primary hover:bg-primary/10 transition-colors motion-reduce:transition-none touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-sidebar"
                               >
                                 <BookMarked className="h-3 w-3 shrink-0" />
                                 <span className="truncate font-medium">
@@ -314,14 +322,14 @@ export default function AppSidebar() {
         {!collapsed ? (
           <div className="space-y-2">
             <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
+              initial={prefersReducedMotion ? false : { scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               className="flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 bg-gradient-to-r from-orange-500/10 to-amber-500/10 border border-orange-500/20"
             >
               <div className="flex items-center gap-2">
                 <motion.div
-                  animate={{ rotate: [0, -8, 8, -4, 0] }}
-                  transition={{ duration: 1.6, repeat: Infinity, repeatDelay: 2 }}
+                  animate={prefersReducedMotion ? undefined : { rotate: [0, -8, 8, -4, 0] }}
+                  transition={prefersReducedMotion ? undefined : { duration: 1.6, repeat: Infinity, repeatDelay: 2 }}
                 >
                   <Flame className="h-4 w-4 text-orange-500" />
                 </motion.div>
