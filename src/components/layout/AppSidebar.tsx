@@ -173,7 +173,10 @@ export default function AppSidebar() {
         <SidebarGroup>
           <button
             onClick={() => !collapsed && setSubjectsOpen(o => !o)}
-            className="w-full flex items-center justify-between px-2 py-1.5 text-xs font-medium text-sidebar-foreground/70 hover:text-sidebar-foreground transition-colors"
+            aria-expanded={collapsed ? undefined : subjectsOpen}
+            aria-controls="sidebar-subjects-list"
+            aria-label={subjectsOpen ? 'Collapse subjects list' : 'Expand subjects list'}
+            className="w-full flex items-center justify-between px-2 py-1.5 text-xs font-medium text-sidebar-foreground/70 hover:text-sidebar-foreground transition-colors rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-sidebar"
           >
             <span className="flex items-center gap-1.5">
               <Compass className="h-3.5 w-3.5" />
@@ -183,7 +186,7 @@ export default function AppSidebar() {
               <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", !subjectsOpen && "-rotate-90")} />
             )}
           </button>
-          <SidebarGroupContent>
+          <SidebarGroupContent id="sidebar-subjects-list">
             <AnimatePresence initial={false}>
               {(subjectsOpen || collapsed) && (
                 <motion.div
