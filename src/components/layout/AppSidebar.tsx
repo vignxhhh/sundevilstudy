@@ -102,7 +102,7 @@ export default function AppSidebar() {
             </span>
             {!collapsed && (
               <span className={cn(
-                "relative z-10 truncate text-sm md:text-sm text-base transition-colors",
+                "relative z-10 truncate text-base md:text-sm transition-colors",
                 active ? "font-semibold text-primary" : "group-hover/item:text-foreground"
               )}>
                 {label}
@@ -184,8 +184,8 @@ export default function AppSidebar() {
                           transition={{ delay: i * 0.025 }}
                         >
                           <SidebarMenuItem>
-                            <SidebarMenuButton asChild isActive={active} tooltip={collapsed ? subject.name : undefined}>
-                              <Link to={`/subject/${subject.id}`} className="relative flex items-center gap-3 group/sub">
+                            <SidebarMenuButton asChild isActive={active} tooltip={collapsed ? subject.name : undefined} className="md:h-8 h-11">
+                              <Link to={`/subject/${subject.id}`} className="relative flex items-center gap-3 group/sub touch-manipulation">
                                 {active && (
                                   <motion.span
                                     layoutId="sidebar-active-pill"
@@ -198,7 +198,7 @@ export default function AppSidebar() {
                                 </span>
                                 {!collapsed && (
                                   <span className={cn(
-                                    "relative z-10 truncate text-sm",
+                                    "relative z-10 truncate text-base md:text-sm",
                                     active && "font-semibold text-primary"
                                   )}>
                                     {subject.name}
