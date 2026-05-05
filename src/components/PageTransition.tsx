@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { ReactNode } from 'react';
 
 interface PageTransitionProps {
@@ -7,13 +7,14 @@ interface PageTransitionProps {
 }
 
 export const PageTransition = ({ children, className }: PageTransitionProps) => {
+  const prefersReducedMotion = useReducedMotion();
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -20 }}
-      transition={{ 
-        duration: 0.3, 
+      exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -20 }}
+      transition={{
+        duration: prefersReducedMotion ? 0.15 : 0.3,
         ease: "easeOut"
       }}
       className={className}
@@ -38,6 +39,7 @@ export const FadeIn = ({
   className,
   duration = 0.5
 }: FadeInProps) => {
+  const prefersReducedMotion = useReducedMotion();
   const directions = {
     up: { y: 30, x: 0 },
     down: { y: -30, x: 0 },
@@ -48,9 +50,9 @@ export const FadeIn = ({
 
   return (
     <motion.div
-      initial={{ 
-        opacity: 0, 
-        ...directions[direction] 
+      initial={{
+        opacity: 0,
+        ...(prefersReducedMotion ? { x: 0, y: 0 } : directions[direction])
       }}
       whileInView={{ 
         opacity: 1, 
@@ -58,9 +60,9 @@ export const FadeIn = ({
         y: 0 
       }}
       viewport={{ once: true, margin: "-50px" }}
-      transition={{ 
-        duration, 
-        delay,
+      transition={{
+        duration: prefersReducedMotion ? 0.15 : duration,
+        delay: prefersReducedMotion ? 0 : delay,
         ease: "easeOut"
       }}
       className={className}
@@ -81,6 +83,8 @@ export const StaggerContainer = ({
   className,
   staggerDelay = 0.1 
 }: StaggerContainerProps) => {
+  const prefersReducedMotion = useReducedMotion();
+  const effectiveStagger = prefersReducedMotion ? 0 : staggerDelay;
   return (
     <motion.div
       initial="hidden"
@@ -91,8 +95,8 @@ export const StaggerContainer = ({
         visible: {
           opacity: 1,
           transition: {
-            staggerChildren: staggerDelay,
-            delayChildren: 0.1
+            staggerChildren: effectiveStagger,
+            delayChildren: prefersReducedMotion ? 0 : 0.1
           }
         }
       }}
@@ -109,16 +113,19 @@ interface StaggerItemProps {
 }
 
 export const StaggerItem = ({ children, className }: StaggerItemProps) => {
+  const prefersReducedMotion = useReducedMotion();
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 20, scale: 0.95 },
+        hidden: prefersReducedMotion
+          ? { opacity: 0, y: 0, scale: 1 }
+          : { opacity: 0, y: 20, scale: 0.95 },
         visible: { 
           opacity: 1, 
           y: 0, 
           scale: 1,
           transition: {
-            duration: 0.4,
+            duration: prefersReducedMotion ? 0.15 : 0.4,
             ease: "easeOut"
           }
         }
@@ -141,10 +148,11 @@ export const ScaleOnHover = ({
   className,
   scale = 1.02 
 }: ScaleOnHoverProps) => {
+  const prefersReducedMotion = useReducedMotion();
   return (
     <motion.div
-      whileHover={{ scale }}
-      whileTap={{ scale: 0.98 }}
+      whileHover={prefersReducedMotion ? undefined : { scale }}
+      whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
       transition={{ duration: 0.2 }}
       className={className}
     >
@@ -166,6 +174,7 @@ export const SlideIn = ({
   className,
   isVisible = true
 }: SlideInProps) => {
+  const prefersReducedMotion = useReducedMotion();
   const directions = {
     left: { x: '-100%' },
     right: { x: '100%' },
@@ -177,11 +186,11 @@ export const SlideIn = ({
     <AnimatePresence>
       {isVisible && (
         <motion.div
-          initial={directions[direction]}
+          initial={prefersReducedMotion ? { opacity: 0 } : directions[direction]}
           animate={{ x: 0, y: 0 }}
-          exit={directions[direction]}
-          transition={{ 
-            duration: 0.3, 
+          exit={prefersReducedMotion ? { opacity: 0 } : directions[direction]}
+          transition={{
+            duration: prefersReducedMotion ? 0.15 : 0.3,
             ease: "easeOut"
           }}
           className={className}
@@ -200,15 +209,16 @@ interface ModeTransitionProps {
 }
 
 export const ModeTransition = ({ children, mode, className }: ModeTransitionProps) => {
+  const prefersReducedMotion = useReducedMotion();
   return (
     <AnimatePresence mode="wait">
       <motion.div
         key={mode}
-        initial={{ opacity: 0, x: 20 }}
+        initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: 20 }}
         animate={{ opacity: 1, x: 0 }}
-        exit={{ opacity: 0, x: -20 }}
-        transition={{ 
-          duration: 0.25,
+        exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: -20 }}
+        transition={{
+          duration: prefersReducedMotion ? 0.12 : 0.25,
           ease: "easeOut"
         }}
         className={className}
