@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 
 export default function ReadingProgressBar() {
   const [progress, setProgress] = useState(0);
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
     const updateProgress = () => {
@@ -23,7 +24,7 @@ export default function ReadingProgressBar() {
       <motion.div
         className="h-full bg-primary"
         style={{ width: `${progress}%` }}
-        transition={{ duration: 0.1 }}
+        transition={{ duration: prefersReducedMotion ? 0 : 0.1 }}
       />
     </div>
   );
