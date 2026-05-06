@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Award, Lock, Star, Flame, BookOpen, Brain, Zap, Clock, Target, Trophy } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 
 interface AchievementDef {
   id: string;
@@ -31,6 +31,7 @@ const ACHIEVEMENTS: AchievementDef[] = [
 
 export default function AchievementBadges({ className }: { className?: string }) {
   const [unlocked, setUnlocked] = useState<Set<string>>(new Set());
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
     const stored = localStorage.getItem('sundevil_achievements');
@@ -71,9 +72,9 @@ export default function AchievementBadges({ className }: { className?: string })
             return (
               <motion.div
                 key={achievement.id}
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: i * 0.03 }}
+                initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.8 }}
+                animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }}
+                transition={{ delay: prefersReducedMotion ? 0 : i * 0.03 }}
                 className={cn(
                   "flex flex-col items-center gap-1.5 p-3 rounded-xl border text-center transition-all group cursor-default",
                   isUnlocked 
@@ -83,7 +84,7 @@ export default function AchievementBadges({ className }: { className?: string })
                 title={`${achievement.title}: ${achievement.description}`}
               >
                 <div className={cn(
-                  "w-10 h-10 rounded-xl flex items-center justify-center transition-transform group-hover:scale-110",
+                  "w-10 h-10 rounded-xl flex items-center justify-center transition-transform group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100",
                   isUnlocked ? "bg-primary/10" : "bg-muted"
                 )}>
                   {isUnlocked ? (
