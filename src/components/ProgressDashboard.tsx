@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useReducedMotion } from 'framer-motion';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
@@ -21,6 +22,7 @@ interface Achievement {
 const ProgressDashboard = () => {
   const { progress } = useStudyProgress();
   const [animate, setAnimate] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
   
   useEffect(() => {
     setAnimate(true);
@@ -119,9 +121,9 @@ const ProgressDashboard = () => {
       {/* Stats Grid */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <Card className={cn(
-          "transition-all duration-500 hover-card-lift",
+          "transition-all duration-500 hover-card-lift motion-reduce:transition-none motion-reduce:transform-none",
           animate ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-        )} style={{ transitionDelay: '0ms' }}>
+        )} style={{ transitionDelay: prefersReducedMotion ? '0ms' : '0ms' }}>
           <CardContent className="pt-6">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
@@ -136,9 +138,9 @@ const ProgressDashboard = () => {
         </Card>
         
         <Card className={cn(
-          "transition-all duration-500 hover-card-lift",
+          "transition-all duration-500 hover-card-lift motion-reduce:transition-none motion-reduce:transform-none",
           animate ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-        )} style={{ transitionDelay: '100ms' }}>
+        )} style={{ transitionDelay: prefersReducedMotion ? '0ms' : '100ms' }}>
           <CardContent className="pt-6">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-xl bg-accent/20 flex items-center justify-center">
@@ -153,9 +155,9 @@ const ProgressDashboard = () => {
         </Card>
         
         <Card className={cn(
-          "transition-all duration-500 hover-card-lift",
+          "transition-all duration-500 hover-card-lift motion-reduce:transition-none motion-reduce:transform-none",
           animate ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-        )} style={{ transitionDelay: '200ms' }}>
+        )} style={{ transitionDelay: prefersReducedMotion ? '0ms' : '200ms' }}>
           <CardContent className="pt-6">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-xl bg-success/10 flex items-center justify-center">
@@ -170,9 +172,9 @@ const ProgressDashboard = () => {
         </Card>
         
         <Card className={cn(
-          "transition-all duration-500 hover-card-lift",
+          "transition-all duration-500 hover-card-lift motion-reduce:transition-none motion-reduce:transform-none",
           animate ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-        )} style={{ transitionDelay: '300ms' }}>
+        )} style={{ transitionDelay: prefersReducedMotion ? '0ms' : '300ms' }}>
           <CardContent className="pt-6">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-xl bg-warning/10 flex items-center justify-center">
@@ -192,9 +194,9 @@ const ProgressDashboard = () => {
       
       {/* Overall Progress */}
       <Card className={cn(
-        "transition-all duration-500",
+        "transition-all duration-500 motion-reduce:transition-none motion-reduce:transform-none",
         animate ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-      )} style={{ transitionDelay: '400ms' }}>
+      )} style={{ transitionDelay: prefersReducedMotion ? '0ms' : '400ms' }}>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <TrendingUp className="h-5 w-5 text-primary" />
@@ -217,9 +219,9 @@ const ProgressDashboard = () => {
       
       {/* Achievements */}
       <Card className={cn(
-        "transition-all duration-500",
+        "transition-all duration-500 motion-reduce:transition-none motion-reduce:transform-none",
         animate ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-      )} style={{ transitionDelay: '500ms' }}>
+      )} style={{ transitionDelay: prefersReducedMotion ? '0ms' : '500ms' }}>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Award className="h-5 w-5 text-accent" />
@@ -238,8 +240,8 @@ const ProgressDashboard = () => {
                     : "bg-muted/30 border-transparent opacity-50 grayscale"
                 )}
                 style={{ 
-                  animationDelay: `${index * 50}ms`,
-                  animation: animate ? 'fadeInUp 0.5s ease forwards' : undefined
+                  animationDelay: prefersReducedMotion ? '0ms' : `${index * 50}ms`,
+                  animation: animate && !prefersReducedMotion ? 'fadeInUp 0.5s ease forwards' : undefined
                 }}
               >
                 <div className={cn(
