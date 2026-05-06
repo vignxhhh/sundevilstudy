@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { CheckCircle, Circle, Clock, Trophy, TrendingUp, Target } from 'lucide-react';
 import { Progress } from '@/components/ui/progress';
 import { cn } from '@/lib/utils';
@@ -23,6 +23,7 @@ export const CircularProgress = ({
   strokeWidth = 4,
   color = 'stroke-primary'
 }: CircularProgressProps) => {
+  const prefersReducedMotion = useReducedMotion();
   const sizes = {
     sm: { width: 40, fontSize: 'text-xs' },
     md: { width: 64, fontSize: 'text-sm' },
@@ -54,9 +55,9 @@ export const CircularProgress = ({
           fill="none"
           strokeLinecap="round"
           strokeDasharray={circumference}
-          initial={{ strokeDashoffset: circumference }}
+          initial={{ strokeDashoffset: prefersReducedMotion ? offset : circumference }}
           animate={{ strokeDashoffset: offset }}
-          transition={{ duration: 1, ease: "easeOut" }}
+          transition={{ duration: prefersReducedMotion ? 0 : 1, ease: "easeOut" }}
         />
       </svg>
       {showLabel && (
@@ -84,6 +85,7 @@ export const LinearProgress = ({
   className,
   size = 'md'
 }: LinearProgressProps) => {
+  const prefersReducedMotion = useReducedMotion();
   const heights = {
     sm: 'h-1.5',
     md: 'h-2',
@@ -101,9 +103,9 @@ export const LinearProgress = ({
       <div className={cn("relative overflow-hidden rounded-full bg-muted", heights[size])}>
         <motion.div
           className="h-full bg-primary rounded-full"
-          initial={{ width: 0 }}
+          initial={{ width: prefersReducedMotion ? `${value}%` : 0 }}
           animate={{ width: `${value}%` }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.8, ease: "easeOut" }}
         />
       </div>
     </div>
@@ -180,6 +182,7 @@ interface TopicProgressListProps {
 }
 
 export const TopicProgressList = ({ topics, className }: TopicProgressListProps) => {
+  const prefersReducedMotion = useReducedMotion();
   return (
     <div className={cn("space-y-2", className)}>
       {topics.map((topic) => {
@@ -191,8 +194,9 @@ export const TopicProgressList = ({ topics, className }: TopicProgressListProps)
         return (
           <motion.div
             key={topic.id}
-            initial={{ opacity: 0, x: -10 }}
-            animate={{ opacity: 1, x: 0 }}
+            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: -10 }}
+            animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, x: 0 }}
+            transition={{ duration: prefersReducedMotion ? 0.15 : 0.3 }}
             className={cn(
               "flex items-center gap-3 p-3 rounded-lg border transition-colors",
               isComplete ? "bg-green-500/10 border-green-500/30" : "bg-card"
@@ -239,9 +243,10 @@ export const AchievementBadge = ({
   progress,
   className
 }: AchievementBadgeProps) => {
+  const prefersReducedMotion = useReducedMotion();
   return (
     <motion.div
-      whileHover={{ scale: 1.02 }}
+      whileHover={prefersReducedMotion ? undefined : { scale: 1.02 }}
       className={cn(
         "relative p-4 rounded-xl border transition-all",
         isUnlocked 
@@ -289,14 +294,15 @@ interface StatsCardProps {
 }
 
 export const StatsCardGrid = ({ stats, className }: StatsCardProps) => {
+  const prefersReducedMotion = useReducedMotion();
   return (
     <div className={cn("grid grid-cols-2 lg:grid-cols-4 gap-4", className)}>
       {stats.map((stat, i) => (
         <motion.div
           key={i}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: i * 0.1 }}
+          initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 20 }}
+          animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+          transition={{ delay: prefersReducedMotion ? 0 : i * 0.1, duration: prefersReducedMotion ? 0.15 : 0.3 }}
           className="p-4 rounded-xl border bg-card"
         >
           <div className="flex items-center justify-between mb-2">
@@ -331,17 +337,18 @@ interface MilestoneProgressProps {
 }
 
 export const MilestoneProgress = ({ milestones, currentValue, className }: MilestoneProgressProps) => {
+  const prefersReducedMotion = useReducedMotion();
   return (
     <div className={cn("relative", className)}>
       {/* Progress line */}
       <div className="absolute top-4 left-0 right-0 h-1 bg-muted rounded-full">
         <motion.div
           className="h-full bg-primary rounded-full"
-          initial={{ width: 0 }}
+          initial={{ width: prefersReducedMotion ? `${Math.min((currentValue / Math.max(...milestones.map(m => m.value))) * 100, 100)}%` : 0 }}
           animate={{ 
             width: `${Math.min((currentValue / Math.max(...milestones.map(m => m.value))) * 100, 100)}%` 
           }}
-          transition={{ duration: 1 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 1 }}
         />
       </div>
 
@@ -357,9 +364,9 @@ export const MilestoneProgress = ({ milestones, currentValue, className }: Miles
               style={{ position: 'absolute', left: `${position}%`, transform: 'translateX(-50%)' }}
             >
               <motion.div
-                initial={{ scale: 0 }}
+                initial={{ scale: prefersReducedMotion ? 1 : 0 }}
                 animate={{ scale: 1 }}
-                transition={{ delay: i * 0.2 }}
+                transition={{ delay: prefersReducedMotion ? 0 : i * 0.2 }}
                 className={cn(
                   "w-8 h-8 rounded-full flex items-center justify-center border-2 z-10",
                   milestone.completed

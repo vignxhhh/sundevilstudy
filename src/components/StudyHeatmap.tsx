@@ -68,7 +68,7 @@ export default function StudyHeatmap() {
                   <TooltipTrigger asChild>
                     <div
                       className={cn(
-                        'w-3 h-3 rounded-[2px] transition-colors',
+                        'w-3 h-3 rounded-[2px] transition-colors motion-reduce:transition-none',
                         levelColors[day.level]
                       )}
                     />

@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { useReducedMotion } from 'framer-motion';
 
 interface AnimatedCounterProps {
   end: number;
@@ -18,8 +19,14 @@ const AnimatedCounter = ({
   const [count, setCount] = useState(0);
   const countRef = useRef<HTMLSpanElement>(null);
   const hasAnimated = useRef(false);
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
+    if (prefersReducedMotion) {
+      setCount(end);
+      hasAnimated.current = true;
+      return;
+    }
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -37,7 +44,7 @@ const AnimatedCounter = ({
     }
 
     return () => observer.disconnect();
-  }, [end, duration]);
+  }, [end, duration, prefersReducedMotion]);
 
   const animateValue = (start: number, end: number, duration: number) => {
     const startTimestamp = performance.now();
