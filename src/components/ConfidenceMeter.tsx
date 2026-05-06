@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { 
   Gauge, 
   Brain, 
@@ -151,6 +151,7 @@ export const useConfidenceMeter = (topicId: string) => {
 
 const ConfidenceMeter = ({ topicId, topicTitle, className, compact = false }: ConfidenceMeterProps) => {
   const { data, confidence, level } = useConfidenceMeter(topicId);
+  const prefersReducedMotion = useReducedMotion();
 
   const daysSinceReview = data 
     ? Math.floor((Date.now() - data.lastReview) / (1000 * 60 * 60 * 24))
@@ -175,8 +176,9 @@ const ConfidenceMeter = ({ topicId, topicTitle, className, compact = false }: Co
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
+      animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+      transition={{ duration: prefersReducedMotion ? 0.15 : 0.3 }}
       className={cn(
         "p-4 rounded-xl border bg-card",
         className
@@ -213,9 +215,9 @@ const ConfidenceMeter = ({ topicId, topicTitle, className, compact = false }: Co
         </div>
         <div className="h-3 rounded-full bg-muted overflow-hidden">
           <motion.div
-            initial={{ width: 0 }}
+            initial={{ width: prefersReducedMotion ? `${confidence}%` : 0 }}
             animate={{ width: `${confidence}%` }}
-            transition={{ duration: 1, ease: "easeOut" }}
+            transition={{ duration: prefersReducedMotion ? 0 : 1, ease: "easeOut" }}
             className={cn("h-full rounded-full", level.bgColor)}
           />
         </div>
@@ -281,6 +283,7 @@ interface ConfidenceOverviewProps {
 
 export const ConfidenceOverview = ({ topicIds, className }: ConfidenceOverviewProps) => {
   const [data, setData] = useState<Record<string, TopicConfidence>>({});
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
     const stored = localStorage.getItem(STORAGE_KEY);
@@ -324,9 +327,9 @@ export const ConfidenceOverview = ({ topicIds, className }: ConfidenceOverviewPr
 
       <div className="h-2 rounded-full bg-muted overflow-hidden mb-4">
         <motion.div
-          initial={{ width: 0 }}
+          initial={{ width: prefersReducedMotion ? `${overview.average}%` : 0 }}
           animate={{ width: `${overview.average}%` }}
-          transition={{ duration: 1 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 1 }}
           className={cn("h-full rounded-full", level.bgColor)}
         />
       </div>
