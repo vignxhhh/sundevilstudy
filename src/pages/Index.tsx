@@ -20,6 +20,7 @@ import AttentionMonitor from '@/components/AttentionMonitor';
 import KnowledgeGarden from '@/components/KnowledgeGarden';
 import DailyChallenge from '@/components/DailyChallenge';
 import AchievementBadges from '@/components/AchievementBadges';
+import SEO from '@/components/SEO';
 
 const Index = () => {
   const [subjectPickerOpen, setSubjectPickerOpen] = useState(false);
@@ -45,6 +46,11 @@ const Index = () => {
 
   return (
     <AppLayout>
+      <SEO
+        title="ASU Engineering Study Notes & Practice Tests"
+        description="Free study notes, flashcards, practice tests, and interactive simulators for ASU engineering and STEM students. Calculus, Physics, Chemistry, CSE and more."
+        path="/"
+      />
       <motion.div 
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
