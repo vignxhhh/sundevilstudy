@@ -69,6 +69,11 @@ const PracticeTests = () => {
 
   return (
     <AppLayout>
+    <SEO
+      title={`${course.code} Practice Tests — ${course.title}`}
+      description={`Free timed practice tests for ${course.code} ${course.title} at ASU. ${tests.length} tests with instant scoring, explanations, and topic breakdowns.`}
+      path={`/practice-tests/${courseId}`}
+    />
     <div className="min-h-screen bg-background">
       {/* Header */}
       <div className="border-b bg-card">
