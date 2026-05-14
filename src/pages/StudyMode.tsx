@@ -9,6 +9,7 @@ import { ThemeToggle } from '@/components/ThemeToggle';
 import FlashcardViewer from '@/components/FlashcardViewer';
 import { cn } from '@/lib/utils';
 import { Lesson } from '@/types/course';
+import SEO from '@/components/SEO';
 
 const StudyMode = () => {
   const { subjectId, mode } = useParams<{ subjectId: string; mode: string }>();
@@ -308,6 +309,11 @@ const StudyMode = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title={`${subject.name} ${modeConfig.title}`}
+        description={`${modeConfig.title}: ${modeConfig.subtitle} for ASU ${subject.name} courses with ${allLessons.length} lessons.`}
+        path={`/study/${subjectId}/${mode}`}
+      />
       {/* Header */}
       <header className="bg-card/80 backdrop-blur-xl border-b sticky top-0 z-50">
         <div className="container mx-auto px-4 py-3">
