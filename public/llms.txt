@@ -1,0 +1,24 @@
+# SunDevilStudy
+
+> Free study notes, flashcards, practice tests, and interactive simulators for Arizona State University engineering and STEM students.
+
+SunDevilStudy is an unofficial study hub built for ASU students. It covers calculus, physics, chemistry, biology, computer science, electrical, mechanical, civil, and industrial engineering courses with notes, flashcards, practice tests, AI tutoring, and simulators.
+
+## Pages
+
+- [Home](/): Course catalog, study streak, and onboarding for ASU students.
+- [Study Hub](/study-hub): Personalized dashboard with learning paths, simulators, and gamified progress.
+- [Mathematics](/subject/math): Calculus, linear algebra, and discrete math courses.
+- [Physics](/subject/physics): Mechanics, electromagnetism, and modern physics.
+- [Chemistry](/subject/chemistry): General and organic chemistry.
+- [Biology](/subject/biology): General biology and life sciences.
+- [Computer Science](/subject/cse): CSE programming and theory courses.
+- [Electrical Engineering](/subject/eee): Circuits, signals, and electronics.
+- [Mechanical & Aerospace Engineering](/subject/mae): Statics, dynamics, and thermodynamics.
+- [Industrial Engineering](/subject/iee): Operations research and engineering economics.
+- [Calculus 1 Practice Tests](/practice-tests/mat-265): Timed practice tests for MAT 265.
+
+## Optional
+
+- [Calculus 1 Course](/course/mat-265): Full MAT 265 lessons and resources.
+- [General Physics 1 Course](/course/phy-121): Full PHY 121 lessons and resources.
