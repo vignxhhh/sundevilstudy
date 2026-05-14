@@ -6,6 +6,7 @@ import { Home, Search, BookOpen, ArrowRight, Compass } from 'lucide-react';
 import DevilLogo from '@/components/DevilLogo';
 import { courses, subjects } from '@/data/courses';
 import { useNavigate } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 
 const NotFound = () => {
   const location = useLocation();
@@ -25,6 +26,11 @@ const NotFound = () => {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background p-4">
+      <Helmet>
+        <title>Page Not Found — SunDevilStudy</title>
+        <meta name="description" content="The page you were looking for does not exist. Browse popular ASU courses or search the study hub." />
+        <meta name="robots" content="noindex" />
+      </Helmet>
       <div className="text-center max-w-lg w-full">
         <DevilLogo size="lg" className="mx-auto mb-6" />
         <h1 className="text-8xl font-bold gradient-text mb-2">404</h1>

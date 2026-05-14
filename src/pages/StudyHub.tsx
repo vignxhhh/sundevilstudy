@@ -21,6 +21,7 @@ import {
   ChevronRight, Zap, Target, AlertTriangle, GitCompare, Bookmark, Shield
 } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import SEO from '@/components/SEO';
 
 const StudyHub = () => {
   const navigate = useNavigate();
@@ -38,6 +39,11 @@ const StudyHub = () => {
 
   return (
     <AppLayout>
+      <SEO
+        title="Study Hub — Dashboard, Learning Paths & Simulators"
+        description="Personalized ASU study dashboard with guided learning paths, interactive simulators, mistake library, and gamified progress tracking."
+        path="/study-hub"
+      />
       <div className="bg-background">
       
       {/* Deep Work Sanctuary overlay */}

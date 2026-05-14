@@ -72,13 +72,13 @@ export default function Footer() {
                 placeholder="Get study tips via email"
                 value={email}
                 onChange={e => setEmail(e.target.value)}
-                className="h-9 text-sm bg-white/10 border-white/20 text-white placeholder:text-white/40 focus:border-[hsl(42,100%,50%)]"
+                className="h-9 text-sm bg-white/10 border-white/30 text-white placeholder:text-white/70 focus:border-[hsl(42,100%,50%)]"
               />
               <Button type="submit" size="sm" className="shrink-0 h-9" style={{ background: 'hsl(42, 100%, 50%)', color: 'hsl(0, 0%, 12%)' }}>
                 <Mail className="h-3.5 w-3.5" />
               </Button>
             </form>
-            <p className="text-xs text-white/50 italic">
+            <p className="text-xs text-white/80 italic">
               Made with <Heart className="h-3 w-3 inline text-red-400" /> for Sun Devils 😈
             </p>
           </div>
@@ -145,15 +145,15 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="border-t border-white/15 mt-10 pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-white/60">© 2025 SunDevilStudy. Fear the Fork! 🔱</p>
+          <p className="text-sm text-white/85">© 2025 SunDevilStudy. Fear the Fork! 🔱</p>
           <div className="flex items-center gap-3">
             {footerLinks.legal.map(link => (
-              <Link key={link.label} to={link.href} className="text-xs text-white/50 hover:text-[hsl(42,100%,50%)] transition-colors">
+              <Link key={link.label} to={link.href} className="text-xs text-white/80 hover:text-[hsl(42,100%,50%)] transition-colors">
                 {link.label}
               </Link>
             ))}
           </div>
-          <p className="text-xs text-white/40 text-center md:text-right">
+          <p className="text-xs text-white/75 text-center md:text-right">
             Unofficial study resource — not affiliated with Arizona State University
           </p>
         </div>

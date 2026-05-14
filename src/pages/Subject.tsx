@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import SubjectHeroImage from '@/components/SubjectHeroImage';
+import SEO from '@/components/SEO';
 
 // Import subject-specific hero images
 import heroMath from '@/assets/hero-math.jpg';
@@ -146,6 +147,11 @@ const Subject = () => {
 
   return (
     <AppLayout>
+      <SEO
+        title={`${subject.name} Courses & Study Notes`}
+        description={`Explore ${subjectCourses.length} ASU ${subject.name} courses with notes, flashcards, practice tests, and study modes built for Sun Devil engineering students.`}
+        path={`/subject/${subjectId}`}
+      />
       <div className="bg-background">
         {/* Breadcrumb */}
         <div className="border-b bg-card/50 px-4 py-3">

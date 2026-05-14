@@ -16,6 +16,7 @@ import { courses } from '@/data/courses';
 import PracticeTestViewer from '@/components/PracticeTestViewer';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import AppLayout from '@/components/layout/AppLayout';
+import SEO from '@/components/SEO';
 
 const PracticeTests = () => {
   const { courseId, testId } = useParams();
@@ -52,6 +53,11 @@ const PracticeTests = () => {
   if (activeTest) {
     return (
       <div className="min-h-screen bg-background">
+        <SEO
+          title={`${activeTest.title} — ${course.code} Practice Test`}
+          description={`Take the ${activeTest.title} practice test for ${course.code} ${course.title}. Timed exam with instant scoring and explanations.`}
+          path={`/practice-tests/${courseId}/${activeTestId}`}
+        />
         <PracticeTestViewer
           test={activeTest}
           onComplete={handleTestComplete}
@@ -63,6 +69,11 @@ const PracticeTests = () => {
 
   return (
     <AppLayout>
+    <SEO
+      title={`${course.code} Practice Tests — ${course.title}`}
+      description={`Free timed practice tests for ${course.code} ${course.title} at ASU. ${tests.length} tests with instant scoring, explanations, and topic breakdowns.`}
+      path={`/practice-tests/${courseId}`}
+    />
     <div className="min-h-screen bg-background">
       {/* Header */}
       <div className="border-b bg-card">
