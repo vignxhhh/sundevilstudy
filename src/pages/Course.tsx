@@ -20,6 +20,7 @@ import { cn } from '@/lib/utils';
 import { celebrateLessonComplete } from '@/lib/celebrations';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { useCourseProgress } from '@/hooks/useSessionPersistence';
+import SEO from '@/components/SEO';
 
 const Course = () => {
   const { courseId } = useParams<{ courseId: string }>();
@@ -135,6 +136,22 @@ const Course = () => {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
+      <SEO
+        title={`${course.code} ${course.title} — Notes & Practice`}
+        description={`Complete ${course.code} (${course.title}) study guide for ASU students with ${allLessons.length} lessons, flashcards, formulas, and practice questions.`}
+        path={`/course/${course.id}`}
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "Course",
+          name: `${course.code} ${course.title}`,
+          description: course.description || `${course.code} ${course.title} study notes and practice for ASU students.`,
+          provider: {
+            "@type": "Organization",
+            name: "SunDevilStudy",
+            sameAs: "https://sundevilstudy.lovable.app",
+          },
+        }}
+      />
       {/* Top Header */}
       <header className="h-auto border-b bg-card/80 backdrop-blur-xl sticky top-0 z-50">
         <div className="flex h-14 items-center justify-between px-4">
