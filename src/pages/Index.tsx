@@ -21,6 +21,8 @@ import KnowledgeGarden from '@/components/KnowledgeGarden';
 import DailyChallenge from '@/components/DailyChallenge';
 import AchievementBadges from '@/components/AchievementBadges';
 import SEO from '@/components/SEO';
+import IntroSplash from '@/components/IntroSplash';
+import LiveTipsTicker from '@/components/LiveTipsTicker';
 
 const Index = () => {
   const [subjectPickerOpen, setSubjectPickerOpen] = useState(false);
@@ -57,6 +59,7 @@ const Index = () => {
         transition={{ duration: 0.4 }}
         className="bg-background"
       >
+        <IntroSplash />
         <WelcomeModal />
         <SubjectPickerDialog open={subjectPickerOpen} onOpenChange={setSubjectPickerOpen} />
         
@@ -67,6 +70,12 @@ const Index = () => {
           totalLessons={totalLessons}
         />
         
+        <section className="py-3">
+          <div className="container mx-auto px-4">
+            <LiveTipsTicker className="max-w-4xl mx-auto" />
+          </div>
+        </section>
+
         <section className="py-4">
           <div className="container mx-auto px-4">
             <StudyStreakBanner className="max-w-4xl mx-auto" />
