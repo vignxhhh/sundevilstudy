@@ -316,22 +316,22 @@ const StudyMode = () => {
       />
       {/* Header */}
       <header className="bg-card/80 backdrop-blur-xl border-b sticky top-0 z-50">
-        <div className="container mx-auto px-4 py-3">
+        <div className="container mx-auto px-4 sm:px-6 py-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-4 sm:gap-6 min-w-0">
               <Breadcrumbs
                 items={[
                   { label: subject.name, href: `/subject/${subjectId}` },
                   { label: modeConfig.title },
                 ]}
               />
-              <div className="flex items-center gap-3">
-                <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${modeConfig.color} flex items-center justify-center`}>
+              <div className="flex items-center gap-3 min-w-0">
+                <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${modeConfig.color} flex items-center justify-center shadow-sm shrink-0`}>
                   <modeConfig.icon className="h-5 w-5 text-white" />
                 </div>
-                <div>
-                  <h1 className="font-bold">{modeConfig.title}</h1>
-                  <p className="text-sm text-muted-foreground">{subject.name}</p>
+                <div className="min-w-0">
+                  <h1 className="font-bold text-base sm:text-lg leading-tight tracking-tight truncate">{modeConfig.title}</h1>
+                  <p className="text-xs sm:text-sm text-muted-foreground truncate">{subject.name}</p>
                 </div>
               </div>
             </div>
@@ -340,12 +340,12 @@ const StudyMode = () => {
         </div>
       </header>
 
-      <main className="container mx-auto px-4 py-8">
+      <main className="container mx-auto px-4 sm:px-6 py-10 sm:py-14">
         {mode === 'cram' && (
           <div className="max-w-2xl mx-auto">
-            <div className="text-center mb-8">
-              <h2 className="text-2xl font-bold mb-2">Quick Review Flashcards</h2>
-              <p className="text-muted-foreground">Review all key concepts at a glance ({cramFlashcards.length} cards)</p>
+            <div className="text-center mb-10">
+              <h2 className="text-3xl sm:text-4xl font-bold mb-3 tracking-tight">Quick Review Flashcards</h2>
+              <p className="text-base text-muted-foreground leading-relaxed">Review all key concepts at a glance ({cramFlashcards.length} cards)</p>
             </div>
             <FlashcardViewer flashcards={cramFlashcards} lessonTitle={`${subject.name} Quick Review`} />
           </div>
@@ -354,41 +354,41 @@ const StudyMode = () => {
         {mode === 'deep-dive' && currentLesson && (
           <div className="max-w-4xl mx-auto">
             {/* Progress bar */}
-            <div className="mb-6">
-              <div className="flex items-center justify-between text-sm mb-2">
-                <span className="text-muted-foreground">Progress</span>
-                <span className="font-medium">{currentLessonIndex + 1} / {allLessons.length}</span>
+            <div className="mb-8">
+              <div className="flex items-center justify-between text-sm mb-2.5">
+                <span className="text-muted-foreground font-medium">Progress</span>
+                <span className="font-semibold tabular-nums">{currentLessonIndex + 1} / {allLessons.length}</span>
               </div>
               <div className="h-2 bg-secondary rounded-full overflow-hidden">
                 <div 
-                  className="h-full bg-gradient-to-r from-primary to-accent transition-all duration-300"
+                  className="h-full bg-gradient-to-r from-primary to-accent transition-all duration-500 ease-out"
                   style={{ width: `${((currentLessonIndex + 1) / allLessons.length) * 100}%` }}
                 />
               </div>
             </div>
 
             {/* Current lesson */}
-            <Card className="mb-6">
-              <CardContent className="p-6">
-                <div className="text-sm text-muted-foreground mb-2">
+            <Card className="mb-8 shadow-sm">
+              <CardContent className="p-6 sm:p-10">
+                <div className="text-xs sm:text-sm uppercase tracking-wider font-semibold text-primary/80 mb-3">
                   {currentLesson.course.code} • {currentLesson.topic.title}
                 </div>
-                <h2 className="text-2xl font-bold mb-4">{currentLesson.lesson.title}</h2>
+                <h2 className="text-2xl sm:text-3xl font-bold mb-6 tracking-tight leading-tight">{currentLesson.lesson.title}</h2>
                 
-                <div className="prose dark:prose-invert max-w-none">
+                <div className="prose dark:prose-invert max-w-none prose-p:leading-[1.75]">
                   {currentLesson.lesson.content.split('\n\n').map((p: string, i: number) => (
-                    <p key={i} className="text-foreground leading-relaxed mb-4">{p}</p>
+                    <p key={i} className="text-foreground text-[15px] sm:text-base leading-[1.75] mb-5">{p}</p>
                   ))}
                 </div>
 
                 {currentLesson.lesson.keyPoints && (
-                  <div className="mt-6 p-4 bg-primary/5 rounded-xl">
-                    <h3 className="font-semibold mb-3">Key Points</h3>
-                    <ul className="space-y-2">
+                  <div className="mt-8 p-5 sm:p-6 bg-primary/5 border border-primary/10 rounded-xl">
+                    <h3 className="font-semibold text-lg mb-4 tracking-tight">Key Points</h3>
+                    <ul className="space-y-3">
                       {currentLesson.lesson.keyPoints.map((point: string, i: number) => (
-                        <li key={i} className="flex items-start gap-2">
+                        <li key={i} className="flex items-start gap-3">
                           <Check className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                          <span>{point}</span>
+                          <span className="leading-relaxed">{point}</span>
                         </li>
                       ))}
                     </ul>
@@ -398,18 +398,22 @@ const StudyMode = () => {
             </Card>
 
             {/* Navigation */}
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-3">
               <Button 
                 variant="outline" 
+                size="lg"
                 onClick={handlePrevious}
                 disabled={currentLessonIndex === 0}
+                className="font-medium"
               >
                 <ArrowLeft className="h-4 w-4 mr-2" />
                 Previous
               </Button>
               <Button 
+                size="lg"
                 onClick={handleNext}
                 disabled={currentLessonIndex === allLessons.length - 1}
+                className="font-medium shadow-sm"
               >
                 Next Lesson
                 <ChevronRight className="h-4 w-4 ml-2" />
@@ -420,29 +424,29 @@ const StudyMode = () => {
 
         {mode === 'exam-review' && (
           <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-8">
-              <h2 className="text-2xl font-bold mb-2">Exam Review</h2>
-              <p className="text-muted-foreground">Focus on the most important topics for your exam</p>
+            <div className="text-center mb-10">
+              <h2 className="text-3xl sm:text-4xl font-bold mb-3 tracking-tight">Exam Review</h2>
+              <p className="text-base text-muted-foreground leading-relaxed">Focus on the most important topics for your exam</p>
             </div>
 
-            <div className="grid gap-4">
+            <div className="grid gap-5">
               {subjectCourses.map(course => (
-                <Card key={course.id} className="hover-card-lift">
-                  <CardContent className="p-6">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <div className="text-sm font-medium text-primary">{course.code}</div>
-                        <h3 className="text-lg font-bold">{course.title}</h3>
-                        <p className="text-sm text-muted-foreground mt-1">
+                <Card key={course.id} className="hover-card-lift transition-all">
+                  <CardContent className="p-6 sm:p-7">
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                      <div className="min-w-0">
+                        <div className="text-xs uppercase tracking-wider font-semibold text-primary mb-1">{course.code}</div>
+                        <h3 className="text-lg sm:text-xl font-bold tracking-tight leading-snug">{course.title}</h3>
+                        <p className="text-sm text-muted-foreground mt-1.5">
                           {course.chapters.length} chapters • {course.chapters.reduce((acc, ch) => 
                             acc + ch.topics.reduce((a, t) => a + t.lessons.length, 0), 0)} lessons
                         </p>
                       </div>
-                      <div className="flex gap-2">
-                        <Button variant="outline" onClick={() => navigate(`/practice-tests/${course.id}`)}>
+                      <div className="flex gap-2 shrink-0">
+                        <Button variant="outline" size="sm" className="font-medium" onClick={() => navigate(`/practice-tests/${course.id}`)}>
                           Practice Tests
                         </Button>
-                        <Button onClick={() => navigate(`/course/${course.id}`)}>
+                        <Button size="sm" className="font-medium shadow-sm" onClick={() => navigate(`/course/${course.id}`)}>
                           Start Review
                           <ChevronRight className="h-4 w-4 ml-1" />
                         </Button>
@@ -457,9 +461,9 @@ const StudyMode = () => {
 
         {mode === 'audio-notes' && (
           <div className="max-w-3xl mx-auto">
-            <div className="text-center mb-8">
-              <h2 className="text-2xl font-bold mb-2">Audio Revision Lectures</h2>
-              <p className="text-muted-foreground">Listen and learn on the go - AI-powered revision summaries</p>
+            <div className="text-center mb-10">
+              <h2 className="text-3xl sm:text-4xl font-bold mb-3 tracking-tight">Audio Revision Lectures</h2>
+              <p className="text-base text-muted-foreground leading-relaxed">Listen and learn on the go — AI-powered revision summaries</p>
             </div>
 
             {/* Global Audio Controls */}
