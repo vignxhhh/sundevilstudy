@@ -23,6 +23,7 @@ import AchievementBadges from '@/components/AchievementBadges';
 import SEO from '@/components/SEO';
 import IntroSplash from '@/components/IntroSplash';
 import LiveTipsTicker from '@/components/LiveTipsTicker';
+import OnboardingFlow from '@/components/OnboardingFlow';
 
 const Index = () => {
   const [subjectPickerOpen, setSubjectPickerOpen] = useState(false);
@@ -61,6 +62,7 @@ const Index = () => {
       >
         <IntroSplash />
         <WelcomeModal />
+        <OnboardingFlow />
         <SubjectPickerDialog open={subjectPickerOpen} onOpenChange={setSubjectPickerOpen} />
         
         <HeroSection 
