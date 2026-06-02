@@ -846,6 +846,21 @@ ${lesson.visualExamples?.map(v => `- ${v.title}: ${v.mainFormula || 'N/A'}`).joi
 
             {mode === 'flashcards' && (
               <div className="max-w-2xl mx-auto">
+                <VoiceLecturePlayer
+                  storageKey={`lesson-flashcards-${lesson.id}`}
+                  text={
+                    `Flashcard revision for ${lesson.title}. ` +
+                    flashcards
+                      .map(
+                        (c, i) =>
+                          `Card ${i + 1}. Question: ${c.front.replace(/[*#`$\\]/g, ' ')}. Answer: ${c.back.replace(/[*#`$\\]/g, ' ')}.`,
+                      )
+                      .join(' ')
+                  }
+                  title="Flashcard Voice Revision"
+                  subtitle={`${flashcards.length} cards · ${lesson.title}`}
+                  className="mb-6"
+                />
                 <FlashcardViewer flashcards={flashcards} lessonTitle={lesson.title} />
               </div>
             )}
