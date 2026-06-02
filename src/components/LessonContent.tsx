@@ -35,6 +35,7 @@ import MobileBottomNav from './MobileBottomNav';
 import { celebratePracticeComplete } from '@/lib/celebrations';
 import EnhancedNotesRenderer from './EnhancedNotesRenderer';
 import ExplainStyleSelector, { ExplanationStyle, transformContentByStyle } from './ExplainStyleSelector';
+import VoiceLecturePlayer from './VoiceLecturePlayer';
 import RealWorldApplications from './RealWorldApplications';
 import { ContentQualityBadge, ExamImportanceIndicator } from './ContentQualityBadge';
 import LearningObjectives from './LearningObjectives';
@@ -725,6 +726,14 @@ ${lesson.visualExamples?.map(v => `- ${v.title}: ${v.mainFormula || 'N/A'}`).joi
                     Download Notes
                   </Button>
                 </div>
+
+                {/* Revision Voice Lecture */}
+                <VoiceLecturePlayer
+                  storageKey={`lesson-notes-${lesson.id}`}
+                  text={generateRevisionLecture(lesson)}
+                  title="Revision Voice Lecture"
+                  subtitle={`${topic.number} · ${lesson.title}`}
+                />
 
                 {/* Learning Objectives */}
                 <LearningObjectives lesson={lesson} topicTitle={topic.title} />
