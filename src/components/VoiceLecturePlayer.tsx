@@ -209,6 +209,28 @@ const VoiceLecturePlayer = ({
     persist(charIndexRef.current);
   };
 
+  const handleSeek = (v: number[]) => {
+    const pct = v[0] ?? 0;
+    const nextIndex = Math.min(
+      text.length,
+      Math.max(0, Math.round((pct / 100) * text.length)),
+    );
+    charIndexRef.current = nextIndex;
+    setCharIndex(nextIndex);
+    persist(nextIndex);
+    if (isSpeaking) {
+      startSpeaking(nextIndex);
+    }
+  };
+
+  const formatTime = (index: number) => {
+    // Approx 15 chars/sec at rate 1
+    const seconds = Math.max(0, Math.round(index / (15 * rate)));
+    const m = Math.floor(seconds / 60);
+    const s = seconds % 60;
+    return `${m}:${s.toString().padStart(2, '0')}`;
+  };
+
   // Cleanup speech on unmount
   useEffect(() => {
     return () => {
@@ -279,17 +301,19 @@ const VoiceLecturePlayer = ({
       </div>
 
       {/* Progress bar */}
-      <div
-        className="h-1.5 w-full rounded-full bg-muted overflow-hidden mb-3"
-        role="progressbar"
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={Math.round(progressPct)}
-      >
-        <div
-          className="h-full bg-primary transition-all duration-200"
-          style={{ width: `${progressPct}%` }}
+      <div className="mb-3">
+        <Slider
+          value={[progressPct]}
+          onValueChange={handleSeek}
+          max={100}
+          step={0.1}
+          aria-label="Seek lecture position"
+          className="w-full"
         />
+        <div className="mt-1 flex justify-between text-[10px] tabular-nums text-muted-foreground">
+          <span>{formatTime(charIndex)}</span>
+          <span>{formatTime(text.length)}</span>
+        </div>
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
