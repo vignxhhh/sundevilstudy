@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -72,6 +72,9 @@ const providers: { id: Provider; label: string; icon: JSX.Element; bg: string }[
 
 export default function Login() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const nextParam = searchParams.get('next');
+  const redirectTo = nextParam && nextParam.startsWith('/') ? nextParam : '/';
   const [mode, setMode] = useState<'signin' | 'signup'>('signin');
   const [showPassword, setShowPassword] = useState(false);
   const [loadingProvider, setLoadingProvider] = useState<Provider | null>(null);
@@ -92,7 +95,7 @@ export default function Login() {
     persistUser({ name, email: `${p}@sundevilstudy.local`, provider: p });
     toast.success(`Signed in with ${p.charAt(0).toUpperCase() + p.slice(1)}`);
     setLoadingProvider(null);
-    navigate('/');
+    navigate(redirectTo, { replace: true });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -115,13 +118,13 @@ export default function Login() {
     });
     toast.success(mode === 'signup' ? 'Account created! Welcome to SunDevilStudy 🔱' : 'Welcome back!');
     setSubmitting(false);
-    navigate('/');
+    navigate(redirectTo, { replace: true });
   };
 
   const handleGuest = () => {
     persistUser({ name: 'Guest Devil', email: 'guest@sundevilstudy.local', provider: 'guest' });
     toast.success('Exploring as guest — your progress saves locally.');
-    navigate('/');
+    navigate(redirectTo, { replace: true });
   };
 
   return (
