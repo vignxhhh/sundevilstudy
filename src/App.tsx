@@ -9,6 +9,7 @@ import { lazy, Suspense } from "react";
 import { PageTransition } from "./components/PageTransition";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import Index from "./pages/Index";
+import RequireAuth from "./components/RequireAuth";
 
 const Subject = lazy(() => import("./pages/Subject"));
 const Course = lazy(() => import("./pages/Course"));
@@ -42,8 +43,8 @@ const AnimatedRoutes = () => {
           <Route path="/login" element={<PageTransition><Login /></PageTransition>} />
           <Route path="/signup" element={<PageTransition><Login /></PageTransition>} />
           <Route path="/subject/:subjectId" element={<PageTransition><Subject /></PageTransition>} />
-          <Route path="/course/:courseId" element={<PageTransition><Course /></PageTransition>} />
-          <Route path="/study/:subjectId/:mode" element={<PageTransition><StudyMode /></PageTransition>} />
+          <Route path="/course/:courseId" element={<RequireAuth><PageTransition><Course /></PageTransition></RequireAuth>} />
+          <Route path="/study/:subjectId/:mode" element={<RequireAuth><PageTransition><StudyMode /></PageTransition></RequireAuth>} />
           <Route path="/study-hub" element={<PageTransition><StudyHub /></PageTransition>} />
           <Route path="/practice-tests/:courseId" element={<PageTransition><PracticeTests /></PageTransition>} />
           <Route path="/practice-tests/:courseId/:testId" element={<PageTransition><PracticeTests /></PageTransition>} />
