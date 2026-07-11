@@ -4,7 +4,7 @@ import { ThemeToggle } from '@/components/ThemeToggle';
 import GlobalSearch from '@/components/GlobalSearch';
 import ReadingProgressBar from '@/components/ReadingProgressBar';
 import DevilLogo from '@/components/DevilLogo';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { BookOpen, BarChart3, Zap, LogIn, UserPlus, Bell, ChevronDown, Home } from 'lucide-react';
 import SettingsPanel from '@/components/SettingsPanel';
@@ -18,7 +18,6 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { useState, useRef, useEffect } from 'react';
-import { toast } from 'sonner';
 import { courses, subjects } from '@/data/courses';
 
 // Mega menu course data organized by subject
@@ -34,6 +33,7 @@ interface AppLayoutProps {
 
 export default function AppLayout({ children, showSearch = true }: AppLayoutProps) {
   const location = useLocation();
+  const navigate = useNavigate();
   const [notifOpen, setNotifOpen] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
   const megaTimeout = useRef<ReturnType<typeof setTimeout>>();
@@ -43,13 +43,8 @@ export default function AppLayout({ children, showSearch = true }: AppLayoutProp
     return location.pathname.startsWith(href.split('#')[0]);
   };
 
-  const handleLoginClick = () => {
-    toast.info('Login functionality coming soon! We\'re building authentication.');
-  };
-
-  const handleSignupClick = () => {
-    toast.info('Sign up functionality coming soon! Stay tuned.');
-  };
+  const handleLoginClick = () => navigate('/login');
+  const handleSignupClick = () => navigate('/signup');
 
   const openMega = () => { clearTimeout(megaTimeout.current); setMegaOpen(true); };
   const closeMega = () => { megaTimeout.current = setTimeout(() => setMegaOpen(false), 200); };
