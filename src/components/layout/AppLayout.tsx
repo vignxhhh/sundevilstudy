@@ -18,7 +18,6 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { useState, useRef, useEffect } from 'react';
-import { toast } from 'sonner';
 import { courses, subjects } from '@/data/courses';
 
 // Mega menu course data organized by subject
