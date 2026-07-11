@@ -15,6 +15,7 @@ const Course = lazy(() => import("./pages/Course"));
 const StudyMode = lazy(() => import("./pages/StudyMode"));
 const StudyHub = lazy(() => import("./pages/StudyHub"));
 const PracticeTests = lazy(() => import("./pages/PracticeTests"));
+const Login = lazy(() => import("./pages/Login"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
@@ -38,6 +39,8 @@ const AnimatedRoutes = () => {
       <Suspense fallback={<RouteFallback />}>
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<PageTransition><Index /></PageTransition>} />
+          <Route path="/login" element={<PageTransition><Login /></PageTransition>} />
+          <Route path="/signup" element={<PageTransition><Login /></PageTransition>} />
           <Route path="/subject/:subjectId" element={<PageTransition><Subject /></PageTransition>} />
           <Route path="/course/:courseId" element={<PageTransition><Course /></PageTransition>} />
           <Route path="/study/:subjectId/:mode" element={<PageTransition><StudyMode /></PageTransition>} />
