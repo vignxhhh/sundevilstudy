@@ -38,7 +38,7 @@ export default function QuickActionsFab() {
   };
 
   return (
-    <div className="fixed bottom-6 left-6 z-40 flex flex-col-reverse items-start gap-3 print:hidden">
+    <div className="fixed bottom-6 right-6 z-40 flex flex-col-reverse items-end gap-3 print:hidden">
       <AnimatePresence>
         {open && (
           <motion.div
@@ -54,18 +54,18 @@ export default function QuickActionsFab() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 12, scale: 0.8 }}
                   transition={{ delay: i * 0.04, type: 'spring', stiffness: 400, damping: 28 }}
-                  whileHover={{ x: 4 }}
+                  whileHover={{ x: -4 }}
                   className="flex items-center gap-2 group/fab"
                 >
+                  <span className="px-2.5 py-1 rounded-md text-xs font-medium bg-popover border shadow-sm whitespace-nowrap opacity-0 group-hover/fab:opacity-100 transition-opacity">
+                    {a.label}
+                  </span>
                   <div className={cn(
                     'flex h-11 w-11 items-center justify-center rounded-full text-white shadow-lg bg-gradient-to-br',
                     a.color
                   )}>
                     <a.icon className="h-4 w-4" />
                   </div>
-                  <span className="px-2.5 py-1 rounded-md text-xs font-medium bg-popover border shadow-sm whitespace-nowrap opacity-0 group-hover/fab:opacity-100 transition-opacity">
-                    {a.label}
-                  </span>
                 </motion.div>
               );
               return a.action === 'search' ? (
@@ -110,10 +110,6 @@ export default function QuickActionsFab() {
             </motion.span>
           )}
         </AnimatePresence>
-        {/* Pulsing halo */}
-        {!open && (
-          <span className="pointer-events-none absolute inset-0 rounded-full bg-primary/40 animate-ping" />
-        )}
       </motion.button>
     </div>
   );

@@ -34,19 +34,9 @@ export default function HeroSection({
         />
         {/* Geometric decorators */}
         <motion.div
-          className="absolute top-20 right-[15%] w-20 h-20 border-2 border-primary/10 rounded-xl"
-          animate={{ rotate: [0, 90, 180, 270, 360], scale: [1, 1.1, 1] }}
-          transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-        />
-        <motion.div
           className="absolute bottom-32 left-[10%] w-14 h-14 border-2 border-accent/15 rounded-full"
           animate={{ y: [0, -20, 0], x: [0, 10, 0] }}
           transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div
-          className="absolute top-1/2 right-[8%] w-3 h-3 bg-accent/40 rounded-full"
-          animate={{ scale: [1, 2, 1], opacity: [0.4, 0.8, 0.4] }}
-          transition={{ duration: 3, repeat: Infinity }}
         />
         {/* Floating particles */}
         {[...Array(8)].map((_, i) => (
