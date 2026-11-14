@@ -1,3 +1,4 @@
+import SubjectIcon from '@/components/SubjectIcon';
 import { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Search, BookOpen, ArrowRight } from 'lucide-react';
@@ -66,7 +67,7 @@ const CourseSearch = ({ className }: CourseSearchProps) => {
               onClick={() => handleSelect(course.id)}
               className="w-full flex items-center gap-3 px-4 py-3 hover:bg-muted transition-colors text-left"
             >
-              <span className="text-2xl">{course.subjectIcon}</span>
+              <span className="text-2xl"><SubjectIcon icon={course.subjectIcon} /></span>
               <div className="flex-1 min-w-0">
                 <div className="font-medium text-sm truncate">{course.title}</div>
                 <div className="text-xs text-muted-foreground flex items-center gap-2">

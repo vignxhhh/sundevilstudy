@@ -22,6 +22,8 @@ import {
 } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import SEO from '@/components/SEO';
+import KnowledgeGarden from '@/components/KnowledgeGarden';
+import AchievementBadges from '@/components/AchievementBadges';
 
 const StudyHub = () => {
   const navigate = useNavigate();
@@ -115,14 +117,14 @@ const StudyHub = () => {
             onClick={() => setDeepWorkActive(true)}
           >
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl bg-indigo-500/10 flex items-center justify-center group-hover:bg-indigo-500/20 transition-colors">
-                <Shield className="h-6 w-6 text-indigo-500" />
+              <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                <Shield className="h-6 w-6 text-primary" />
               </div>
               <div className="flex-1">
                 <h3 className="font-semibold">Deep Work</h3>
                 <p className="text-sm text-muted-foreground">Distraction-free mode</p>
               </div>
-              <ChevronRight className="h-5 w-5 text-muted-foreground group-hover:text-indigo-500 transition-colors" />
+              <ChevronRight className="h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors" />
             </div>
           </Card>
 
@@ -156,6 +158,12 @@ const StudyHub = () => {
             <StruggleNormalizer />
           </div>
         </motion.div>
+
+        {/* Knowledge Garden & Achievements (moved from home) */}
+        <section aria-label="Your growth" className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-8">
+          <KnowledgeGarden />
+          <AchievementBadges />
+        </section>
 
         {/* Main Tabs */}
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">

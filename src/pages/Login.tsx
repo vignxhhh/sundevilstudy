@@ -116,7 +116,7 @@ export default function Login() {
       email: form.email,
       provider: 'email',
     });
-    toast.success(mode === 'signup' ? 'Account created! Welcome to SunDevilStudy 🔱' : 'Welcome back!');
+    toast.success(mode === 'signup' ? 'Account created! Welcome to SunDevilStudy' : 'Welcome back!');
     setSubmitting(false);
     navigate(redirectTo, { replace: true });
   };

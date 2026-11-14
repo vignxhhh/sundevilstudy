@@ -1,3 +1,4 @@
+import SubjectIcon from '@/components/SubjectIcon';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import AppLayout from '@/components/layout/AppLayout';
 import { courses, subjects } from '@/data/courses';
@@ -49,7 +50,7 @@ const studyModes = [
     title: 'Cram Mode',
     subtitle: 'Everything',
     icon: Zap,
-    color: 'from-orange-400 to-rose-500',
+    color: 'from-accent to-primary',
     description: 'Quick review of all topics'
   },
   {
@@ -57,7 +58,7 @@ const studyModes = [
     title: 'Deep Dive',
     subtitle: 'Chapter Notes',
     icon: BookMarked,
-    color: 'from-blue-400 to-indigo-500',
+    color: 'from-primary to-primary',
     description: 'In-depth chapter exploration'
   },
   {
@@ -65,7 +66,7 @@ const studyModes = [
     title: 'Exam Review',
     subtitle: 'Midterm/Final',
     icon: FileText,
-    color: 'from-emerald-400 to-teal-500',
+    color: 'from-success to-primary',
     description: 'Focused exam preparation'
   },
   {
@@ -73,7 +74,7 @@ const studyModes = [
     title: 'Audio Notes',
     subtitle: 'Listen & Learn',
     icon: Headphones,
-    color: 'from-purple-400 to-violet-500',
+    color: 'from-primary to-primary',
     description: 'Revision lectures on the go'
   }
 ];
@@ -161,7 +162,7 @@ const Subject = () => {
               <div className="h-6 w-px bg-border" />
               <div className="h-6 w-px bg-border" />
               <div className="flex items-center gap-3">
-                <span className="text-3xl">{subject.icon}</span>
+                <span className="text-3xl"><SubjectIcon icon={subject.icon} /></span>
                 <div>
                   <h1 className="text-xl font-bold">{subject.name}</h1>
                   <p className="text-sm text-muted-foreground">{subjectCourses.length} courses available</p>

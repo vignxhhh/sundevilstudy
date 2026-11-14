@@ -147,9 +147,9 @@ const MistakeLibrary = ({ className, filterSubject }: MistakeLibraryProps) => {
 
   const getFrequencyColor = (frequency: CommonMistake['frequency']) => {
     switch (frequency) {
-      case 'very common': return 'bg-red-500/10 text-red-500 border-red-500/30';
-      case 'common': return 'bg-amber-500/10 text-amber-500 border-amber-500/30';
-      case 'occasional': return 'bg-blue-500/10 text-blue-500 border-blue-500/30';
+      case 'very common': return 'bg-destructive/10 text-destructive border-destructive/30';
+      case 'common': return 'bg-accent/10 text-primary border-accent/30';
+      case 'occasional': return 'bg-primary/10 text-primary border-primary/30';
     }
   };
 
@@ -158,8 +158,8 @@ const MistakeLibrary = ({ className, filterSubject }: MistakeLibraryProps) => {
       {/* Header */}
       <div className="flex flex-col gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-xl bg-red-500/10 flex items-center justify-center">
-            <AlertTriangle className="h-6 w-6 text-red-500" />
+          <div className="w-12 h-12 rounded-xl bg-destructive/10 flex items-center justify-center">
+            <AlertTriangle className="h-6 w-6 text-destructive" />
           </div>
           <div>
             <h2 className="text-xl font-bold">Mistake Library</h2>
@@ -218,7 +218,7 @@ const MistakeLibrary = ({ className, filterSubject }: MistakeLibraryProps) => {
               className="w-full flex items-center justify-between p-4 hover:bg-muted/50 transition-colors text-left"
             >
               <div className="flex items-center gap-3">
-                <AlertTriangle className="h-5 w-5 text-amber-500 shrink-0" />
+                <AlertTriangle className="h-5 w-5 text-primary shrink-0" />
                 <div>
                   <h3 className="font-medium">{mistake.title}</h3>
                   <div className="flex items-center gap-2 mt-1">
@@ -254,21 +254,21 @@ const MistakeLibrary = ({ className, filterSubject }: MistakeLibraryProps) => {
                   <div className="p-4 pt-0 space-y-4">
                     {/* Wrong vs Correct */}
                     <div className="grid md:grid-cols-2 gap-4">
-                      <div className="p-4 rounded-lg bg-red-500/5 border border-red-500/20">
+                      <div className="p-4 rounded-lg bg-destructive/5 border border-destructive/20">
                         <div className="flex items-center gap-2 mb-2">
-                          <XCircle className="h-4 w-4 text-red-500" />
-                          <span className="font-medium text-sm text-red-500">Wrong Approach</span>
+                          <XCircle className="h-4 w-4 text-destructive" />
+                          <span className="font-medium text-sm text-destructive">Wrong Approach</span>
                         </div>
-                        <code className="text-sm bg-red-500/10 px-2 py-1 rounded block">
+                        <code className="text-sm bg-destructive/10 px-2 py-1 rounded block">
                           {mistake.wrongApproach}
                         </code>
                       </div>
-                      <div className="p-4 rounded-lg bg-green-500/5 border border-green-500/20">
+                      <div className="p-4 rounded-lg bg-success/5 border border-success/20">
                         <div className="flex items-center gap-2 mb-2">
-                          <CheckCircle className="h-4 w-4 text-green-500" />
-                          <span className="font-medium text-sm text-green-500">Correct Approach</span>
+                          <CheckCircle className="h-4 w-4 text-success" />
+                          <span className="font-medium text-sm text-success">Correct Approach</span>
                         </div>
-                        <code className="text-sm bg-green-500/10 px-2 py-1 rounded block">
+                        <code className="text-sm bg-success/10 px-2 py-1 rounded block">
                           {mistake.correctApproach}
                         </code>
                       </div>
@@ -278,7 +278,7 @@ const MistakeLibrary = ({ className, filterSubject }: MistakeLibraryProps) => {
                     <div className="space-y-3">
                       <div className="p-4 rounded-lg bg-muted/50">
                         <div className="flex items-center gap-2 mb-2">
-                          <Lightbulb className="h-4 w-4 text-amber-500" />
+                          <Lightbulb className="h-4 w-4 text-primary" />
                           <span className="font-medium text-sm">Why It Happens</span>
                         </div>
                         <p className="text-sm text-muted-foreground">{mistake.whyItHappens}</p>

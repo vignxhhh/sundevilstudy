@@ -199,11 +199,11 @@ export const TopicProgressList = ({ topics, className }: TopicProgressListProps)
             transition={{ duration: prefersReducedMotion ? 0.15 : 0.3 }}
             className={cn(
               "flex items-center gap-3 p-3 rounded-lg border transition-colors",
-              isComplete ? "bg-green-500/10 border-green-500/30" : "bg-card"
+              isComplete ? "bg-success/10 border-success/30" : "bg-card"
             )}
           >
             {isComplete ? (
-              <CheckCircle className="h-5 w-5 text-green-500 shrink-0" />
+              <CheckCircle className="h-5 w-5 text-success shrink-0" />
             ) : (
               <Circle className="h-5 w-5 text-muted-foreground shrink-0" />
             )}
@@ -250,7 +250,7 @@ export const AchievementBadge = ({
       className={cn(
         "relative p-4 rounded-xl border transition-all",
         isUnlocked 
-          ? "bg-gradient-to-br from-amber-500/10 to-orange-500/10 border-amber-500/30" 
+          ? "bg-gradient-to-br from-accent/10 to-accent/10 border-accent/30" 
           : "bg-muted/50 opacity-60",
         className
       )}
@@ -258,7 +258,7 @@ export const AchievementBadge = ({
       <div className="flex items-start gap-3">
         <div className={cn(
           "w-12 h-12 rounded-full flex items-center justify-center",
-          isUnlocked ? "bg-amber-500/20 text-amber-500" : "bg-muted text-muted-foreground"
+          isUnlocked ? "bg-accent/20 text-primary" : "bg-muted text-muted-foreground"
         )}>
           {icon}
         </div>
@@ -275,7 +275,7 @@ export const AchievementBadge = ({
           )}
         </div>
         {isUnlocked && (
-          <Trophy className="h-5 w-5 text-amber-500" />
+          <Trophy className="h-5 w-5 text-primary" />
         )}
       </div>
     </motion.div>
@@ -310,7 +310,7 @@ export const StatsCardGrid = ({ stats, className }: StatsCardProps) => {
             {stat.change !== undefined && (
               <span className={cn(
                 "text-xs font-medium flex items-center gap-1",
-                stat.change >= 0 ? "text-green-500" : "text-red-500"
+                stat.change >= 0 ? "text-success" : "text-destructive"
               )}>
                 <TrendingUp className={cn("h-3 w-3", stat.change < 0 && "rotate-180")} />
                 {Math.abs(stat.change)}%

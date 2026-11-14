@@ -109,9 +109,9 @@ const WhyThisTopicExists = ({ topicId, topicTitle, className }: WhyThisTopicExis
 
         {/* Historical Context (if available) */}
         {context.historicalContext && (
-          <div className="p-3 rounded-lg bg-amber-500/5 border border-amber-500/20">
+          <div className="p-3 rounded-lg bg-accent/5 border border-accent/20">
             <h4 className="text-sm font-medium flex items-center gap-2 mb-1">
-              <BookOpen className="h-4 w-4 text-amber-600" />
+              <BookOpen className="h-4 w-4 text-primary" />
               Historical Context
             </h4>
             <p className="text-xs text-muted-foreground">{context.historicalContext}</p>
@@ -174,7 +174,7 @@ const WhyThisTopicExists = ({ topicId, topicTitle, className }: WhyThisTopicExis
         {/* ASU Relevance */}
         <div className="p-3 rounded-lg bg-primary/5 border border-primary/20">
           <h4 className="text-sm font-medium flex items-center gap-2 mb-1 text-primary">
-            🔱 ASU Engineering Relevance
+           ASU Engineering Relevance
           </h4>
           <p className="text-xs text-muted-foreground">{context.engineeringRelevance}</p>
         </div>

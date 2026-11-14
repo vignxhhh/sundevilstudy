@@ -113,8 +113,8 @@ const FlashcardViewer = ({ flashcards, lessonTitle }: FlashcardViewerProps) => {
             <div className="text-2xl font-bold text-foreground">{flashcards.length}</div>
             <div className="text-xs text-muted-foreground">Total Cards</div>
           </div>
-          <div className="bg-emerald-500/10 rounded-lg p-3 text-center">
-            <div className="text-2xl font-bold text-emerald-600">{masteredCount}</div>
+          <div className="bg-success/10 rounded-lg p-3 text-center">
+            <div className="text-2xl font-bold text-success">{masteredCount}</div>
             <div className="text-xs text-muted-foreground">Mastered</div>
           </div>
           <div className="bg-destructive/10 rounded-lg p-3 text-center">
@@ -156,7 +156,7 @@ const FlashcardViewer = ({ flashcards, lessonTitle }: FlashcardViewerProps) => {
             className={cn(
               "absolute inset-0 rounded-2xl p-8 flex flex-col items-center justify-center text-center shadow-lg",
               "bg-gradient-to-br from-card via-card to-muted/50 border-2",
-              masteredCards.has(currentCard.id) && "border-emerald-500 bg-gradient-to-br from-emerald-500/5 to-emerald-500/10",
+              masteredCards.has(currentCard.id) && "border-success bg-gradient-to-br from-success/5 to-success/10",
               wrongCards.has(currentCard.id) && "border-destructive/50",
               !masteredCards.has(currentCard.id) && !wrongCards.has(currentCard.id) && "border-border hover:border-primary/50"
             )}
@@ -165,7 +165,7 @@ const FlashcardViewer = ({ flashcards, lessonTitle }: FlashcardViewerProps) => {
             <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
               <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Question</span>
               {masteredCards.has(currentCard.id) && (
-                <span className="text-xs font-medium text-emerald-600 bg-emerald-500/10 px-2 py-1 rounded-full">Mastered</span>
+                <span className="text-xs font-medium text-success bg-success/10 px-2 py-1 rounded-full">Mastered</span>
               )}
             </div>
             <div className="text-xl font-medium leading-relaxed text-foreground max-w-md">{currentCard.front}</div>
@@ -210,8 +210,8 @@ const FlashcardViewer = ({ flashcards, lessonTitle }: FlashcardViewerProps) => {
           </Button>
           
           {showHint && (
-            <div className="mt-3 bg-amber-500/10 border border-amber-500/30 rounded-lg p-4 text-center animate-fade-in">
-              <span className="text-amber-600 dark:text-amber-400 text-sm">{currentCard.hint}</span>
+            <div className="mt-3 bg-accent/10 border border-accent/30 rounded-lg p-4 text-center animate-fade-in">
+              <span className="text-primary dark:text-primary text-sm">{currentCard.hint}</span>
             </div>
           )}
         </div>
@@ -234,7 +234,7 @@ const FlashcardViewer = ({ flashcards, lessonTitle }: FlashcardViewerProps) => {
           </Button>
           <Button
             size="lg"
-            className="gap-2 bg-emerald-600 hover:bg-emerald-700 text-white"
+            className="gap-2 bg-success hover:bg-success text-white"
             onClick={(e) => {
               e.stopPropagation();
               handleKnewIt();
@@ -270,7 +270,7 @@ const FlashcardViewer = ({ flashcards, lessonTitle }: FlashcardViewerProps) => {
               className={cn(
                 "w-2.5 h-2.5 rounded-full transition-all",
                 index === currentIndex && "bg-primary w-6",
-                index !== currentIndex && masteredCards.has(flashcards[index].id) && "bg-emerald-500",
+                index !== currentIndex && masteredCards.has(flashcards[index].id) && "bg-success",
                 index !== currentIndex && wrongCards.has(flashcards[index].id) && "bg-destructive",
                 index !== currentIndex && !masteredCards.has(flashcards[index].id) && !wrongCards.has(flashcards[index].id) && "bg-muted-foreground/30"
               )}

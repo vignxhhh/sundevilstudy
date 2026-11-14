@@ -1,3 +1,4 @@
+import { Pin } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Lesson, Topic, Chapter } from '@/types/course';
@@ -408,8 +409,8 @@ const LessonContent = ({
   const getLessonTypeLabel = () => {
     switch (lesson.type) {
       case 'lesson': return { label: 'Lesson', icon: BookOpen, color: 'text-primary' };
-      case 'example': return { label: 'Example', icon: Lightbulb, color: 'text-amber-500' };
-      case 'practice': return { label: 'Practice', icon: FileQuestion, color: 'text-emerald-500' };
+      case 'example': return { label: 'Example', icon: Lightbulb, color: 'text-primary' };
+      case 'practice': return { label: 'Practice', icon: FileQuestion, color: 'text-success' };
     }
   };
 
@@ -562,7 +563,7 @@ ${lesson.visualExamples?.map(v => `- ${v.title}: ${v.mainFormula || 'N/A'}`).joi
                       <div className="flex items-center gap-4">
                         <div className={cn(
                           "h-3 w-3 rounded-full",
-                          isSpeaking && !isPaused ? "bg-red-500 animate-pulse" : "bg-white/30"
+                          isSpeaking && !isPaused ? "bg-destructive animate-pulse" : "bg-white/30"
                         )} />
                         <span className="text-white/80 text-sm font-medium">
                           {isSpeaking ? (isPaused ? "Paused" : "Now Playing") : "Ready to Play"}
@@ -789,7 +790,7 @@ ${lesson.visualExamples?.map(v => `- ${v.title}: ${v.mainFormula || 'N/A'}`).joi
                             })}
                             title="Pin to Working Memory"
                           >
-                            📌
+                            <Pin className="h-4 w-4" />
                           </button>
                         </li>
                       ))}
@@ -799,15 +800,15 @@ ${lesson.visualExamples?.map(v => `- ${v.title}: ${v.mainFormula || 'N/A'}`).joi
 
                 {/* Study Tips */}
                 {lesson.tips && lesson.tips.length > 0 && (
-                  <div className="bg-amber-500/5 rounded-xl p-6 border border-amber-500/20">
+                  <div className="bg-accent/5 rounded-xl p-6 border border-accent/20">
                     <div className="flex items-center gap-2 mb-4">
-                      <Lightbulb className="h-5 w-5 text-amber-500" />
-                      <h3 className="text-xl font-bold text-amber-700 dark:text-amber-400">Study Tips</h3>
+                      <Lightbulb className="h-5 w-5 text-primary" />
+                      <h3 className="text-xl font-bold text-primary dark:text-primary">Study Tips</h3>
                     </div>
                     <ul className="space-y-2">
                       {lesson.tips.map((tip, index) => (
                         <li key={index} className="flex items-start gap-2 text-foreground">
-                          <span className="text-amber-500 mt-1">•</span>
+                          <span className="text-primary mt-1">•</span>
                           <span>{tip}</span>
                         </li>
                       ))}
@@ -908,8 +909,8 @@ ${lesson.visualExamples?.map(v => `- ${v.title}: ${v.mainFormula || 'N/A'}`).joi
                         className={cn(
                           "w-full p-4 rounded-lg border-2 text-left transition-all",
                           selectedAnswer === index && !showResult && "border-primary bg-primary/5",
-                          showResult && index === currentQuestion.correctAnswer && "border-green-500 bg-green-500/10",
-                          showResult && selectedAnswer === index && index !== currentQuestion.correctAnswer && "border-red-500 bg-red-500/10",
+                          showResult && index === currentQuestion.correctAnswer && "border-success bg-success/10",
+                          showResult && selectedAnswer === index && index !== currentQuestion.correctAnswer && "border-destructive bg-destructive/10",
                           !showResult && selectedAnswer !== index && "border-border hover:border-primary/50 hover:bg-muted/50"
                         )}
                       >
@@ -917,8 +918,8 @@ ${lesson.visualExamples?.map(v => `- ${v.title}: ${v.mainFormula || 'N/A'}`).joi
                           <div className={cn(
                             "w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium shrink-0",
                             selectedAnswer === index && !showResult && "bg-primary text-primary-foreground",
-                            showResult && index === currentQuestion.correctAnswer && "bg-green-500 text-white",
-                            showResult && selectedAnswer === index && index !== currentQuestion.correctAnswer && "bg-red-500 text-white",
+                            showResult && index === currentQuestion.correctAnswer && "bg-success text-white",
+                            showResult && selectedAnswer === index && index !== currentQuestion.correctAnswer && "bg-destructive text-white",
                             !showResult && selectedAnswer !== index && "bg-muted"
                           )}>
                             {showResult && index === currentQuestion.correctAnswer ? (

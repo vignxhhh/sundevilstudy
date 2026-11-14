@@ -1,3 +1,4 @@
+import SubjectIcon from '@/components/SubjectIcon';
 import { useState, useMemo, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -256,7 +257,7 @@ const GlobalSearch = ({ className }: GlobalSearchProps) => {
               {results.slice(0, 6).map((result) => (
                 <CommandItem key={result.id} onSelect={() => handleSelect(result)} className="cursor-pointer">
                   <div className="flex items-center gap-3 w-full">
-                    <span className="text-lg shrink-0">{result.iconEmoji}</span>
+                    <span className="text-lg shrink-0"><SubjectIcon icon={result.iconEmoji} /></span>
                     <div className="flex-1 min-w-0">
                       <div className="font-medium text-sm truncate">{result.title}</div>
                       <div className="text-xs text-muted-foreground truncate">

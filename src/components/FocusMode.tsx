@@ -1,3 +1,7 @@
+import { Radio } from 'lucide-react';
+import { Leaf } from 'lucide-react';
+import { Coffee } from 'lucide-react';
+import { CloudRain } from 'lucide-react';
 import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
@@ -111,10 +115,10 @@ export const AmbientSounds = ({ className }: AmbientSoundsProps) => {
   const [currentSound, setCurrentSound] = useState<'rain' | 'cafe' | 'nature' | 'white'>('rain');
 
   const sounds = [
-    { id: 'rain', label: 'Rain', emoji: '🌧️' },
-    { id: 'cafe', label: 'Café', emoji: '☕' },
-    { id: 'nature', label: 'Nature', emoji: '🌿' },
-    { id: 'white', label: 'White Noise', emoji: '📻' },
+    { id: 'rain', label: 'Rain', emoji: <CloudRain className="h-5 w-5" /> },
+    { id: 'cafe', label: 'Café', emoji: <Coffee className="h-5 w-5" /> },
+    { id: 'nature', label: 'Nature', emoji: <Leaf className="h-5 w-5" /> },
+    { id: 'white', label: 'White Noise', emoji: <Radio className="h-5 w-5" /> },
   ];
 
   return (
@@ -246,7 +250,7 @@ export const PomodoroTimer = ({ className }: PomodoroTimerProps) => {
             r="56"
             className={cn(
               "transition-all duration-1000",
-              mode === 'work' ? "stroke-primary" : "stroke-green-500"
+              mode === 'work' ? "stroke-primary" : "stroke-success"
             )}
             strokeWidth="8"
             fill="none"

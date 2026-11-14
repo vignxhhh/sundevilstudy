@@ -193,7 +193,7 @@ const GamificationDashboard = () => {
           />
           <p className="text-xs text-muted-foreground mt-2">
             {progress.weeklyProgress >= progress.weeklyGoal 
-              ? "🎉 Weekly goal achieved!" 
+              ? "Weekly goal achieved!" 
               : `Study ${progress.weeklyGoal - progress.weeklyProgress} more days to reach your goal`}
           </p>
         </Card>

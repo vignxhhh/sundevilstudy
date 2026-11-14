@@ -223,12 +223,12 @@ const AdaptiveFlashcards = ({ flashcards, lessonTitle, courseId = 'default' }: A
             <div className="text-2xl font-bold">{filteredCards.length}</div>
             <div className="text-xs text-muted-foreground">Total</div>
           </div>
-          <div className="bg-emerald-500/10 rounded-lg p-3 text-center">
-            <div className="text-2xl font-bold text-emerald-600">{masteredCount}</div>
+          <div className="bg-success/10 rounded-lg p-3 text-center">
+            <div className="text-2xl font-bold text-success">{masteredCount}</div>
             <div className="text-xs text-muted-foreground">Mastered</div>
           </div>
-          <div className="bg-amber-500/10 rounded-lg p-3 text-center">
-            <div className="text-2xl font-bold text-amber-600">{dueCount}</div>
+          <div className="bg-accent/10 rounded-lg p-3 text-center">
+            <div className="text-2xl font-bold text-primary">{dueCount}</div>
             <div className="text-xs text-muted-foreground">Due</div>
           </div>
           <div className="bg-primary/10 rounded-lg p-3 text-center">
@@ -269,15 +269,15 @@ const AdaptiveFlashcards = ({ flashcards, lessonTitle, courseId = 'default' }: A
             <Card className={cn(
               "h-full p-8 flex flex-col items-center justify-center text-center",
               "bg-gradient-to-br from-card via-card to-muted/50",
-              currentCard.interval >= 21 && "border-emerald-500/50 from-emerald-500/5",
-              currentCard.interval >= 7 && currentCard.interval < 21 && "border-blue-500/50",
+              currentCard.interval >= 21 && "border-success/50 from-success/5",
+              currentCard.interval >= 7 && currentCard.interval < 21 && "border-primary/50",
             )}>
               <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
                 <Badge variant="outline" className="text-xs">
                   {isFlipped ? 'Answer' : 'Question'}
                 </Badge>
                 {currentCard.interval >= 21 && (
-                  <Badge className="bg-emerald-500/10 text-emerald-600 border-emerald-500/30">
+                  <Badge className="bg-success/10 text-success border-success/30">
                     Mastered
                   </Badge>
                 )}
@@ -318,9 +318,9 @@ const AdaptiveFlashcards = ({ flashcards, lessonTitle, courseId = 'default' }: A
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: 'auto' }}
                 exit={{ opacity: 0, height: 0 }}
-                className="mt-3 bg-amber-500/10 border border-amber-500/30 rounded-lg p-4"
+                className="mt-3 bg-accent/10 border border-accent/30 rounded-lg p-4"
               >
-                <span className="text-amber-600 dark:text-amber-400 text-sm">{currentCard.hint}</span>
+                <span className="text-primary dark:text-primary text-sm">{currentCard.hint}</span>
               </motion.div>
             )}
           </AnimatePresence>
@@ -340,7 +340,7 @@ const AdaptiveFlashcards = ({ flashcards, lessonTitle, courseId = 'default' }: A
             <div className="grid grid-cols-3 gap-3">
               <Button
                 variant="outline"
-                className="flex-col h-auto py-3 border-red-500/50 text-red-600 hover:bg-red-500/10"
+                className="flex-col h-auto py-3 border-destructive/50 text-destructive hover:bg-destructive/10"
                 onClick={(e) => { e.stopPropagation(); processResponse(1); }}
               >
                 <span className="font-bold">Hard</span>
@@ -348,7 +348,7 @@ const AdaptiveFlashcards = ({ flashcards, lessonTitle, courseId = 'default' }: A
               </Button>
               <Button
                 variant="outline"
-                className="flex-col h-auto py-3 border-amber-500/50 text-amber-600 hover:bg-amber-500/10"
+                className="flex-col h-auto py-3 border-accent/50 text-primary hover:bg-accent/10"
                 onClick={(e) => { e.stopPropagation(); processResponse(3); }}
               >
                 <span className="font-bold">Good</span>
@@ -356,7 +356,7 @@ const AdaptiveFlashcards = ({ flashcards, lessonTitle, courseId = 'default' }: A
               </Button>
               <Button
                 variant="outline"
-                className="flex-col h-auto py-3 border-emerald-500/50 text-emerald-600 hover:bg-emerald-500/10"
+                className="flex-col h-auto py-3 border-success/50 text-success hover:bg-success/10"
                 onClick={(e) => { e.stopPropagation(); processResponse(5); }}
               >
                 <span className="font-bold">Easy</span>
@@ -388,9 +388,9 @@ const AdaptiveFlashcards = ({ flashcards, lessonTitle, courseId = 'default' }: A
                 className={cn(
                   "w-2 h-2 rounded-full transition-all",
                   actualIndex === currentIndex && "bg-primary w-6",
-                  actualIndex !== currentIndex && card.interval >= 21 && "bg-emerald-500",
-                  actualIndex !== currentIndex && card.interval >= 7 && card.interval < 21 && "bg-blue-500",
-                  actualIndex !== currentIndex && card.interval > 0 && card.interval < 7 && "bg-amber-500",
+                  actualIndex !== currentIndex && card.interval >= 21 && "bg-success",
+                  actualIndex !== currentIndex && card.interval >= 7 && card.interval < 21 && "bg-primary",
+                  actualIndex !== currentIndex && card.interval > 0 && card.interval < 7 && "bg-accent",
                   actualIndex !== currentIndex && card.interval === 0 && "bg-muted-foreground/30"
                 )}
               />

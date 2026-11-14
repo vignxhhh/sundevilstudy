@@ -262,28 +262,28 @@ const StudyMode = () => {
           title: 'Cram Mode',
           subtitle: 'Quick review of all key concepts',
           icon: Zap,
-          color: 'from-orange-400 to-rose-500'
+          color: 'from-accent to-primary'
         };
       case 'deep-dive':
         return {
           title: 'Deep Dive',
           subtitle: 'In-depth chapter exploration',
           icon: BookMarked,
-          color: 'from-blue-400 to-indigo-500'
+          color: 'from-primary to-primary'
         };
       case 'exam-review':
         return {
           title: 'Exam Review',
           subtitle: 'Focused exam preparation',
           icon: FileText,
-          color: 'from-emerald-400 to-teal-500'
+          color: 'from-success to-primary'
         };
       case 'audio-notes':
         return {
           title: 'Audio Notes',
           subtitle: 'Listen & Learn on the go',
           icon: Headphones,
-          color: 'from-purple-400 to-violet-500'
+          color: 'from-primary to-primary'
         };
       default:
         return {
@@ -477,7 +477,7 @@ const StudyMode = () => {
                     <div className="flex items-center gap-4">
                       <div className={cn(
                         "h-3 w-3 rounded-full",
-                        isSpeaking && !isPaused ? "bg-red-500 animate-pulse" : "bg-white/30"
+                        isSpeaking && !isPaused ? "bg-destructive animate-pulse" : "bg-white/30"
                       )} />
                       <span className="text-white/80 text-sm font-medium">
                         {isPaused ? "Paused" : "Now Playing"}

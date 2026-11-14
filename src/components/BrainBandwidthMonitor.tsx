@@ -214,7 +214,7 @@ export default function BrainBandwidthMonitor({ className, onSuggestBreak }: Bra
                   <Brain className="h-4 w-4 text-warning" />
                 </div>
                 <div className="flex-1">
-                  <p className="text-sm font-semibold mb-1">Brain getting full! 🧠</p>
+                  <p className="text-sm font-semibold mb-1">Brain getting full!</p>
                   <p className="text-xs text-muted-foreground mb-2">
                     You've absorbed {session.conceptsLearned.length} concepts. A short break helps consolidate memory.
                   </p>

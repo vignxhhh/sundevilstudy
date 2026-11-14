@@ -1,3 +1,4 @@
+import SubjectIcon from '@/components/SubjectIcon';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { useState, useEffect, useMemo } from 'react';
@@ -41,9 +42,9 @@ const mainNav = [
 ];
 
 const studyTools = [
-  { title: 'Flashcards', url: '/study/math/cram', icon: Brain, hue: 'text-fuchsia-500' },
-  { title: 'Practice Tests', url: '/practice-tests/mat-265', icon: FileText, hue: 'text-emerald-500' },
-  { title: 'Audio Notes', url: '/study/math/audio-notes', icon: Volume2, hue: 'text-sky-500' },
+  { title: 'Flashcards', url: '/study/math/cram', icon: Brain, hue: 'text-primary' },
+  { title: 'Practice Tests', url: '/practice-tests/mat-265', icon: FileText, hue: 'text-success' },
+  { title: 'Audio Notes', url: '/study/math/audio-notes', icon: Volume2, hue: 'text-primary' },
 ];
 
 export default function AppSidebar() {
@@ -243,7 +244,7 @@ export default function AppSidebar() {
                                   />
                                 )}
                                 <span className="relative z-10 text-base w-5 text-center shrink-0 transition-transform motion-reduce:transition-none motion-reduce:group-hover/sub:scale-100 group-hover/sub:scale-125">
-                                  {subject.icon}
+                                  <SubjectIcon icon={subject.icon} />
                                 </span>
                                 {!collapsed && (
                                   <span className={cn(
@@ -324,14 +325,14 @@ export default function AppSidebar() {
             <motion.div
               initial={prefersReducedMotion ? false : { scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              className="flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 bg-gradient-to-r from-orange-500/10 to-amber-500/10 border border-orange-500/20"
+              className="flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 bg-gradient-to-r from-accent/10 to-accent/10 border border-accent/20"
             >
               <div className="flex items-center gap-2">
                 <motion.div
                   animate={prefersReducedMotion ? undefined : { rotate: [0, -8, 8, -4, 0] }}
                   transition={prefersReducedMotion ? undefined : { duration: 1.6, repeat: Infinity, repeatDelay: 2 }}
                 >
-                  <Flame className="h-4 w-4 text-orange-500" />
+                  <Flame className="h-4 w-4 text-primary" />
                 </motion.div>
                 <span className="text-xs font-semibold">{streak}-day streak</span>
               </div>
@@ -346,7 +347,7 @@ export default function AppSidebar() {
           <Tooltip>
             <TooltipTrigger asChild>
               <div className="flex justify-center">
-                <Flame className="h-4 w-4 text-orange-500" />
+                <Flame className="h-4 w-4 text-primary" />
               </div>
             </TooltipTrigger>
             <TooltipContent side="right">{streak}-day streak</TooltipContent>

@@ -96,9 +96,9 @@ const ExamCramMode = ({ course, onStartCram, className }: ExamCramModeProps) => 
 
   const getPriorityColor = (priority: CramItem['priority']) => {
     switch (priority) {
-      case 'must-know': return 'bg-red-500/10 text-red-500 border-red-500/20';
-      case 'high-yield': return 'bg-amber-500/10 text-amber-500 border-amber-500/20';
-      case 'common-trap': return 'bg-purple-500/10 text-purple-500 border-purple-500/20';
+      case 'must-know': return 'bg-destructive/10 text-destructive border-destructive/20';
+      case 'high-yield': return 'bg-accent/10 text-primary border-accent/20';
+      case 'common-trap': return 'bg-primary/10 text-primary border-primary/20';
     }
   };
 
@@ -131,10 +131,10 @@ const ExamCramMode = ({ course, onStartCram, className }: ExamCramModeProps) => 
   return (
     <div className={cn("bg-card rounded-xl border overflow-hidden", className)}>
       {/* Header */}
-      <div className="bg-gradient-to-r from-red-500/10 via-amber-500/10 to-orange-500/10 p-6 border-b">
+      <div className="bg-gradient-to-r from-destructive/10 via-accent/10 to-accent/10 p-6 border-b">
         <div className="flex items-center gap-3 mb-2">
-          <div className="p-2 bg-red-500/20 rounded-lg">
-            <Zap className="h-6 w-6 text-red-500" />
+          <div className="p-2 bg-destructive/20 rounded-lg">
+            <Zap className="h-6 w-6 text-destructive" />
           </div>
           <div>
             <h2 className="text-xl font-bold">One-Night-Before-Exam Mode</h2>
@@ -168,25 +168,25 @@ const ExamCramMode = ({ course, onStartCram, className }: ExamCramModeProps) => 
             <h4 className="font-medium">Your {selectedHours}-hour plan includes:</h4>
             
             <div className="grid grid-cols-3 gap-3">
-              <div className="p-3 bg-red-500/5 rounded-lg border border-red-500/20 text-center">
-                <Target className="h-5 w-5 text-red-500 mx-auto mb-1" />
-                <div className="text-2xl font-bold text-red-500">
+              <div className="p-3 bg-destructive/5 rounded-lg border border-destructive/20 text-center">
+                <Target className="h-5 w-5 text-destructive mx-auto mb-1" />
+                <div className="text-2xl font-bold text-destructive">
                   {cramItems.filter(i => i.type === 'formula').length}
                 </div>
                 <div className="text-xs text-muted-foreground">Must-Know Formulas</div>
               </div>
               
-              <div className="p-3 bg-amber-500/5 rounded-lg border border-amber-500/20 text-center">
-                <Brain className="h-5 w-5 text-amber-500 mx-auto mb-1" />
-                <div className="text-2xl font-bold text-amber-500">
+              <div className="p-3 bg-accent/5 rounded-lg border border-accent/20 text-center">
+                <Brain className="h-5 w-5 text-primary mx-auto mb-1" />
+                <div className="text-2xl font-bold text-primary">
                   {cramItems.filter(i => i.type === 'concept').length}
                 </div>
                 <div className="text-xs text-muted-foreground">Key Concepts</div>
               </div>
               
-              <div className="p-3 bg-purple-500/5 rounded-lg border border-purple-500/20 text-center">
-                <AlertTriangle className="h-5 w-5 text-purple-500 mx-auto mb-1" />
-                <div className="text-2xl font-bold text-purple-500">
+              <div className="p-3 bg-primary/5 rounded-lg border border-primary/20 text-center">
+                <AlertTriangle className="h-5 w-5 text-primary mx-auto mb-1" />
+                <div className="text-2xl font-bold text-primary">
                   {cramItems.filter(i => i.type === 'trap').length}
                 </div>
                 <div className="text-xs text-muted-foreground">Common Traps</div>
@@ -197,15 +197,15 @@ const ExamCramMode = ({ course, onStartCram, className }: ExamCramModeProps) => 
           {/* Features */}
           <div className="space-y-2 text-sm">
             <div className="flex items-center gap-2 text-muted-foreground">
-              <CheckCircle className="h-4 w-4 text-emerald-500" />
+              <CheckCircle className="h-4 w-4 text-success" />
               <span>Prioritized by exam frequency</span>
             </div>
             <div className="flex items-center gap-2 text-muted-foreground">
-              <CheckCircle className="h-4 w-4 text-emerald-500" />
+              <CheckCircle className="h-4 w-4 text-success" />
               <span>Audio mode available for hands-free review</span>
             </div>
             <div className="flex items-center gap-2 text-muted-foreground">
-              <CheckCircle className="h-4 w-4 text-emerald-500" />
+              <CheckCircle className="h-4 w-4 text-success" />
               <span>Quick quizzes to test retention</span>
             </div>
           </div>
@@ -275,8 +275,8 @@ const ExamCramMode = ({ course, onStartCram, className }: ExamCramModeProps) => 
 
       {currentPhase === 'complete' && (
         <div className="p-6 text-center space-y-4">
-          <div className="w-16 h-16 bg-emerald-500/10 rounded-full flex items-center justify-center mx-auto">
-            <CheckCircle className="h-8 w-8 text-emerald-500" />
+          <div className="w-16 h-16 bg-success/10 rounded-full flex items-center justify-center mx-auto">
+            <CheckCircle className="h-8 w-8 text-success" />
           </div>
           <h3 className="text-xl font-bold">Cram Session Complete!</h3>
           <p className="text-muted-foreground">

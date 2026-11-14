@@ -31,7 +31,7 @@ export default function WelcomeModal() {
       <DialogContent className="max-w-lg">
         <DialogHeader className="text-center items-center">
           <DevilLogo size="lg" />
-          <DialogTitle className="text-2xl mt-3">Welcome to SunDevilStudy! 🔱</DialogTitle>
+          <DialogTitle className="text-2xl mt-3">Welcome to SunDevilStudy!</DialogTitle>
           <DialogDescription className="text-base">
             Your complete study companion for ASU Engineering courses
           </DialogDescription>

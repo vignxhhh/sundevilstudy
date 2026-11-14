@@ -8,8 +8,8 @@ import { useStudyProgress } from '@/hooks/useStudyProgress';
 
 const growthStages = [
   { min: 0, icon: Sprout, label: 'Seed', color: 'text-muted-foreground' },
-  { min: 1, icon: Leaf, label: 'Sprout', color: 'text-emerald-400' },
-  { min: 3, icon: Sprout, label: 'Growing', color: 'text-emerald-500' },
+  { min: 1, icon: Leaf, label: 'Sprout', color: 'text-success' },
+  { min: 3, icon: Sprout, label: 'Growing', color: 'text-success' },
   { min: 6, icon: Flower2, label: 'Blooming', color: 'text-primary' },
   { min: 10, icon: TreePine, label: 'Mastered', color: 'text-success' },
 ];

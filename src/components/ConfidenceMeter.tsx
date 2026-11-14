@@ -63,8 +63,8 @@ const getConfidenceLevel = (score: number): {
   if (score >= 80) {
     return {
       level: 'Mastered',
-      color: 'text-green-500',
-      bgColor: 'bg-green-500',
+      color: 'text-success',
+      bgColor: 'bg-success',
       description: 'Excellent! You\'ve mastered this topic.',
       icon: <CheckCircle className="h-5 w-5" />
     };
@@ -72,8 +72,8 @@ const getConfidenceLevel = (score: number): {
   if (score >= 60) {
     return {
       level: 'Confident',
-      color: 'text-blue-500',
-      bgColor: 'bg-blue-500',
+      color: 'text-primary',
+      bgColor: 'bg-primary',
       description: 'Good understanding. Keep practicing!',
       icon: <TrendingUp className="h-5 w-5" />
     };
@@ -81,8 +81,8 @@ const getConfidenceLevel = (score: number): {
   if (score >= 40) {
     return {
       level: 'Learning',
-      color: 'text-amber-500',
-      bgColor: 'bg-amber-500',
+      color: 'text-primary',
+      bgColor: 'bg-accent',
       description: 'Making progress. Review key concepts.',
       icon: <Brain className="h-5 w-5" />
     };
@@ -90,16 +90,16 @@ const getConfidenceLevel = (score: number): {
   if (score >= 20) {
     return {
       level: 'Needs Review',
-      color: 'text-orange-500',
-      bgColor: 'bg-orange-500',
+      color: 'text-primary',
+      bgColor: 'bg-accent',
       description: 'Time for a refresher on this topic.',
       icon: <Clock className="h-5 w-5" />
     };
   }
   return {
     level: 'Start Learning',
-    color: 'text-red-500',
-    bgColor: 'bg-red-500',
+    color: 'text-destructive',
+    bgColor: 'bg-destructive',
     description: 'Begin studying this topic to build confidence.',
     icon: <AlertTriangle className="h-5 w-5" />
   };
@@ -335,16 +335,16 @@ export const ConfidenceOverview = ({ topicIds, className }: ConfidenceOverviewPr
       </div>
 
       <div className="grid grid-cols-3 gap-2 text-center text-sm">
-        <div className="p-2 rounded-lg bg-green-500/10">
-          <div className="font-bold text-green-500">{overview.mastered}</div>
+        <div className="p-2 rounded-lg bg-success/10">
+          <div className="font-bold text-success">{overview.mastered}</div>
           <div className="text-xs text-muted-foreground">Mastered</div>
         </div>
-        <div className="p-2 rounded-lg bg-amber-500/10">
-          <div className="font-bold text-amber-500">{overview.total - overview.mastered - overview.needsReview}</div>
+        <div className="p-2 rounded-lg bg-accent/10">
+          <div className="font-bold text-primary">{overview.total - overview.mastered - overview.needsReview}</div>
           <div className="text-xs text-muted-foreground">Learning</div>
         </div>
-        <div className="p-2 rounded-lg bg-red-500/10">
-          <div className="font-bold text-red-500">{overview.needsReview}</div>
+        <div className="p-2 rounded-lg bg-destructive/10">
+          <div className="font-bold text-destructive">{overview.needsReview}</div>
           <div className="text-xs text-muted-foreground">Review</div>
         </div>
       </div>

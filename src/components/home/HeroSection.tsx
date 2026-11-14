@@ -64,7 +64,7 @@ export default function HeroSection({
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary/10 text-primary text-sm font-semibold mb-8 cursor-default border border-primary/20 backdrop-blur-sm"
           >
             <GraduationCap className="h-4 w-4" />
-            <span>Arizona State University • Forks Up! 🔱</span>
+            <span>Arizona State University • Forks Up!</span>
             <Sparkles className="h-3.5 w-3.5 animate-pulse text-accent" />
           </motion.div>
           

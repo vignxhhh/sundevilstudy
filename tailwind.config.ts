@@ -69,10 +69,32 @@ export default {
           ring: "hsl(var(--sidebar-ring))",
         },
       },
+      // Design system: 12px for cards/surfaces, 8px for buttons & controls.
       borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        "3xl": "var(--radius-card)",
+        "2xl": "var(--radius-card)",
+        xl: "var(--radius-card)",
+        lg: "var(--radius-card)",
+        card: "var(--radius-card)",
+        md: "var(--radius-button)",
+        button: "var(--radius-button)",
+        sm: "6px",
+      },
+      // Type scale: 14 / 16 / 20 / 28 / 40 / 56px (xs kept for tiny captions only).
+      fontSize: {
+        sm: ["0.875rem", { lineHeight: "1.5rem" }],
+        base: ["1rem", { lineHeight: "1.625rem" }],
+        lg: ["1.25rem", { lineHeight: "1.75rem" }],
+        xl: ["1.25rem", { lineHeight: "1.75rem" }],
+        "2xl": ["1.75rem", { lineHeight: "2.25rem" }],
+        "3xl": ["1.75rem", { lineHeight: "2.25rem" }],
+        "4xl": ["2.5rem", { lineHeight: "3rem" }],
+        "5xl": ["3.5rem", { lineHeight: "1.1" }],
+        "6xl": ["3.5rem", { lineHeight: "1.1" }],
+        "7xl": ["3.5rem", { lineHeight: "1.1" }],
+      },
+      spacing: {
+        section: "6rem",
       },
       keyframes: {
         "accordion-down": {

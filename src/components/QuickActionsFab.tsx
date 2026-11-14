@@ -13,10 +13,10 @@ type Action = {
 };
 
 const actions: Action[] = [
-  { icon: Brain, label: 'Flashcards', to: '/study/math/cram', color: 'from-fuchsia-500 to-pink-500' },
-  { icon: FileText, label: 'Practice Test', to: '/practice-tests/mat-265', color: 'from-emerald-500 to-teal-500' },
-  { icon: Volume2, label: 'Audio Notes', to: '/study/math/audio-notes', color: 'from-sky-500 to-blue-500' },
-  { icon: Search, label: 'Search (⌘K)', to: '#', color: 'from-violet-500 to-indigo-500', action: 'search' },
+  { icon: Brain, label: 'Flashcards', to: '/study/math/cram', color: 'from-primary to-primary' },
+  { icon: FileText, label: 'Practice Test', to: '/practice-tests/mat-265', color: 'from-success to-primary' },
+  { icon: Volume2, label: 'Audio Notes', to: '/study/math/audio-notes', color: 'from-primary to-primary' },
+  { icon: Search, label: 'Search (⌘K)', to: '#', color: 'from-primary to-primary', action: 'search' },
 ];
 
 export default function QuickActionsFab() {

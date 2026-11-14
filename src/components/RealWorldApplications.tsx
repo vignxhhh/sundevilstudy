@@ -144,24 +144,24 @@ const RealWorldApplications = ({ topicTitle, subject, className }: RealWorldAppl
   const applications = getApplications(topicTitle, subject);
 
   return (
-    <div className={cn("bg-gradient-to-br from-emerald-500/5 to-teal-500/5 rounded-xl border border-emerald-500/20 p-5", className)}>
+    <div className={cn("bg-gradient-to-br from-success/5 to-primary/5 rounded-xl border border-success/20 p-5", className)}>
       <div className="flex items-center gap-2 mb-4">
-        <Factory className="h-5 w-5 text-emerald-500" />
-        <h3 className="font-semibold text-emerald-700 dark:text-emerald-400">Why This Matters</h3>
+        <Factory className="h-5 w-5 text-success" />
+        <h3 className="font-semibold text-success dark:text-success">Why This Matters</h3>
       </div>
 
       <div className="space-y-4">
         {applications.map((app, index) => (
           <div key={index} className="flex gap-4">
-            <div className="p-2 bg-emerald-500/10 rounded-lg h-fit">
-              <span className="text-emerald-600 dark:text-emerald-400">{app.icon}</span>
+            <div className="p-2 bg-success/10 rounded-lg h-fit">
+              <span className="text-success dark:text-success">{app.icon}</span>
             </div>
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <span className="font-medium text-foreground">{app.industry}</span>
               </div>
               <p className="text-sm text-muted-foreground mb-1">{app.example}</p>
-              <p className="text-xs text-emerald-600 dark:text-emerald-400 italic">
+              <p className="text-xs text-success dark:text-success italic">
                 → {app.whyItMatters}
               </p>
             </div>

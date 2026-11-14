@@ -1,3 +1,6 @@
+import { Trophy } from 'lucide-react';
+import { Flame } from 'lucide-react';
+import SubjectIcon from '@/components/SubjectIcon';
 import { SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
 import AppSidebar from './AppSidebar';
 import { ThemeToggle } from '@/components/ThemeToggle';
@@ -112,7 +115,7 @@ export default function AppLayout({ children, showSearch = true }: AppLayoutProp
                             to={`/subject/${subject.id}`}
                             className="flex items-center gap-2 text-sm font-semibold text-foreground hover:text-primary transition-colors mb-2"
                           >
-                            <span className="text-base">{subject.icon}</span>
+                            <span className="text-base"><SubjectIcon icon={subject.icon} /></span>
                             {subject.name}
                           </Link>
                           <ul className="space-y-1">
@@ -191,15 +194,15 @@ export default function AppLayout({ children, showSearch = true }: AppLayoutProp
                     <div className="px-3 py-2 font-semibold text-sm">Notifications</div>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem className="flex flex-col items-start gap-1 py-2.5">
-                      <span className="text-sm font-medium">🔥 Study Streak!</span>
+                      <span className="text-sm font-medium flex items-center gap-1.5"><Flame className="h-4 w-4 text-primary" />Study Streak!</span>
                       <span className="text-xs text-muted-foreground">You're on a 3-day streak. Keep it up!</span>
                     </DropdownMenuItem>
                     <DropdownMenuItem className="flex flex-col items-start gap-1 py-2.5">
-                      <span className="text-sm font-medium">📚 New Content Added</span>
+                      <span className="text-sm font-medium flex items-center gap-1.5"><BookOpen className="h-4 w-4 text-primary" />New Content Added</span>
                       <span className="text-xs text-muted-foreground">CSE 230 Computer Organization is now available</span>
                     </DropdownMenuItem>
                     <DropdownMenuItem className="flex flex-col items-start gap-1 py-2.5">
-                      <span className="text-sm font-medium">🏆 Badge Unlocked</span>
+                      <span className="text-sm font-medium flex items-center gap-1.5"><Trophy className="h-4 w-4 text-accent" />Badge Unlocked</span>
                       <span className="text-xs text-muted-foreground">You earned the "First Steps" badge!</span>
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />

@@ -1,3 +1,4 @@
+import SubjectIcon from '@/components/SubjectIcon';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -65,7 +66,7 @@ export default function SubjectsSection() {
                           whileHover={{ scale: 1.3, rotate: 10 }}
                           transition={{ type: "spring", stiffness: 300 }}
                         >
-                          {subject.icon}
+                          <SubjectIcon icon={subject.icon} />
                         </motion.div>
                         <ArrowRight className="h-5 w-5 text-muted-foreground transition-all duration-300 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-primary" />
                       </div>

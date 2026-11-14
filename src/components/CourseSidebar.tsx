@@ -236,7 +236,7 @@ const CourseSidebar = ({ course, activeLesson, onLessonSelect, completedLessons 
                                     <TooltipContent side="right" className="max-w-[200px]">
                                       <p className="text-xs font-medium">{lesson.title}</p>
                                       <p className="text-xs text-muted-foreground mt-0.5">
-                                        {isCompleted ? '✅ Completed' : isActive ? '📖 Currently viewing' : `⏱ ${lesson.duration}`}
+                                        {isCompleted ? 'Completed' : isActive ? 'Currently viewing' : `⏱ ${lesson.duration}`}
                                       </p>
                                     </TooltipContent>
                                   </Tooltip>

@@ -27,14 +27,14 @@ const StudyStreakBanner = ({ onDismiss, className }: StudyStreakBannerProps) => 
     if (progress.studyStreak === 0) return "Start your streak today!";
     if (progress.studyStreak === 1) return "Great start! Day 1 complete!";
     if (progress.studyStreak < 7) return `${progress.studyStreak} days strong! Keep going!`;
-    if (progress.studyStreak < 30) return `${progress.studyStreak} day streak! You're on fire! 🔥`;
-    return `${progress.studyStreak} days! Legendary dedication! 🏆`;
+    if (progress.studyStreak < 30) return `${progress.studyStreak} day streak! You're on fire!`;
+    return `${progress.studyStreak} days! Legendary dedication!`;
   };
   
   const getStreakColor = () => {
-    if (progress.studyStreak >= 30) return 'from-amber-500 to-orange-600';
-    if (progress.studyStreak >= 7) return 'from-orange-400 to-red-500';
-    if (progress.studyStreak >= 3) return 'from-yellow-400 to-orange-500';
+    if (progress.studyStreak >= 30) return 'from-accent to-accent';
+    if (progress.studyStreak >= 7) return 'from-accent to-destructive';
+    if (progress.studyStreak >= 3) return 'from-accent to-accent';
     return 'from-primary to-accent';
   };
 

@@ -48,14 +48,14 @@ const PrerequisitesChecklist = ({ chapter, topic, allTopics, onNavigateToTopic }
       className={cn(
         "rounded-xl p-5 border transition-colors",
         allChecked
-          ? "bg-green-500/5 border-green-500/20"
-          : "bg-amber-500/5 border-amber-500/20"
+          ? "bg-success/5 border-success/20"
+          : "bg-accent/5 border-accent/20"
       )}
     >
       <div className="flex items-center gap-2 mb-3">
-        <AlertTriangle className={cn("h-5 w-5", allChecked ? "text-green-500" : "text-amber-500")} />
+        <AlertTriangle className={cn("h-5 w-5", allChecked ? "text-success" : "text-primary")} />
         <h3 className="font-bold text-lg">
-          {allChecked ? "Prerequisites ✓" : "Before You Start"}
+          {allChecked ? "Prerequisites" : "Before You Start"}
         </h3>
       </div>
       <p className="text-sm text-muted-foreground mb-3">

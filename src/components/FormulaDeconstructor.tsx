@@ -28,12 +28,12 @@ const FORMULAS: FormulaEntry[] = [
     formula: 'x = (-b ± √(b²-4ac)) / 2a',
     category: 'Algebra',
     parts: [
-      { symbol: 'x', name: 'Solution', description: 'The values of x that satisfy the equation', color: 'bg-blue-500/20 text-blue-700 dark:text-blue-300' },
-      { symbol: 'a', name: 'Leading coefficient', description: 'Coefficient of x²', color: 'bg-red-500/20 text-red-700 dark:text-red-300' },
-      { symbol: 'b', name: 'Middle coefficient', description: 'Coefficient of x', color: 'bg-green-500/20 text-green-700 dark:text-green-300' },
-      { symbol: 'c', name: 'Constant term', description: 'The constant in ax² + bx + c = 0', color: 'bg-purple-500/20 text-purple-700 dark:text-purple-300' },
-      { symbol: '±', name: 'Plus or minus', description: 'Gives two solutions (one with +, one with -)', color: 'bg-yellow-500/20 text-yellow-700 dark:text-yellow-300' },
-      { symbol: 'b²-4ac', name: 'Discriminant', description: 'Determines number of real solutions', color: 'bg-orange-500/20 text-orange-700 dark:text-orange-300' },
+      { symbol: 'x', name: 'Solution', description: 'The values of x that satisfy the equation', color: 'bg-primary/20 text-primary dark:text-primary' },
+      { symbol: 'a', name: 'Leading coefficient', description: 'Coefficient of x²', color: 'bg-destructive/20 text-destructive dark:text-destructive' },
+      { symbol: 'b', name: 'Middle coefficient', description: 'Coefficient of x', color: 'bg-success/20 text-success dark:text-success' },
+      { symbol: 'c', name: 'Constant term', description: 'The constant in ax² + bx + c = 0', color: 'bg-primary/20 text-primary dark:text-primary' },
+      { symbol: '±', name: 'Plus or minus', description: 'Gives two solutions (one with +, one with -)', color: 'bg-accent/20 text-primary dark:text-primary' },
+      { symbol: 'b²-4ac', name: 'Discriminant', description: 'Determines number of real solutions', color: 'bg-accent/20 text-primary dark:text-primary' },
     ],
     builtUp: [
       'Start with ax² + bx + c = 0',
@@ -49,10 +49,10 @@ const FORMULAS: FormulaEntry[] = [
     formula: 'd/dx [xⁿ] = nxⁿ⁻¹',
     category: 'Calculus',
     parts: [
-      { symbol: 'd/dx', name: 'Derivative operator', description: 'Take the derivative with respect to x', color: 'bg-blue-500/20 text-blue-700 dark:text-blue-300' },
-      { symbol: 'x', name: 'Variable', description: 'The independent variable', color: 'bg-green-500/20 text-green-700 dark:text-green-300' },
-      { symbol: 'n', name: 'Exponent', description: 'The power that x is raised to', color: 'bg-red-500/20 text-red-700 dark:text-red-300' },
-      { symbol: 'n-1', name: 'New exponent', description: 'Power decreases by 1 after differentiation', color: 'bg-purple-500/20 text-purple-700 dark:text-purple-300' },
+      { symbol: 'd/dx', name: 'Derivative operator', description: 'Take the derivative with respect to x', color: 'bg-primary/20 text-primary dark:text-primary' },
+      { symbol: 'x', name: 'Variable', description: 'The independent variable', color: 'bg-success/20 text-success dark:text-success' },
+      { symbol: 'n', name: 'Exponent', description: 'The power that x is raised to', color: 'bg-destructive/20 text-destructive dark:text-destructive' },
+      { symbol: 'n-1', name: 'New exponent', description: 'Power decreases by 1 after differentiation', color: 'bg-primary/20 text-primary dark:text-primary' },
     ],
     builtUp: [
       'Given f(x) = xⁿ',
@@ -67,11 +67,11 @@ const FORMULAS: FormulaEntry[] = [
     formula: 'e^(iθ) = cos(θ) + i·sin(θ)',
     category: 'Complex Analysis',
     parts: [
-      { symbol: 'e', name: "Euler's number", description: '≈ 2.71828, the base of natural logarithm', color: 'bg-blue-500/20 text-blue-700 dark:text-blue-300' },
-      { symbol: 'i', name: 'Imaginary unit', description: '√(-1), the foundation of complex numbers', color: 'bg-red-500/20 text-red-700 dark:text-red-300' },
-      { symbol: 'θ', name: 'Angle', description: 'The angle in radians', color: 'bg-green-500/20 text-green-700 dark:text-green-300' },
-      { symbol: 'cos(θ)', name: 'Real part', description: 'Horizontal component on unit circle', color: 'bg-purple-500/20 text-purple-700 dark:text-purple-300' },
-      { symbol: 'sin(θ)', name: 'Imaginary part', description: 'Vertical component on unit circle', color: 'bg-yellow-500/20 text-yellow-700 dark:text-yellow-300' },
+      { symbol: 'e', name: "Euler's number", description: '≈ 2.71828, the base of natural logarithm', color: 'bg-primary/20 text-primary dark:text-primary' },
+      { symbol: 'i', name: 'Imaginary unit', description: '√(-1), the foundation of complex numbers', color: 'bg-destructive/20 text-destructive dark:text-destructive' },
+      { symbol: 'θ', name: 'Angle', description: 'The angle in radians', color: 'bg-success/20 text-success dark:text-success' },
+      { symbol: 'cos(θ)', name: 'Real part', description: 'Horizontal component on unit circle', color: 'bg-primary/20 text-primary dark:text-primary' },
+      { symbol: 'sin(θ)', name: 'Imaginary part', description: 'Vertical component on unit circle', color: 'bg-accent/20 text-primary dark:text-primary' },
     ],
     builtUp: [
       'Start with the Taylor series for eˣ',
@@ -144,7 +144,7 @@ const FormulaDeconstructor = ({ className }: { className?: string }) => {
             <p className="text-xs text-muted-foreground mb-1">{selected.name}</p>
             <p className="text-xl font-mono font-bold">{selected.formula}</p>
             <Button variant="ghost" size="icon" className="absolute top-2 right-2 h-7 w-7" onClick={copyFormula}>
-              {copied ? <Check className="h-3 w-3 text-green-500" /> : <Copy className="h-3 w-3" />}
+              {copied ? <Check className="h-3 w-3 text-success" /> : <Copy className="h-3 w-3" />}
             </Button>
           </div>
 

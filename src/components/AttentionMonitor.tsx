@@ -57,7 +57,7 @@ export default function AttentionMonitor({ className }: AttentionMonitorProps) {
                 <Coffee className="h-5 w-5 text-warning" />
               </div>
               <div className="flex-1">
-                <p className="text-sm font-semibold mb-1">Still studying? ☕</p>
+                <p className="text-sm font-semibold mb-1">Still studying?</p>
                 <p className="text-xs text-muted-foreground mb-3">
                   You've been idle for {idleMinutes}+ minutes. Take a short break or refocus!
                 </p>

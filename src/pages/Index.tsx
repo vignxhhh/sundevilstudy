@@ -17,9 +17,7 @@ import ContinueStudying from '@/components/ContinueStudying';
 import BackToTop from '@/components/BackToTop';
 import WelcomeModal from '@/components/WelcomeModal';
 import AttentionMonitor from '@/components/AttentionMonitor';
-import KnowledgeGarden from '@/components/KnowledgeGarden';
 import DailyChallenge from '@/components/DailyChallenge';
-import AchievementBadges from '@/components/AchievementBadges';
 import SEO from '@/components/SEO';
 import IntroSplash from '@/components/IntroSplash';
 import LiveTipsTicker from '@/components/LiveTipsTicker';
@@ -72,36 +70,12 @@ const Index = () => {
           totalLessons={totalLessons}
         />
         
-        <section className="py-3">
-          <div className="container mx-auto px-4">
-            <LiveTipsTicker className="max-w-4xl mx-auto" />
-          </div>
-        </section>
-
-        <section className="py-4">
-          <div className="container mx-auto px-4">
-            <StudyStreakBanner className="max-w-4xl mx-auto" />
-          </div>
-        </section>
-        
-        <section className="py-4">
-          <div className="container mx-auto px-4">
-            <ContinueStudying className="max-w-4xl mx-auto" />
-          </div>
-        </section>
-
-        <section className="py-4">
-          <div className="container mx-auto px-4 max-w-4xl">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <DailyChallenge />
-              <KnowledgeGarden />
-            </div>
-          </div>
-        </section>
-
-        <section className="py-4">
-          <div className="container mx-auto px-4 max-w-4xl">
-            <AchievementBadges />
+        <section className="py-12 md:py-24">
+          <div className="container mx-auto px-4 max-w-4xl flex flex-col gap-4">
+            <LiveTipsTicker />
+            <StudyStreakBanner />
+            <ContinueStudying />
+            <DailyChallenge />
           </div>
         </section>
 

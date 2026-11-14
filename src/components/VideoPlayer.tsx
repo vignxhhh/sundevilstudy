@@ -162,7 +162,7 @@ const VideoPlayer = ({
           <div className="flex items-center gap-3">
             <div className={cn(
               "h-3 w-3 rounded-full",
-              isSpeaking && !isPaused ? "bg-red-500 animate-pulse" : "bg-white/30"
+              isSpeaking && !isPaused ? "bg-destructive animate-pulse" : "bg-white/30"
             )} />
             <span className="text-white/80 text-sm font-medium">
               {isSpeaking ? (isPaused ? "Paused" : "Now Playing") : "Ready to Play"}

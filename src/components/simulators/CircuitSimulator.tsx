@@ -160,7 +160,7 @@ const CircuitSimulator = () => {
           {/* Glow effect for LED */}
           {isRunning && ledBrightness > 0.3 && (
             <motion.div
-              className="absolute right-12 top-1/2 -translate-y-1/2 w-16 h-16 rounded-full bg-red-500/30 blur-xl"
+              className="absolute right-12 top-1/2 -translate-y-1/2 w-16 h-16 rounded-full bg-destructive/30 blur-xl"
               animate={{ opacity: [0.3, 0.6, 0.3] }}
               transition={{ duration: 1, repeat: Infinity }}
               style={{ opacity: ledBrightness * 0.5 }}

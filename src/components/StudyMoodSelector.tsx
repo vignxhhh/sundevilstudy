@@ -11,11 +11,11 @@ import {
 type Mood = 'confident' | 'focused' | 'stressed' | 'tired' | 'confused' | null;
 
 const moods = [
-  { id: 'confident' as Mood, label: 'Confident', icon: Sparkles, color: 'text-success', bg: 'bg-success/10', message: "You're crushing it! 💪 Keep pushing—this momentum will carry you through your exam." },
-  { id: 'focused' as Mood, label: 'Focused', icon: Zap, color: 'text-primary', bg: 'bg-primary/10', message: "Great focus! 🎯 You're in the zone. Make the most of this flow state." },
-  { id: 'stressed' as Mood, label: 'Stressed', icon: Coffee, color: 'text-warning', bg: 'bg-warning/10', message: "Take a breath, Sun Devil. 🌵 One topic at a time. You don't have to learn everything today." },
-  { id: 'tired' as Mood, label: 'Tired', icon: Moon, color: 'text-muted-foreground', bg: 'bg-muted', message: "Your brain needs rest to consolidate what you've learned. Maybe a 20-min power nap? 😴" },
-  { id: 'confused' as Mood, label: 'Confused', icon: Frown, color: 'text-destructive', bg: 'bg-destructive/10', message: "Confusion means you're learning! 🧠 Try the 'Explain Like I'm 5' style or re-read the key points." },
+  { id: 'confident' as Mood, label: 'Confident', icon: Sparkles, color: 'text-success', bg: 'bg-success/10', message: "You're crushing it!Keep pushing—this momentum will carry you through your exam." },
+  { id: 'focused' as Mood, label: 'Focused', icon: Zap, color: 'text-primary', bg: 'bg-primary/10', message: "Great focus!You're in the zone. Make the most of this flow state." },
+  { id: 'stressed' as Mood, label: 'Stressed', icon: Coffee, color: 'text-warning', bg: 'bg-warning/10', message: "Take a breath, Sun Devil.One topic at a time. You don't have to learn everything today." },
+  { id: 'tired' as Mood, label: 'Tired', icon: Moon, color: 'text-muted-foreground', bg: 'bg-muted', message: "Your brain needs rest to consolidate what you've learned. Maybe a 20-min power nap?" },
+  { id: 'confused' as Mood, label: 'Confused', icon: Frown, color: 'text-destructive', bg: 'bg-destructive/10', message: "Confusion means you're learning!Try the 'Explain Like I'm 5' style or re-read the key points." },
 ];
 
 interface StudyMoodSelectorProps {

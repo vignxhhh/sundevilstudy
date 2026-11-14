@@ -28,31 +28,31 @@ const LEARNING_PATHS = {
     name: 'Mechanical Engineering',
     description: 'Complete path from fundamentals to advanced mechanics',
     courses: ['statics', 'dynamics', 'materials', 'thermodynamics', 'fluids'],
-    color: 'from-blue-500 to-cyan-500'
+    color: 'from-primary to-primary'
   },
   'electrical': {
     name: 'Electrical Engineering',
     description: 'Master circuits, signals, and power systems',
     courses: ['circuits-1', 'circuits-2', 'signals', 'electronics'],
-    color: 'from-amber-500 to-orange-500'
+    color: 'from-accent to-accent'
   },
   'computer-science': {
     name: 'Computer Science',
     description: 'Programming fundamentals to algorithms',
     courses: ['intro-programming', 'data-structures', 'algorithms'],
-    color: 'from-purple-500 to-pink-500'
+    color: 'from-primary to-primary'
   },
   'math-foundations': {
     name: 'Mathematics Foundations',
     description: 'Essential math for all engineering disciplines',
     courses: ['calc-1', 'calc-2', 'calc-3', 'diff-eq', 'linear-algebra'],
-    color: 'from-emerald-500 to-teal-500'
+    color: 'from-success to-primary'
   },
   'physics-core': {
     name: 'Physics Core',
     description: 'Classical and modern physics fundamentals',
     courses: ['physics-1', 'physics-2'],
-    color: 'from-red-500 to-rose-500'
+    color: 'from-destructive to-primary'
   }
 };
 

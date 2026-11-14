@@ -128,8 +128,8 @@ const PracticeTests = () => {
                   key={test.id}
                   className={cn(
                     "p-6 hover:shadow-lg transition-all cursor-pointer group",
-                    completed && passed && "border-emerald-500/50 bg-emerald-500/5",
-                    completed && !passed && "border-amber-500/50 bg-amber-500/5"
+                    completed && passed && "border-success/50 bg-success/5",
+                    completed && !passed && "border-accent/50 bg-accent/5"
                   )}
                   onClick={() => {
                     setActiveTestId(test.id);
@@ -139,14 +139,14 @@ const PracticeTests = () => {
                   <div className="flex items-start justify-between mb-4">
                     <div className={cn(
                       "p-3 rounded-xl",
-                      completed && passed && "bg-emerald-500/20",
-                      completed && !passed && "bg-amber-500/20",
+                      completed && passed && "bg-success/20",
+                      completed && !passed && "bg-accent/20",
                       !completed && "bg-primary/10"
                     )}>
                       {completed && passed ? (
-                        <Trophy className="h-6 w-6 text-emerald-500" />
+                        <Trophy className="h-6 w-6 text-success" />
                       ) : completed ? (
-                        <Target className="h-6 w-6 text-amber-500" />
+                        <Target className="h-6 w-6 text-primary" />
                       ) : (
                         <FileQuestion className="h-6 w-6 text-primary" />
                       )}
@@ -175,9 +175,9 @@ const PracticeTests = () => {
                   {completed ? (
                     <div className={cn(
                       "px-3 py-2 rounded-lg text-sm font-medium",
-                      passed ? "bg-emerald-500/20 text-emerald-600" : "bg-amber-500/20 text-amber-600"
+                      passed ? "bg-success/20 text-success" : "bg-accent/20 text-primary"
                     )}>
-                      {passed ? "✓ Passed" : "Try Again"} - Score: {score}/{test.questions.length}
+                      {passed ? "Passed" : "Try Again"} - Score: {score}/{test.questions.length}
                     </div>
                   ) : (
                     <Button className="w-full group-hover:bg-primary/90">

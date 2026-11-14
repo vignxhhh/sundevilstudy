@@ -178,9 +178,9 @@ const FormulaSheet = ({ course, className }: FormulaSheetProps) => {
 
       {/* Starred formulas */}
       {starredList.length > 0 && (
-        <div className="p-4 bg-amber-500/5 border-b">
+        <div className="p-4 bg-accent/5 border-b">
           <div className="flex items-center gap-2 mb-3">
-            <Star className="h-4 w-4 text-amber-500 fill-amber-500" />
+            <Star className="h-4 w-4 text-primary fill-accent" />
             <span className="font-medium text-sm">Your Quick Reference</span>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -230,7 +230,7 @@ const FormulaSheet = ({ course, className }: FormulaSheetProps) => {
                             className={cn(
                               "h-3 w-3",
                               starredFormulas.has(f.title)
-                                ? "text-amber-500 fill-amber-500"
+                                ? "text-primary fill-accent"
                                 : "text-muted-foreground"
                             )}
                           />
@@ -252,7 +252,7 @@ const FormulaSheet = ({ course, className }: FormulaSheetProps) => {
                       className="ml-2"
                     >
                       {copiedFormula === f.title ? (
-                        <Check className="h-4 w-4 text-emerald-500" />
+                        <Check className="h-4 w-4 text-success" />
                       ) : (
                         <Copy className="h-4 w-4" />
                       )}

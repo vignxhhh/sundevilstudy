@@ -61,7 +61,7 @@ const StudySprint = ({ className }: { className?: string }) => {
 
   const remaining = SPRINT_DURATION - elapsed;
   const progress = (elapsed / SPRINT_DURATION) * 100;
-  const urgency = progress > 80 ? 'text-red-500' : progress > 50 ? 'text-yellow-500' : 'text-primary';
+  const urgency = progress > 80 ? 'text-destructive' : progress > 50 ? 'text-primary' : 'text-primary';
 
   const startSprint = () => {
     if (!goal.trim()) return;
@@ -109,7 +109,7 @@ const StudySprint = ({ className }: { className?: string }) => {
         {completed ? (
           <motion.div key="done" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="text-center space-y-4">
             <Trophy className="h-12 w-12 text-primary mx-auto" />
-            <h4 className="font-bold text-lg">Sprint Complete! 🎉</h4>
+            <h4 className="font-bold text-lg">Sprint Complete!</h4>
             <p className="text-sm text-muted-foreground">Goal: {goal}</p>
             <textarea
               className="w-full p-3 border rounded-lg text-sm bg-background resize-none"

@@ -95,7 +95,7 @@ const SimulatorHub = () => {
 
       {/* Quick Tips */}
       <Card className="p-4 bg-gradient-to-r from-primary/5 to-accent/5">
-        <h4 className="font-semibold mb-2 text-sm">💡 Quick Tips</h4>
+        <h4 className="font-semibold mb-2 text-sm">Quick Tips</h4>
         <ul className="text-sm text-muted-foreground space-y-1">
           {activeTab === 'circuits' && (
             <>

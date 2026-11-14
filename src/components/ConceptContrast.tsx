@@ -187,9 +187,9 @@ const ConceptContrast = ({ className, filterSubject }: ConceptContrastProps) => 
 
   const getDifficultyColor = (difficulty: ConceptComparison['difficulty']) => {
     switch (difficulty) {
-      case 'beginner': return 'bg-green-500/10 text-green-500 border-green-500/30';
-      case 'intermediate': return 'bg-amber-500/10 text-amber-500 border-amber-500/30';
-      case 'advanced': return 'bg-red-500/10 text-red-500 border-red-500/30';
+      case 'beginner': return 'bg-success/10 text-success border-success/30';
+      case 'intermediate': return 'bg-accent/10 text-primary border-accent/30';
+      case 'advanced': return 'bg-destructive/10 text-destructive border-destructive/30';
     }
   };
 
@@ -255,7 +255,7 @@ const ConceptContrast = ({ className, filterSubject }: ConceptContrastProps) => 
                 <ul className="text-sm text-muted-foreground space-y-1">
                   {selectedComparison.conceptA.keyPoints.map((kp, i) => (
                     <li key={i} className="flex items-start gap-2">
-                      <Lightbulb className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
+                      <Lightbulb className="h-4 w-4 text-primary shrink-0 mt-0.5" />
                       {kp}
                     </li>
                   ))}
@@ -285,7 +285,7 @@ const ConceptContrast = ({ className, filterSubject }: ConceptContrastProps) => 
                 <ul className="text-sm text-muted-foreground space-y-1">
                   {selectedComparison.conceptB.useCases.map((uc, i) => (
                     <li key={i} className="flex items-start gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-500 shrink-0 mt-0.5" />
+                      <CheckCircle className="h-4 w-4 text-success shrink-0 mt-0.5" />
                       {uc}
                     </li>
                   ))}
@@ -296,7 +296,7 @@ const ConceptContrast = ({ className, filterSubject }: ConceptContrastProps) => 
                 <ul className="text-sm text-muted-foreground space-y-1">
                   {selectedComparison.conceptB.keyPoints.map((kp, i) => (
                     <li key={i} className="flex items-start gap-2">
-                      <Lightbulb className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
+                      <Lightbulb className="h-4 w-4 text-primary shrink-0 mt-0.5" />
                       {kp}
                     </li>
                   ))}
@@ -320,9 +320,9 @@ const ConceptContrast = ({ className, filterSubject }: ConceptContrastProps) => 
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.1 }}
-                  className="flex items-start gap-3 p-3 rounded-lg bg-amber-500/5 border border-amber-500/20"
+                  className="flex items-start gap-3 p-3 rounded-lg bg-accent/5 border border-accent/20"
                 >
-                  <XCircle className="h-5 w-5 text-amber-500 shrink-0 mt-0.5" />
+                  <XCircle className="h-5 w-5 text-primary shrink-0 mt-0.5" />
                   <span className="text-sm">{diff}</span>
                 </motion.div>
               ))}
@@ -336,9 +336,9 @@ const ConceptContrast = ({ className, filterSubject }: ConceptContrastProps) => 
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.1 }}
-                  className="flex items-start gap-3 p-3 rounded-lg bg-green-500/5 border border-green-500/20"
+                  className="flex items-start gap-3 p-3 rounded-lg bg-success/5 border border-success/20"
                 >
-                  <CheckCircle className="h-5 w-5 text-green-500 shrink-0 mt-0.5" />
+                  <CheckCircle className="h-5 w-5 text-success shrink-0 mt-0.5" />
                   <span className="text-sm">{sim}</span>
                 </motion.div>
               ))}

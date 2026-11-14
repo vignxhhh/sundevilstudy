@@ -115,10 +115,10 @@ const PracticeTestViewer = ({ test, onComplete, onExit }: PracticeTestViewerProp
         <div className="bg-card rounded-2xl border p-8 text-center">
           <div className={cn(
             "w-24 h-24 rounded-full mx-auto mb-6 flex items-center justify-center",
-            passed ? "bg-emerald-500/20" : "bg-destructive/20"
+            passed ? "bg-success/20" : "bg-destructive/20"
           )}>
             {passed ? (
-              <Trophy className="h-12 w-12 text-emerald-500" />
+              <Trophy className="h-12 w-12 text-success" />
             ) : (
               <AlertCircle className="h-12 w-12 text-destructive" />
             )}
@@ -160,12 +160,12 @@ const PracticeTestViewer = ({ test, onComplete, onExit }: PracticeTestViewerProp
                 return (
                   <div key={q.id} className={cn(
                     "p-4 rounded-lg border",
-                    isCorrect ? "border-emerald-500/50 bg-emerald-500/5" : "border-destructive/50 bg-destructive/5"
+                    isCorrect ? "border-success/50 bg-success/5" : "border-destructive/50 bg-destructive/5"
                   )}>
                     <div className="flex items-start gap-3">
                       <div className={cn(
                         "w-6 h-6 rounded-full flex items-center justify-center shrink-0",
-                        isCorrect ? "bg-emerald-500" : "bg-destructive"
+                        isCorrect ? "bg-success" : "bg-destructive"
                       )}>
                         {isCorrect ? (
                           <CheckCircle className="h-4 w-4 text-white" />
@@ -179,7 +179,7 @@ const PracticeTestViewer = ({ test, onComplete, onExit }: PracticeTestViewerProp
                           Your answer: {userAnswer !== undefined ? q.options[userAnswer] : "Not answered"}
                         </p>
                         {!isCorrect && (
-                          <p className="text-sm text-emerald-600 mt-1">
+                          <p className="text-sm text-success mt-1">
                             Correct answer: {q.options[q.correctAnswer]}
                           </p>
                         )}
@@ -250,7 +250,7 @@ const PracticeTestViewer = ({ test, onComplete, onExit }: PracticeTestViewerProp
               i === currentQuestionIndex && "ring-2 ring-primary",
               answers[q.id] !== undefined && "bg-primary text-primary-foreground",
               answers[q.id] === undefined && i !== currentQuestionIndex && "bg-muted hover:bg-muted/80",
-              flaggedQuestions.has(q.id) && "ring-2 ring-amber-500"
+              flaggedQuestions.has(q.id) && "ring-2 ring-accent"
             )}
           >
             {i + 1}
@@ -268,8 +268,8 @@ const PracticeTestViewer = ({ test, onComplete, onExit }: PracticeTestViewerProp
             {currentQuestion.difficulty && (
               <span className={cn(
                 "px-2 py-0.5 rounded-full text-xs",
-                currentQuestion.difficulty === 'easy' && "bg-emerald-500/20 text-emerald-600",
-                currentQuestion.difficulty === 'medium' && "bg-amber-500/20 text-amber-600",
+                currentQuestion.difficulty === 'easy' && "bg-success/20 text-success",
+                currentQuestion.difficulty === 'medium' && "bg-accent/20 text-primary",
                 currentQuestion.difficulty === 'hard' && "bg-destructive/20 text-destructive"
               )}>
                 {currentQuestion.difficulty}
@@ -282,7 +282,7 @@ const PracticeTestViewer = ({ test, onComplete, onExit }: PracticeTestViewerProp
             onClick={() => toggleFlag(currentQuestion.id)}
             className={cn(
               "gap-2",
-              flaggedQuestions.has(currentQuestion.id) && "text-amber-500"
+              flaggedQuestions.has(currentQuestion.id) && "text-primary"
             )}
           >
             <Flag className="h-4 w-4" />

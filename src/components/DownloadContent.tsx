@@ -68,7 +68,7 @@ const DownloadContent = ({ course, lesson, className }: DownloadContentProps) =>
 
     if (selectedTypes.has('notes') && lesson) {
       content.push('');
-      content.push('📚 STUDY NOTES');
+      content.push('STUDY NOTES');
       content.push('─'.repeat(40));
       content.push('');
       content.push(lesson.content);
@@ -83,7 +83,7 @@ const DownloadContent = ({ course, lesson, className }: DownloadContentProps) =>
       }
 
       if (lesson.tips?.length) {
-        content.push('💡 STUDY TIPS:');
+        content.push('STUDY TIPS:');
         lesson.tips.forEach((tip, i) => {
           content.push(`  • ${tip}`);
         });
@@ -93,7 +93,7 @@ const DownloadContent = ({ course, lesson, className }: DownloadContentProps) =>
 
     if (selectedTypes.has('formulas') && lesson?.visualExamples) {
       content.push('');
-      content.push('📐 FORMULA SHEET');
+      content.push('FORMULA SHEET');
       content.push('─'.repeat(40));
       content.push('');
 
@@ -111,7 +111,7 @@ const DownloadContent = ({ course, lesson, className }: DownloadContentProps) =>
 
     if (selectedTypes.has('flashcards') && lesson) {
       content.push('');
-      content.push('🎴 FLASHCARDS (Print & Cut)');
+      content.push('FLASHCARDS (Print & Cut)');
       content.push('─'.repeat(40));
       content.push('');
 
@@ -142,7 +142,7 @@ const DownloadContent = ({ course, lesson, className }: DownloadContentProps) =>
 
     if (selectedTypes.has('practice')) {
       content.push('');
-      content.push('✏️ PRACTICE PROBLEMS');
+      content.push('PRACTICE PROBLEMS');
       content.push('─'.repeat(40));
       content.push('');
 

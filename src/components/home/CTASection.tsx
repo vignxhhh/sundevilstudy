@@ -1,3 +1,4 @@
+import { GraduationCap } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { ChevronRight, Sparkles, Zap } from 'lucide-react';
@@ -57,7 +58,7 @@ export default function CTASection({ onStartLearning }: CTASectionProps) {
               animate={{ y: [0, -10, 0], rotate: [0, 5, -5, 0] }}
               transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
             >
-              🔱
+              <GraduationCap className="h-16 w-16 mx-auto" />
             </motion.div>
             
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold mb-5 text-white leading-tight">

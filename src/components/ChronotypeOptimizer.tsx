@@ -1,3 +1,4 @@
+import { Lightbulb } from 'lucide-react';
 import { useState, useEffect, useMemo } from 'react';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -58,10 +59,10 @@ const ChronotypeOptimizer = ({ className }: { className?: string }) => {
   }, [sessions]);
 
   const typeConfig = {
-    'early-bird': { icon: Sunrise, label: 'Early Bird 🐦', color: 'text-yellow-600', tip: 'Tackle hard topics before 10 AM when your focus peaks' },
-    'night-owl': { icon: Moon, label: 'Night Owl 🦉', color: 'text-indigo-500', tip: 'Your brain peaks late — save complex problems for after 9 PM' },
-    'afternoon': { icon: Sun, label: 'Afternoon Scholar ☀️', color: 'text-orange-500', tip: 'Post-lunch is your power zone. Block 1-5 PM for deep work' },
-    'balanced': { icon: Clock, label: 'Flexible Learner ⚖️', color: 'text-green-500', tip: 'You study at varied times — try to build consistency for better retention' },
+    'early-bird': { icon: Sunrise, label: 'Early Bird', color: 'text-primary', tip: 'Tackle hard topics before 10 AM when your focus peaks' },
+    'night-owl': { icon: Moon, label: 'Night Owl', color: 'text-primary', tip: 'Your brain peaks late — save complex problems for after 9 PM' },
+    'afternoon': { icon: Sun, label: 'Afternoon Scholar', color: 'text-primary', tip: 'Post-lunch is your power zone. Block 1-5 PM for deep work' },
+    'balanced': { icon: Clock, label: 'Flexible Learner', color: 'text-success', tip: 'You study at varied times — try to build consistency for better retention' },
   };
 
   const config = analysis ? typeConfig[analysis.type] : null;
@@ -129,13 +130,13 @@ const ChronotypeOptimizer = ({ className }: { className?: string }) => {
       {/* Distribution */}
       <div className="grid grid-cols-4 gap-1.5 mb-3">
         {[
-          { label: 'Morning', count: analysis.morningCount, icon: '🌅' },
-          { label: 'Afternoon', count: analysis.afternoonCount, icon: '☀️' },
-          { label: 'Evening', count: analysis.eveningCount, icon: '🌆' },
-          { label: 'Night', count: analysis.nightCount, icon: '🌙' },
+          { label: 'Morning', count: analysis.morningCount, icon: <Sunrise className="h-3.5 w-3.5 mx-auto" /> },
+          { label: 'Afternoon', count: analysis.afternoonCount, icon: <Sun className="h-3.5 w-3.5 mx-auto" /> },
+          { label: 'Evening', count: analysis.eveningCount, icon: <Sunset className="h-3.5 w-3.5 mx-auto" /> },
+          { label: 'Night', count: analysis.nightCount, icon: <Moon className="h-3.5 w-3.5 mx-auto" /> },
         ].map(p => (
           <div key={p.label} className="text-center p-1.5 rounded bg-muted/50">
-            <p className="text-xs">{p.icon}</p>
+            <div className="text-xs flex justify-center">{p.icon}</div>
             <p className="text-xs font-bold">{p.count}</p>
             <p className="text-[9px] text-muted-foreground">{p.label}</p>
           </div>
@@ -143,7 +144,7 @@ const ChronotypeOptimizer = ({ className }: { className?: string }) => {
       </div>
 
       <p className="text-xs text-muted-foreground bg-primary/5 p-2.5 rounded-lg border border-primary/10">
-        💡 {config.tip}
+        <Lightbulb className="inline h-3.5 w-3.5 mr-1 text-accent" />{config.tip}
       </p>
     </Card>
   );

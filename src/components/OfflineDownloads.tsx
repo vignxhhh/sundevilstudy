@@ -135,7 +135,7 @@ const OfflineDownloads = ({ courseId, courseTitle }: OfflineDownloadsProps) => {
       {downloadedItems.size > 0 && (
         <div className="mt-6 p-4 rounded-lg bg-primary/5 text-center">
           <p className="text-sm text-muted-foreground">
-            ✓ You can now study {courseTitle} offline!
+           You can now study {courseTitle} offline!
           </p>
         </div>
       )}

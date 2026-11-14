@@ -70,6 +70,8 @@
     --ring: 340 77% 33%;
 
     --radius: 0.75rem;
+    --radius-card: 12px;
+    --radius-button: 8px;
 
     --sidebar-background: 0 0% 100%;
     --sidebar-foreground: 0 0% 12%;
@@ -91,24 +93,24 @@
     --gradient-start: 340 77% 33%;
     --gradient-end: 42 100% 50%;
     
-    /* Typography scale */
+    /* Typography scale: 14/16/20/28/40/56 */
     --heading-1: 3.5rem;
-    --heading-2: 2.25rem;
-    --heading-3: 1.5rem;
+    --heading-2: 2.5rem;
+    --heading-3: 1.75rem;
     --heading-4: 1.25rem;
-    --body-lg: 1.125rem;
+    --body-lg: 1.25rem;
     --body: 1rem;
     --body-sm: 0.875rem;
-    --caption: 0.75rem;
+    --caption: 0.875rem;
     
-    /* Spacing scale */
-    --space-xs: 0.25rem;
-    --space-sm: 0.5rem;
-    --space-md: 1rem;
-    --space-lg: 1.5rem;
-    --space-xl: 2rem;
-    --space-2xl: 3rem;
-    --space-3xl: 4rem;
+    /* Spacing scale: 8px grid */
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 1.5rem;
+    --space-lg: 2rem;
+    --space-xl: 3rem;
+    --space-2xl: 4rem;
+    --space-3xl: 6rem;
     
     /* Shadows */
     --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
@@ -214,13 +216,18 @@
   }
   
   h1, h2, h3, h4, h5, h6 {
-    @apply font-bold tracking-tight text-foreground;
+    @apply font-bold text-foreground;
+    letter-spacing: -0.025em;
   }
+  h1, h2 { @apply font-extrabold; letter-spacing: -0.035em; }
+
+  /* One icon style everywhere: lucide outline, 1.5px stroke */
+  svg.lucide { stroke-width: 1.5; }
   
   h1 { font-size: var(--heading-1); line-height: 1.1; }
   h2 { font-size: var(--heading-2); line-height: 1.2; }
-  h3 { font-size: var(--heading-3); line-height: 1.3; }
-  h4 { font-size: var(--heading-4); line-height: 1.4; }
+  h3 { font-size: var(--heading-4); line-height: 1.4; }
+  h4 { font-size: var(--body); line-height: 1.5; }
 }
 
 @layer components {
@@ -477,8 +484,9 @@
   }
   
   /* Section styles */
+  /* Home sections: >=96px vertical rhythm on desktop */
   .section {
-    @apply py-16 md:py-24;
+    @apply py-12 md:py-24;
   }
   
   .section-header {
@@ -835,8 +843,8 @@
   
   /* Responsive text sizing */
   @media (max-width: 640px) {
-    h1 { font-size: 2rem; }
-    h2 { font-size: 1.5rem; }
+    h1 { font-size: 2.5rem; }
+    h2 { font-size: 1.75rem; }
     h3 { font-size: 1.25rem; }
     
     .section {

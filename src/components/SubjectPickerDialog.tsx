@@ -1,3 +1,4 @@
+import SubjectIcon from '@/components/SubjectIcon';
 import * as React from "react";
 import { useNavigate } from "react-router-dom";
 import { subjects } from "@/data/courses";
@@ -43,7 +44,7 @@ export default function SubjectPickerDialog({
               )}
             >
               <div className="flex items-start gap-3">
-                <div className="text-3xl leading-none">{s.icon}</div>
+                <div className="text-3xl leading-none"><SubjectIcon icon={s.icon} /></div>
                 <div className="min-w-0">
                   <div className="font-semibold group-hover:text-primary transition-colors">
                     {s.name}

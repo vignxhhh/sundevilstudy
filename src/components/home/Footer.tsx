@@ -45,7 +45,7 @@ export default function Footer() {
   const handleNewsletter = (e: React.FormEvent) => {
     e.preventDefault();
     if (email.trim()) {
-      toast.success('Thanks for subscribing! 📬');
+      toast.success('Thanks for subscribing!');
       setEmail('');
     }
   };
@@ -79,7 +79,7 @@ export default function Footer() {
               </Button>
             </form>
             <p className="text-xs text-white/80 italic">
-              Made with <Heart className="h-3 w-3 inline text-red-400" /> for Sun Devils 😈
+              Made with <Heart className="h-3 w-3 inline text-destructive" /> for Sun Devils
             </p>
           </div>
 
@@ -145,7 +145,7 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="border-t border-white/15 mt-10 pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-white/85">© 2025 SunDevilStudy. Fear the Fork! 🔱</p>
+          <p className="text-sm text-white/85">© 2025 SunDevilStudy. Fear the Fork!</p>
           <div className="flex items-center gap-3">
             {footerLinks.legal.map(link => (
               <Link key={link.label} to={link.href} className="text-xs text-white/80 hover:text-[hsl(42,100%,50%)] transition-colors">

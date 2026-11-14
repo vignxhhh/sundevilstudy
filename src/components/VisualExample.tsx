@@ -1,3 +1,4 @@
+import { Lightbulb } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { motion } from 'framer-motion';
 import { Zap, Eye } from 'lucide-react';
@@ -115,7 +116,7 @@ const VisualExample = ({
           <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-accent/5 to-primary/5 rounded-xl blur-sm" />
           <div className="relative px-6 py-5 bg-card/80 backdrop-blur-sm rounded-xl border border-border/60">
             <motion.div 
-              className="text-2xl md:text-3xl font-serif text-foreground"
+              className="text-2xl md:text-3xl font-semibold text-foreground"
               whileHover={{ scale: 1.03 }}
               transition={{ type: "spring", stiffness: 400 }}
             >
@@ -193,20 +194,20 @@ const VisualExample = ({
               whileHover={{ scale: 1.02 }}
               className={cn(
                 "relative rounded-xl px-5 py-4 shadow-sm transition-all duration-300",
-                "bg-sky-50 dark:bg-sky-900/20 border border-sky-200 dark:border-sky-700/50",
-                "hover:shadow-md hover:border-sky-300 dark:hover:border-sky-600",
+                "bg-primary/10 dark:bg-primary/20 border border-primary/20 dark:border-primary/50",
+                "hover:shadow-md hover:border-primary/20 dark:hover:border-primary",
                 annotation.position === 'right' && "ml-auto max-w-[80%]",
                 annotation.position === 'left' && "mr-auto max-w-[80%]"
               )}
             >
               {annotation.arrow && (
                 <div className="absolute -top-3 left-6">
-                  <svg width="16" height="12" viewBox="0 0 16 12" className="text-sky-200 dark:text-sky-700/50">
+                  <svg width="16" height="12" viewBox="0 0 16 12" className="text-primary dark:text-primary/50">
                     <path d="M8 0 L16 12 L0 12 Z" fill="currentColor" />
                   </svg>
                 </div>
               )}
-              <p className="text-sky-800 dark:text-sky-200 font-medium text-sm leading-relaxed">
+              <p className="text-primary dark:text-primary font-medium text-sm leading-relaxed">
                 {annotation.text}
               </p>
             </motion.div>
@@ -225,7 +226,7 @@ const VisualExample = ({
         >
           <div className="flex items-start gap-3">
             <div className="w-6 h-6 rounded-full bg-accent/20 flex items-center justify-center shrink-0 mt-0.5">
-              <span className="text-xs font-bold text-accent-foreground">💡</span>
+              <Lightbulb className="h-3.5 w-3.5 text-accent-foreground" />
             </div>
             <p className="text-sm text-foreground/85 leading-relaxed">
               {explanation}

@@ -23,37 +23,37 @@ const badgeConfig = {
     icon: CheckCircle2,
     label: 'Exam Ready',
     description: 'Complete coverage for exam preparation',
-    bgColor: 'bg-emerald-500/10',
-    textColor: 'text-emerald-600 dark:text-emerald-400',
-    borderColor: 'border-emerald-500/20',
-    iconColor: 'text-emerald-500'
+    bgColor: 'bg-success/10',
+    textColor: 'text-success dark:text-success',
+    borderColor: 'border-success/20',
+    iconColor: 'text-success'
   },
   'frequently-tested': {
     icon: Flame,
     label: 'Frequently Tested',
     description: 'This concept appears often on exams',
-    bgColor: 'bg-orange-500/10',
-    textColor: 'text-orange-600 dark:text-orange-400',
-    borderColor: 'border-orange-500/20',
-    iconColor: 'text-orange-500'
+    bgColor: 'bg-accent/10',
+    textColor: 'text-primary dark:text-primary',
+    borderColor: 'border-accent/20',
+    iconColor: 'text-primary'
   },
   'must-know': {
     icon: Star,
     label: 'Must Know',
     description: 'Essential concept for this course',
-    bgColor: 'bg-amber-500/10',
-    textColor: 'text-amber-600 dark:text-amber-400',
-    borderColor: 'border-amber-500/20',
-    iconColor: 'text-amber-500'
+    bgColor: 'bg-accent/10',
+    textColor: 'text-primary dark:text-primary',
+    borderColor: 'border-accent/20',
+    iconColor: 'text-primary'
   },
   'advanced': {
     icon: Target,
     label: 'Advanced',
     description: 'In-depth coverage for mastery',
-    bgColor: 'bg-purple-500/10',
-    textColor: 'text-purple-600 dark:text-purple-400',
-    borderColor: 'border-purple-500/20',
-    iconColor: 'text-purple-500'
+    bgColor: 'bg-primary/10',
+    textColor: 'text-primary dark:text-primary',
+    borderColor: 'border-primary/20',
+    iconColor: 'text-primary'
   },
   'complete': {
     icon: Trophy,
@@ -68,19 +68,19 @@ const badgeConfig = {
     icon: BookOpen,
     label: 'In Progress',
     description: 'Content being expanded',
-    bgColor: 'bg-blue-500/10',
-    textColor: 'text-blue-600 dark:text-blue-400',
-    borderColor: 'border-blue-500/20',
-    iconColor: 'text-blue-500'
+    bgColor: 'bg-primary/10',
+    textColor: 'text-primary dark:text-primary',
+    borderColor: 'border-primary/20',
+    iconColor: 'text-primary'
   },
   'high-yield': {
     icon: Sparkles,
     label: 'High Yield',
     description: 'Maximum ROI for your study time',
-    bgColor: 'bg-rose-500/10',
-    textColor: 'text-rose-600 dark:text-rose-400',
-    borderColor: 'border-rose-500/20',
-    iconColor: 'text-rose-500'
+    bgColor: 'bg-primary/10',
+    textColor: 'text-primary dark:text-primary',
+    borderColor: 'border-primary/20',
+    iconColor: 'text-primary'
   }
 };
 
@@ -190,10 +190,10 @@ export const ExamImportanceIndicator = ({ level, className }: ExamImportanceIndi
   const labels = ['Low', 'Below Avg', 'Average', 'High', 'Critical'];
   const colors = [
     'bg-muted',
-    'bg-blue-400',
-    'bg-amber-400',
-    'bg-orange-500',
-    'bg-red-500'
+    'bg-primary',
+    'bg-accent',
+    'bg-accent',
+    'bg-destructive'
   ];
 
   return (
@@ -215,7 +215,7 @@ export const ExamImportanceIndicator = ({ level, className }: ExamImportanceIndi
       </div>
       <span className={cn(
         "text-xs font-medium",
-        level >= 4 ? 'text-orange-500' : 'text-muted-foreground'
+        level >= 4 ? 'text-primary' : 'text-muted-foreground'
       )}>
         {labels[level - 1]}
       </span>

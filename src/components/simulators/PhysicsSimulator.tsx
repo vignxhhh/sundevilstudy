@@ -81,9 +81,9 @@ const ProjectileSimulator = () => {
 
   return (
     <div className="space-y-6">
-      <Card className="p-6 bg-gradient-to-b from-sky-100 to-green-100 dark:from-sky-900/20 dark:to-green-900/20 relative overflow-hidden h-64">
+      <Card className="p-6 bg-gradient-to-b from-primary/10 to-success/10 dark:from-primary/20 dark:to-success/20 relative overflow-hidden h-64">
         {/* Ground */}
-        <div className="absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-green-600/30 to-transparent" />
+        <div className="absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-success/30 to-transparent" />
         
         {/* Trail */}
         <svg className="absolute inset-0 w-full h-full" style={{ transform: 'scaleY(-1)' }}>
@@ -351,7 +351,7 @@ const FBDSimulator = () => {
         </div>
         <div className="mt-3 text-center">
           <Badge variant={isSliding ? "default" : "secondary"}>
-            {isSliding ? "🔴 Block is sliding!" : "🟢 Block is stationary"}
+            {isSliding ? "Block is sliding!" : "Block is stationary"}
           </Badge>
         </div>
       </Card>

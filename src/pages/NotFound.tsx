@@ -1,3 +1,4 @@
+import SubjectIcon from '@/components/SubjectIcon';
 import { Link, useLocation } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
@@ -78,7 +79,7 @@ const NotFound = () => {
               return (
                 <Link key={course.id} to={`/course/${course.id}`}
                   className="flex items-center gap-2 p-2 rounded-lg hover:bg-secondary transition-colors group">
-                  <span className="text-lg">{subj?.icon || '📚'}</span>
+                  <span className="text-lg"><SubjectIcon icon={subj?.icon} /></span>
                   <div className="flex-1 min-w-0">
                     <div className="text-sm font-medium truncate">{course.title}</div>
                     <div className="text-xs text-muted-foreground">{course.code}</div>

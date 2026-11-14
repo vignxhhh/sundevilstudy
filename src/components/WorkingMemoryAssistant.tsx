@@ -60,8 +60,8 @@ export default function WorkingMemoryAssistant({ className }: { className?: stri
   const getTypeLabel = (type: MemoryItem['type']) => {
     switch (type) {
       case 'formula': return '∫ Formula';
-      case 'keypoint': return '💡 Key Point';
-      case 'definition': return '📖 Definition';
+      case 'keypoint': return 'Key Point';
+      case 'definition': return 'Definition';
     }
   };
 

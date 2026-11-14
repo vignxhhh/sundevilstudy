@@ -139,7 +139,7 @@ export const transformContentByStyle = (content: string, style: ExplanationStyle
       return `**Let's break this down simply:**\n\n${content}\n\n**Key Takeaway:** Focus on understanding the main idea before diving into details.`;
     
     case 'exam-focused':
-      return `**📋 EXAM ESSENTIALS:**\n\n${content}\n\n**🎯 High-Yield Points:**\n• This topic appears frequently on exams\n• Focus on the formulas and their applications\n• Practice similar problems under timed conditions`;
+      return `**EXAM ESSENTIALS:**\n\n${content}\n\n**High-Yield Points:**\n• This topic appears frequently on exams\n• Focus on the formulas and their applications\n• Practice similar problems under timed conditions`;
     
     case 'mathematical':
       return `**Mathematical Treatment:**\n\n${content}\n\n**Derivation Notes:**\nThe above can be derived from first principles using the fundamental axioms.`;

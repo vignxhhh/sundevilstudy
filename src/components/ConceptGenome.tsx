@@ -79,8 +79,8 @@ const ConceptGenome = ({ course, completedTopics = new Set(), onTopicSelect }: C
 
   const getMasteryColor = (mastery: ConceptNode['mastery']) => {
     switch (mastery) {
-      case 'mastered': return 'bg-emerald-500 border-emerald-400 text-white';
-      case 'in-progress': return 'bg-amber-500 border-amber-400 text-white';
+      case 'mastered': return 'bg-success border-success text-white';
+      case 'in-progress': return 'bg-accent border-accent text-white';
       default: return 'bg-muted border-border text-muted-foreground';
     }
   };
@@ -130,11 +130,11 @@ const ConceptGenome = ({ course, completedTopics = new Set(), onTopicSelect }: C
       {/* Legend */}
       <div className="flex gap-4 mb-6 text-sm">
         <div className="flex items-center gap-2">
-          <div className="w-3 h-3 rounded-full bg-emerald-500" />
+          <div className="w-3 h-3 rounded-full bg-success" />
           <span className="text-muted-foreground">Mastered</span>
         </div>
         <div className="flex items-center gap-2">
-          <div className="w-3 h-3 rounded-full bg-amber-500" />
+          <div className="w-3 h-3 rounded-full bg-accent" />
           <span className="text-muted-foreground">In Progress</span>
         </div>
         <div className="flex items-center gap-2">

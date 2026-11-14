@@ -102,7 +102,7 @@ const DeepWorkSanctuary = ({ onClose, children }: DeepWorkProps) => {
             <h3 className="font-semibold flex items-center gap-2"><Brain className="h-4 w-4" /> Focus Report</h3>
             <div className="flex justify-between items-center">
               <span className="text-sm text-muted-foreground">Focus Score</span>
-              <span className={`text-2xl font-bold ${focusScore >= 80 ? 'text-green-500' : focusScore >= 50 ? 'text-yellow-500' : 'text-red-500'}`}>
+              <span className={`text-2xl font-bold ${focusScore >= 80 ? 'text-success' : focusScore >= 50 ? 'text-primary' : 'text-destructive'}`}>
                 {focusScore}%
               </span>
             </div>

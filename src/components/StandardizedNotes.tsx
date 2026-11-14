@@ -1,3 +1,4 @@
+import { X } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -158,7 +159,7 @@ const StandardizedNotes = ({
                 <ul className="space-y-2">
                   {commonMistakes.map((mistake, i) => (
                     <li key={i} className="flex items-start gap-2 text-sm">
-                      <span className="text-destructive">✗</span>
+                      <X className="h-4 w-4 mt-0.5 shrink-0 text-destructive" />
                       <span>{mistake}</span>
                     </li>
                   ))}
@@ -189,7 +190,7 @@ const StandardizedNotes = ({
                 <ul className="space-y-2">
                   {examTips.map((tip, i) => (
                     <li key={i} className="flex items-start gap-2 text-sm">
-                      <span className="text-warning">💡</span>
+                      <Lightbulb className="h-4 w-4 mt-0.5 shrink-0 text-accent" />
                       <span>{tip}</span>
                     </li>
                   ))}
