@@ -277,11 +277,8 @@ const VideoPlayer = ({
 
   // YouTube embed mode
   if (video.embedType === 'youtube' && video.url) {
-    const videoId = video.url.includes('youtu.be/') 
-      ? video.url.split('youtu.be/')[1]?.split('?')[0]
-      : video.url.includes('v=') 
-        ? video.url.split('v=')[1]?.split('&')[0]
-        : video.url;
+    const idMatch = video.url.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
+    const videoId = idMatch ? idMatch[1] : video.url;
 
     return (
       <div className="relative w-full aspect-video rounded-xl overflow-hidden">

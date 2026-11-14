@@ -76,6 +76,8 @@ const StudyMode = () => {
     };
   }, []);
 
+  const speechSessionRef = useRef(0);
+
   const getMaleVoice = (): SpeechSynthesisVoice | null => {
     const voices = window.speechSynthesis.getVoices();
     const preferredVoices = [
@@ -173,55 +175,56 @@ const StudyMode = () => {
     setCurrentAudioLesson(lessonIndex);
     
     const lectureText = generateRevisionLecture(item.lesson, item.topic, item.course);
-    const utterance = new SpeechSynthesisUtterance(lectureText);
-    
+    // Chrome silently stops long utterances (~15s), so speak sentence chunks in sequence.
+    const chunks = lectureText.match(/[^.!?]+[.!?]+\s*/g) || [lectureText];
+    const total = lectureText.length;
+    const session = ++speechSessionRef.current;
     const voice = getMaleVoice();
-    if (voice) {
-      utterance.voice = voice;
-    }
-    
-    utterance.rate = rateToUse;
-    utterance.pitch = 1.0;
-    utterance.volume = volume;
+    let spoken = 0;
 
-    const words = lectureText.split(' ').length;
-    let wordIndex = 0;
-    
-    utterance.onboundary = (event) => {
-      if (event.name === 'word') {
-        wordIndex++;
-        setProgress((wordIndex / words) * 100);
+    const speakChunk = (i: number) => {
+      if (session !== speechSessionRef.current) return;
+      if (i >= chunks.length) {
+        setIsSpeaking(false);
+        setIsPaused(false);
+        setProgress(100);
+        if (lessonIndex < allLessons.length - 1) {
+          setTimeout(() => {
+            if (session === speechSessionRef.current) speakLesson(lessonIndex + 1, rateToUse);
+          }, 1500);
+        }
+        return;
       }
+      const utterance = new SpeechSynthesisUtterance(chunks[i]);
+      if (voice) utterance.voice = voice;
+      utterance.rate = rateToUse;
+      utterance.pitch = 1.0;
+      utterance.volume = volume;
+      const offset = spoken;
+      utterance.onboundary = (event) => {
+        if (session === speechSessionRef.current) setProgress(((offset + event.charIndex) / total) * 100);
+      };
+      utterance.onend = () => {
+        spoken += chunks[i].length;
+        if (session === speechSessionRef.current) setProgress((spoken / total) * 100);
+        speakChunk(i + 1);
+      };
+      utterance.onerror = (e) => {
+        if (e.error === 'interrupted' || e.error === 'canceled') return;
+        setIsSpeaking(false);
+        setIsPaused(false);
+      };
+      window.speechSynthesis.speak(utterance);
     };
 
-    utterance.onstart = () => {
-      setIsSpeaking(true);
-      setIsPaused(false);
-      setProgress(0);
-    };
-    
-    utterance.onend = () => {
-      setIsSpeaking(false);
-      setIsPaused(false);
-      setProgress(100);
-      
-      // Auto-play next lesson
-      if (lessonIndex < allLessons.length - 1) {
-        setTimeout(() => {
-          speakLesson(lessonIndex + 1, rateToUse);
-        }, 1500);
-      }
-    };
-    
-    utterance.onerror = () => {
-      setIsSpeaking(false);
-      setIsPaused(false);
-    };
-
-    window.speechSynthesis.speak(utterance);
+    setIsSpeaking(true);
+    setIsPaused(false);
+    setProgress(0);
+    speakChunk(0);
   };
 
   const stopSpeaking = () => {
+    speechSessionRef.current++;
     if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel();
       setIsSpeaking(false);
