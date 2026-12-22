@@ -1,73 +1,71 @@
-# Welcome to your Lovable project
+<div align="center">
 
-## Project info
+# 😈 SunDevilStudy
 
-**URL**: https://lovable.dev/projects/8d36002b-9bfe-4f09-a688-1a16dd1ca879
+**An engineering study platform for Arizona State University students: course-aligned lessons,
+flashcards, practice tests and progress tracking in one place.**
 
-## How can I edit this code?
+[![Live site](https://img.shields.io/badge/live-sundevilstudy.lovable.app-8C1D40?style=for-the-badge)](https://sundevilstudy.lovable.app)
 
-There are several ways of editing your application.
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
+![Tailwind](https://img.shields.io/badge/Tailwind%20CSS-06B6D4?logo=tailwindcss&logoColor=white)
+![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-000000)
 
-**Use Lovable**
+</div>
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/8d36002b-9bfe-4f09-a688-1a16dd1ca879) and start prompting.
+---
 
-Changes made via Lovable will be committed automatically to this repo.
+## Why I built it
 
-**Use your preferred IDE**
+ASU engineering students study from slides, PDFs and videos scattered across many sites. I wanted
+one place where every course has structured lessons, key points, flashcards and practice questions,
+and where progress tracks itself, so a student can pick up exactly where they left off.
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## What it does
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+- **150+ lessons across 25+ engineering courses** in 7 disciplines (computer science and engineering,
+  electrical, mechanical and aerospace, industrial, math, physics, chemistry and biology)
+- **Study tools:** flashcards with adaptive review, practice tests, formula sheets, an exam-cram mode,
+  a study timer and focus mode
+- **Progress tracking:** per-course progress, study streaks, a study heatmap, achievements and bookmarks
+- **Fast search** across every course and lesson (fuzzy matching with Fuse.js), plus a command palette
+- **Voice lectures** that read lessons aloud with the browser's speech synthesis, plus a progress dashboard
+- Works on desktop and mobile, with light and dark themes and offline downloads
 
-Follow these steps:
+## Under the hood
+
+| Layer | Choice |
+|---|---|
+| UI | React 18 + TypeScript, Tailwind CSS, shadcn/ui (Radix primitives), Framer Motion |
+| Routing and data | React Router, TanStack Query |
+| Content | Typed course modules in `src/data/`, with a content ingestion and deduplication pipeline so courses merge without duplicate lessons |
+| Search | Fuse.js |
+| Charts | Recharts |
+| Build | Vite, with a sitemap generator in `scripts/` |
+
+```
+src/
+├── pages/        Home, subject, course, study mode, practice tests, study hub
+├── components/   ~80 components: flashcards, timers, dashboards, lesson renderer, simulators
+├── data/         Course content, organised by discipline
+├── hooks/        Progress, streaks, bookmarks, settings
+└── lib/          Shared utilities
+```
+
+## Run it locally
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+git clone https://github.com/vignxhhh/sundevilstudy.git
+cd sundevilstudy
+npm install
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Then open the local address Vite prints (usually http://localhost:8080).
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+---
 
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/8d36002b-9bfe-4f09-a688-1a16dd1ca879) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+**Author:** [Vigneshwar Patcheappane](https://www.linkedin.com/in/vigneshwar-patcheappane-1a9180273/) · Computer Engineering, Arizona State University.
+Built with help from the Lovable builder and AI coding tools.
